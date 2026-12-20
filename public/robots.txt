@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://salt-tabs.crme.workers.dev/sitemap.xml
+Sitemap: https://drinksalt.com/sitemap.xml

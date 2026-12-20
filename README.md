@@ -35,8 +35,9 @@ Settings → Build). Every push to the production branch builds and deploys auto
 - Build command: none · Deploy command: `npx wrangler deploy` · Root directory: `/`
 - The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
 - Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
-- Live at `https://salt-tabs.crme.workers.dev`. If you add a custom domain (Settings → Domains & Routes),
-  find & replace `https://salt-tabs.crme.workers.dev` across `public/` with it.
+- Live at `https://drinksalt.com` (custom domain on the Worker: Settings → Domains & Routes).
+  The fallback address `salt-tabs.<your-subdomain>.workers.dev` also works.
+- If the domain ever changes, find & replace `https://drinksalt.com` across `public/`.
 
 If a build fails at "Cloning repository", give the **Cloudflare Workers and Pages** GitHub App access to this
 repo (GitHub → Settings → Applications → Installed GitHub Apps → Configure), then reconnect the repo under
