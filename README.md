@@ -68,6 +68,17 @@ for browsers without WebGL. Visitors with "reduce motion" switched on see a stil
 - MP4 for social/ads: `media/salt-hero-1080.mp4` (1080×1080, 12s loop). Re-record with
   `npm run dev` then `node scripts/record-hero.js` (needs ffmpeg).
 
+## Confirmation email (founder code)
+
+New signups get an email with their founder code and referral link, sent through [Resend](https://resend.com) (free for 3,000 emails a month). The code is in `src/api/_email.js`. Nothing is sent until the key exists, and the page only says "we've emailed it" when an email actually went out.
+
+1. Create a Resend account, then **Domains → Add domain → drinksalt.com**. Resend gives you DNS records. Since the domain is on Cloudflare, use Resend's "Sign in to Cloudflare" button, or add the records under Cloudflare → drinksalt.com → DNS. Wait until it shows **Verified**.
+2. In Resend: **API Keys → Create** (permission: sending access, domain: drinksalt.com).
+3. In Cloudflare: **Workers & Pages → the worker → Settings → Variables and Secrets → Add → Secret**, name `RESEND_API_KEY`, then paste the key there (never in chat or in the repo).
+4. Sign up on the site with a fresh email to test. Failures show in the worker's **Logs** tab as `welcome email failed`.
+
+Optional variables: `EMAIL_FROM` (default `SALT. <hello@drinksalt.com>`) and `EMAIL_REPLY_TO` (an inbox you read, so replies reach you). `SITE_URL` in `wrangler.toml` sets the links in the email.
+
 ## Getting your data
 
 - CSV of all signups: `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`

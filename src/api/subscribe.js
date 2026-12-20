@@ -1,3 +1,4 @@
+import { sendWelcome } from "./_email.js";
 // POST /api/subscribe  — add or update a waitlist signup
 import { json, clean, makeCode } from "./_shared.js";
 
@@ -87,7 +88,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
     waitUntil(forward);
   }
 
-  return json({ ok: true, code, referral: code, email, new: !existing });
+  // Confirmation email with the founder code (first signup only, so repeat submits don't spam)
+  let emailed = false;
+  if (env.RESEND_API_KEY && !existing) {
+    const origin = env.SITE_URL || new URL(request.url).origin;
+    waitUntil(sendWelcome(env, email, { name: rec.name, code, origin }).catch((e) => console.log("welcome email error", e)));
+    emailed = true;
+  }
+
+  return json({ ok: true, code, referral: code, email, new: !existing, emailed, email_enabled: !!env.RESEND_API_KEY });
 }
 
 export const onRequest = () => json({ ok: false, error: "Method not allowed" }, 405, { allow: "POST" });

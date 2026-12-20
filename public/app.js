@@ -35,7 +35,7 @@
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach((el) => io.observe(el));
   } else revealEls.forEach((el) => el.classList.add("in"));
 
@@ -298,6 +298,7 @@
     $("[data-name]", s).textContent = name;
     const code = data.code || "SALT-EARLY";
     $("[data-code]", s).textContent = code;
+    $("[data-email-note]", s).textContent = data.emailed ? "We've emailed it to you too (check spam). " : data.email_enabled && data.new === false ? "It's also in the email we sent when you joined. " : "Save this code. ";
     const link = `${location.origin}/?ref=${encodeURIComponent(data.referral || code)}`;
     $("[data-ref-link]", s).value = link;
     const copy = async (text, el, label) => {

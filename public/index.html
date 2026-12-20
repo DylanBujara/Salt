@@ -28,7 +28,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plexmono-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=59afb3d3f4">
+  <link rel="stylesheet" href="/styles.css?v=1f4c86eac6">
 
   <script type="application/ld+json">
   {
@@ -98,10 +98,10 @@
 
           <div class="bignum">
             <div class="bignum-n"><span>250</span></div>
-            <p class="bignum-cap">mg of sodium in every tab.<br>one tab. one 500ml bottle.</p>
+            <p class="bignum-cap">mg of sodium<br>in every tab</p>
           </div>
 
-          <p class="lead">Plus 100mg potassium and 25mg magnesium. Zero sugar, zero additives, popped from a pocket-sized blister pack.</p>
+          <p class="lead">One tab in a 500ml bottle. Plus potassium and magnesium, zero sugar, zero additives, popped from a pocket-sized blister pack.</p>
 
           <form class="quick-form" data-form="quick" novalidate>
             <label class="sr-only" for="q-email">Email address</label>
@@ -198,6 +198,24 @@
     </section>
 
     <!-- WHY (short) -->
+    <section class="inside" id="ingredients" aria-labelledby="inside-title">
+      <div class="wrap inside-grid">
+        <div class="inside-head">
+          <p class="sec-num">Nothing to hide</p>
+          <h2 id="inside-title">Three ingredients. That's the whole list.</h2>
+        </div>
+        <ol class="inside-list">
+          <li><b>Sea salt</b><span>sodium chloride</span><em>250mg sodium</em></li>
+          <li><b>Potassium chloride</b><span>the mineral in bananas</span><em>100mg potassium</em></li>
+          <li><b>Magnesium citrate</b><span>gentle, easy to absorb</span><em>25mg magnesium</em></li>
+        </ol>
+        <div class="nope inside-nope">
+          <h3 class="mono-h">Not in it</h3>
+          <ul><li>Sugar</li><li>Sweeteners</li><li>Stevia</li><li>Colours</li><li>Flavourings</li><li>Caffeine</li><li>Fillers</li></ul>
+        </div>
+      </div>
+    </section>
+
     <section class="strip" aria-label="Why it matters">
       <div class="wrap strip-grid">
         <p class="strip-lead">Filtered tap and bottled water is clean, but it's stripped of the sodium, potassium and magnesium your body runs on. Drink a lot of it while you sweat and you <em>dilute</em> what's left.</p>
@@ -561,7 +579,7 @@
             <h3>Nice one, <span data-name>friend</span>.</h3>
             <p>Your founder code for <b>20% off</b> at launch:</p>
             <button class="code" type="button" data-code title="Copy code">SALT-EARLY</button>
-            <p class="small muted">We'll email it too. Share your link to move up the list:</p>
+            <p class="small muted"><span data-email-note>Save this code. </span>Share your link to move up the list:</p>
             <div class="share">
               <input type="text" readonly data-ref-link aria-label="Your referral link">
               <button class="btn btn-sm" type="button" data-copy-ref>Copy</button>
@@ -591,6 +609,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=ea49d6554e" defer></script>
+  <script src="/app.js?v=582233ce6b" defer></script>
 </body>
 </html>

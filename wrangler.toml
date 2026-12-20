@@ -16,3 +16,6 @@ database_id = "d6a3de3c-e5b3-45ef-83b4-086a19f0c29d"
 
 [observability]
 enabled = true
+
+[vars]
+SITE_URL = "https://drinksalt.com"
