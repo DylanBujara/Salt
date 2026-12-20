@@ -1,0 +1,117 @@
+# BottleSalt social media brand kit
+
+Everything you need to set up and post on TikTok, Instagram, YouTube Shorts and Facebook. The images in this folder are made by `scripts/brand-kit.js`. To change the name, handle or tagline, edit the `BRAND` block at the top of that script and run `node scripts/brand-kit.js`. Why this name: see [`../naming-research.md`](../naming-research.md).
+
+> The website still says **SALT.** Before you post, either switch the site to BottleSalt or regenerate this kit with the name you choose, so the accounts and the site match.
+
+## The brand in one line
+
+**BottleSalt: sugar-free electrolyte tabs. One tab, one bottle.**
+
+- **What it is:** a tab of sea salt, potassium and magnesium that you drop into 500ml of water.
+- **Who it's for:** anyone drinking filtered or bottled water, plus people who train, sweat or travel.
+- **Why it's different:** three ingredients. No sugar, no sweeteners, no colours. It fits in your pocket like gum.
+
+### Taglines (use one at a time)
+- **One tab. One bottle.** (main)
+- Pop. Drop. Drink. (how-to posts)
+- Electrolytes without the sugar. (versus sports drinks)
+- Your water is empty. (hook for the problem)
+
+## Voice
+
+| Do | Don't |
+|---|---|
+| Short sentences. Plain words. | Science jargon, "revolutionary", "supercharge" |
+| Real numbers: 250mg, 0g, 500ml | Vague claims: "boosts performance", "detox" |
+| Dry humour about sugary sports drinks | Mocking people or other brands by name |
+| "Helps replace the salt you sweat out" | Medical claims: "prevents cramps", "cures headaches", "treats dehydration" |
+
+Health Canada and the FDA regulate health claims on supplements. Until the product has its licence (an NPN in Canada), stick to facts: what's in it, how much, and how to use it.
+
+## Colours
+
+| Name | Hex | Use |
+|---|---|---|
+| Black | `#0a0a0a` | Background, almost everything |
+| Lime | `#d4f53c` | Accent: one word, a number, a button. Never body text on white |
+| White | `#f2f2f2` | Text on black |
+| Grey | `#9a9a9a` | Small print and captions |
+| Warm glow | `#ffe2b2` at 30% | The soft light behind the product |
+| Strike red | `#ff5a4f` | Only for crossing out what's *not* in it |
+
+Rule of thumb: black takes about 80% of the space, lime 10%, white text the rest. One lime post now and then (the waitlist post) stands out because of that.
+
+## Type
+
+Both fonts are free from Google Fonts. They're the same ones the website uses.
+- **Archivo** for headlines and the logo. Headlines are weight 600. The logo is Black Italic for SALT and Light Italic for BOTTLE.
+- **IBM Plex Mono** for numbers, labels and small facts ("250mg sodium").
+
+In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold grotesk such as Inter or Helvetica.
+
+## Logo
+
+| File | Use |
+|---|---|
+| `logo-wordmark-dark.png` | Main logo on black |
+| `logo-wordmark-light.png` | On white backgrounds (print, partner decks) |
+| `logo-lockup.png` | Icon plus name plus "Sugar-free electrolyte tabs" |
+| `logo-icon.png` / `logo-icon.svg` | The bottle icon on its own |
+
+- Keep clear space around the logo of at least the height of the letter "S".
+- Don't stretch it, recolour BOTTLE, add shadows or put it on busy photos.
+- **Never shorten the name to "BS".** Use the bottle icon where space is tight.
+
+## Files and where they go
+
+| File | Size | Upload to |
+|---|---|---|
+| `profile-icon.png` | 1080×1080 | Profile picture on all four platforms (stays inside the circle crop) |
+| `profile-icon-lime.png` | 1080×1080 | Alternative profile picture (stands out more in a feed) |
+| `banner-youtube-2560x1440.png` | 2560×1440 | YouTube → Customise channel → Branding → Banner image |
+| `banner-facebook-1640x624.png` | 1640×624 | Facebook Page → Edit cover photo |
+| `post-01-hook-empty-water.png` | 1080×1350 | Instagram/Facebook feed post 1 (pin it) |
+| `post-02-how-it-works.png` | 1080×1350 | Feed post 2 (pin it) |
+| `post-03-ingredients.png` | 1080×1350 | Feed post 3 (pin it) |
+| `post-04-waitlist.png` | 1080×1350 | Feed post, reposted every 2–3 weeks |
+| `story-waitlist-1080x1920.png` | 1080×1920 | Instagram/Facebook Story with a link sticker to the site |
+| `video-cover-1080x1920.png` | 1080×1920 | Cover image for Reels, TikToks and Shorts |
+| `highlight-*.png` | 1080×1920 | Instagram Story Highlight covers: Dose, Label, Flavours, FAQ, Waitlist |
+
+The three ready-made videos are in `../videos/`.
+
+## Bios (ready to paste)
+
+| Platform | Limit | Bio |
+|---|---|---|
+| Instagram | 150 | Sugar-free electrolyte tabs. One tab, one bottle. 3 ingredients, 0 sugar. Join the waitlist for 20% off at launch ↓ |
+| TikTok | 80 | Electrolytes without the sugar. 1 tab = 1 bottle. 20% off waitlist ↓ |
+| Facebook (Intro) | 101 | Sugar-free electrolyte tabs. Pop one in your bottle. 3 ingredients. Waitlist: 20% off at launch. |
+| YouTube (About) | 1000 | Filtered and bottled water is clean, but it's missing the sodium, potassium and magnesium you sweat out. BottleSalt is a sugar-free electrolyte tab: one tab in a 500ml bottle, three ingredients, nothing else. Short videos on hydration, sweat and what's really in sports drinks. Join the waitlist for 20% off at launch: link below. |
+
+**Display name:** `BottleSalt | Electrolyte Tabs`. Adding the category helps people find you in search on Instagram and TikTok.
+
+## Links (put these in each bio)
+
+Each link records which platform a signup came from:
+
+- TikTok: `https://salt-tabs.crme.workers.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
+- Instagram: `https://salt-tabs.crme.workers.dev/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+- YouTube: `https://salt-tabs.crme.workers.dev/?utm_source=youtube&utm_medium=social&utm_campaign=bio`
+- Facebook: `https://salt-tabs.crme.workers.dev/?utm_source=facebook&utm_medium=social&utm_campaign=bio`
+
+## Hashtags
+
+Use 3–5 per post: one broad, two or three in your niche, one for the use case. Don't post the same set every time.
+- **Broad:** #hydration #electrolytes #sugarfree
+- **Niche:** #electrolytetablets #hydrationtips #sweatrate #runnersofinstagram #gymtok #hikingtips
+- **Use case:** #dailyhydration #hotweathertraining #travelhacks #deskhydration
+
+## First week of posting
+
+1. Upload the profile picture and banners, and paste the bios and links.
+2. Post `post-01`, `post-02` and `post-03` and **pin them** in that order, so a new visitor sees the problem, how it works and the ingredients.
+3. Post one of the three videos from `../videos/` each day, using `video-cover-1080x1920.png` as the cover.
+4. Make the five Story Highlights with the `highlight-*.png` covers.
+5. Then follow the 30-day calendar in [`../growth-plan.md`](../growth-plan.md).
