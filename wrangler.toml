@@ -1,9 +1,18 @@
 name = "salt-tabs"
+main = "src/worker.js"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "public"
+
+# Static site
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 # D1 database "salt-waitlist" (created; schema.sql already applied)
 [[d1_databases]]
 binding = "DB"
 database_name = "salt-waitlist"
 database_id = "d6a3de3c-e5b3-45ef-83b4-086a19f0c29d"
+
+[observability]
+enabled = true

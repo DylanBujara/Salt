@@ -12,43 +12,42 @@ public/                      static site (no build step)
                              → 03 flavours (votes) → 04 pricing → FAQ → email signup
   learn/why-add-electrolytes-to-water/   SEO explainer article
   privacy.html               privacy policy template (served at /privacy)
-  app.js                     charts, hydration calculator, signup form, referral links  ← CONFIG at top
+  app.js                     charts, hydration calculator, signup form, votes, referral links  ← CONFIG at top
   styles.css
   robots.txt, sitemap.xml, site.webmanifest, _headers
   img/pack.svg               product art (also inlined in index.html's hero so it uses the web fonts;
                              if you edit one, copy it into the other)
   img/                       OG share image, icons
-functions/api/               Cloudflare Pages Functions (the backend)
+src/worker.js                Cloudflare Worker: serves public/ and routes /api/*
+src/api/
   subscribe.js               POST: saves signup to D1, issues a personal SALT-XXXXXX 20% code
   stats.js                   GET: public signup count (drives the "launch batch" progress bar)
   export.js                  GET: private CSV / JSON export + market-research summary
-schema.sql                   D1 (SQLite) table
-wrangler.toml                Cloudflare config
+schema.sql                   D1 (SQLite) table (already applied to the live salt-waitlist database)
+wrangler.toml                Worker config: name, static assets, D1 binding
 ```
 
-## Deploy (Cloudflare Pages, free tier)
+## Deploy (Cloudflare Workers, Git-connected)
 
-```bash
-npm install
-npx wrangler login
-npx wrangler d1 create salt-waitlist      # copy the database_id into wrangler.toml
-npm run db:remote                         # create the table
-npx wrangler pages project create salt-tabs --production-branch main
-npm run deploy
-npx wrangler pages secret put ADMIN_TOKEN --project-name salt-tabs   # a long random password
-```
+The Worker `salt-tabs` is connected to this GitHub repo in Cloudflare (Workers & Pages → salt-tabs →
+Settings → Build). Every push to the production branch builds and deploys automatically.
 
-Then in the Cloudflare dashboard → Pages → salt-tabs → Custom domains, add your domain.
+- Build command: none · Deploy command: `npx wrangler deploy` · Root directory: `/`
+- The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
+- Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
+- Live at `https://salt-tabs.crme.workers.dev`. If you add a custom domain (Settings → Domains & Routes),
+  find & replace `https://salt-tabs.crme.workers.dev` across `public/` with it.
 
-**When you have a domain**, find & replace `https://salt-tabs.pages.dev` across `public/` with it
-(canonical tags, Open Graph, JSON-LD, sitemap, robots).
+If a build fails at "Cloning repository", give the **Cloudflare Workers and Pages** GitHub App access to this
+repo (GitHub → Settings → Applications → Installed GitHub Apps → Configure), then reconnect the repo under
+the Worker's Settings → Build.
 
 ## Run locally
 
 ```bash
 npm install
 npm run db:local
-npm run dev            # http://localhost:8788  (ADMIN_TOKEN=dev-token)
+npm run dev            # http://localhost:8787  (ADMIN_TOKEN=dev-token)
 ```
 
 ## Getting your data

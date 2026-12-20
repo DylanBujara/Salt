@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "description": "Pre-launch landing page and waitlist for Salt Tabs electrolyte tablets",
   "scripts": {
-    "dev": "wrangler pages dev --binding ADMIN_TOKEN=dev-token",
+    "dev": "wrangler dev --var ADMIN_TOKEN:dev-token",
     "db:local": "wrangler d1 execute salt-waitlist --local --file=schema.sql",
     "db:remote": "wrangler d1 execute salt-waitlist --remote --file=schema.sql",
-    "deploy": "wrangler pages deploy"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
