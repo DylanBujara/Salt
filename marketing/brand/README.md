@@ -101,6 +101,7 @@ The three ready-made videos are in `../videos/`.
 Each link records which platform a signup came from:
 
 - TikTok: `https://salt-tabs.crme.workers.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
+  - Typing the link into the TikTok bio text, where space is short? Use **seasurge.com** (12 characters) once the domain is connected. The site credits visitors who arrive from TikTok (or Instagram, Facebook, YouTube) without UTM tags to that app automatically.
 - Instagram: `https://salt-tabs.crme.workers.dev/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
 - YouTube: `https://salt-tabs.crme.workers.dev/?utm_source=youtube&utm_medium=social&utm_campaign=bio`
 - Facebook: `https://salt-tabs.crme.workers.dev/?utm_source=facebook&utm_medium=social&utm_campaign=bio`

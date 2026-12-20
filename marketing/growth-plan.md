@@ -49,7 +49,7 @@ Only you can do this part: the platforms need your phone number and your own log
 
    | Platform | Bio link |
    |---|---|
-   | TikTok | `https://salt-tabs.crme.workers.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
+   | TikTok | `https://salt-tabs.crme.workers.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`<br>In the bio text: `seasurge.com` (12 characters, once the domain is connected) |
    | Instagram | `https://salt-tabs.crme.workers.dev/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
    | YouTube | `https://salt-tabs.crme.workers.dev/?utm_source=youtube&utm_medium=social&utm_campaign=bio` |
    | Facebook | `https://salt-tabs.crme.workers.dev/?utm_source=facebook&utm_medium=social&utm_campaign=bio` |

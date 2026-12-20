@@ -27,6 +27,14 @@
   if (params.get("ref")) localStorage.setItem("salt_ref", params.get("ref").slice(0, 40));
   const utm = {};
   ["utm_source", "utm_medium", "utm_campaign"].forEach((k) => { if (params.get(k)) utm[k] = params.get(k).slice(0, 80); });
+  // No UTM tags (e.g. a short link typed into a bio)? Credit the app the visitor came from.
+  if (!utm.utm_source && document.referrer && !sessionStorage.getItem("salt_utm")) {
+    let host = "";
+    try { host = new URL(document.referrer).hostname; } catch {}
+    const apps = { tiktok: /tiktok\.com$/, instagram: /instagram\.com$/, facebook: /(facebook\.com|fb\.com|fb\.me)$/, youtube: /(youtube\.com|youtu\.be)$/ };
+    const hit = Object.keys(apps).find((k) => apps[k].test(host));
+    if (hit) Object.assign(utm, { utm_source: hit, utm_medium: "social", utm_campaign: "referrer" });
+  }
   if (Object.keys(utm).length) sessionStorage.setItem("salt_utm", JSON.stringify(utm));
 
   // ---- Reveal on scroll ----
