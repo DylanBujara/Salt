@@ -34,14 +34,15 @@ Health Canada and the FDA regulate health claims on supplements. Until the produ
 
 | Name | Hex | Use |
 |---|---|---|
-| Black | `#0a0a0a` | Background, almost everything |
-| Lime | `#d4f53c` | Accent: one word, a number, a button. Never body text on white |
-| White | `#f2f2f2` | Text on black |
-| Grey | `#9a9a9a` | Small print and captions |
-| Warm glow | `#ffe2b2` at 30% | The soft light behind the product |
-| Strike red | `#ff5a4f` | Only for crossing out what's *not* in it |
+| Abyss navy | `#06202b` | Background, almost everything |
+| Deep navy | `#0b2a37` | Cards and panels on the background |
+| Surge aqua | `#3df5d0` | Brand accent: the logo, one word, a number. Never body text on white |
+| Flare orange | `#ff6a3d` | Calls to action only: waitlist buttons, the waitlist post, "0g sugar", crossing out what's *not* in it |
+| Salt white | `#f4f1ea` | Text on navy |
+| Sea grey | `#8aa3ab` | Small print and captions |
+| Aqua glow | `#3df5d0` at 20% | The soft light behind the product |
 
-Rule of thumb: black takes about 80% of the space, lime 10%, white text the rest. One lime post now and then (the waitlist post) stands out because of that.
+The palette is called **Deep Water**: navy for the deep ocean, aqua for the breaking wave, and orange as the opposite of aqua so the calls to action stand out. Rule of thumb: navy takes about 80% of the space, aqua 10%, and orange appears once per post at most. The orange waitlist post stands out in a feed because of that.
 
 ## Type
 
@@ -53,11 +54,11 @@ In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold
 
 ## Logo
 
-**The breakout wave.** A lime drop of sea salt with a wave curling through it. The crest breaks past the edge of the drop: sweat to the limit, surge past it. In the wordmark, that crest replaces the full stop after SURGE.
+**The breakout wave.** An aqua drop of sea salt with a wave curling through it. The crest breaks past the edge of the drop: sweat to the limit, surge past it. In the wordmark, that crest replaces the full stop after SURGE.
 
 | File | Use |
 |---|---|
-| `logo-wordmark-dark.png` | Main logo on black |
+| `logo-wordmark-dark.png` | Main logo on navy |
 | `logo-wordmark-light.png` | On white backgrounds (print, partner decks) |
 | `logo-lockup.png` | Icon plus name plus "Sugar-free electrolyte tabs" |
 | `logo-icon.png` / `logo-icon.svg` | The breakout wave mark on its own |
@@ -71,7 +72,7 @@ In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold
 | File | Size | Upload to |
 |---|---|---|
 | `profile-icon.png` | 1080×1080 | Profile picture on all four platforms (stays inside the circle crop) |
-| `profile-icon-lime.png` | 1080×1080 | Alternative profile picture (stands out more in a feed) |
+| `profile-icon-aqua.png` | 1080×1080 | Alternative profile picture (stands out more in a feed) |
 | `banner-youtube-2560x1440.png` | 2560×1440 | YouTube → Customise channel → Branding → Banner image |
 | `banner-facebook-1640x624.png` | 1640×624 | Facebook Page → Edit cover photo |
 | `post-01-hook-empty-water.png` | 1080×1350 | Instagram/Facebook feed post 1 (pin it) |
