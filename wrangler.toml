@@ -2,9 +2,8 @@ name = "salt-tabs"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "public"
 
-# Create with:  npx wrangler d1 create salt-waitlist
-# then paste the database_id it prints below.
+# D1 database "salt-waitlist" (created; schema.sql already applied)
 [[d1_databases]]
 binding = "DB"
 database_name = "salt-waitlist"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "d6a3de3c-e5b3-45ef-83b4-086a19f0c29d"
