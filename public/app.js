@@ -30,7 +30,7 @@
   if (Object.keys(utm).length) sessionStorage.setItem("salt_utm", JSON.stringify(utm));
 
   // ---- Reveal on scroll ----
-  const revealEls = $$(".section .center-head, .card, .step, .use, .panel, .perks li");
+  const revealEls = $$(".steps, .when, .dash, .label-grid, .charts, .flavours, .prices, .form-card");
   revealEls.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -58,7 +58,7 @@
     { label: "Purified / RO", note: "bottled", na: 1, k: 0, mg: 0 },
     { label: "Spring water", note: "typical", na: 5, k: 1, mg: 8 },
     { label: "Tap water", note: "typical city", na: 10, k: 1, mg: 4 },
-    { label: "+ 1 Salt Tab", note: "target formula", na: 250, k: 100, mg: 25, us: true },
+    { label: "+ 1 SALT. tab", note: "target formula", na: 250, k: 100, mg: 25, us: true },
   ];
   const SERIES = [
     { key: "na", name: "Sodium", color: "var(--s1)" },
@@ -69,7 +69,7 @@
     { label: "Sports drink", note: "typical", g: 30 },
     { label: "Coconut water", note: "typical", g: 25 },
     { label: "Electrolyte mix", note: "typical sachet", g: 11 },
-    { label: "Salt Tabs", note: "per tab", g: 0, us: true },
+    { label: "SALT. tab", note: "per tab", g: 0, us: true },
   ];
 
   function hbar(container, rows, series, unit, maxVal) {
@@ -119,7 +119,7 @@
 
   hbar($("#minerals-chart"), MINERALS, SERIES, "mg", 375);
   fillTable("minerals", MINERALS, ["na", "k", "mg"]);
-  hbar($("#sugar-chart"), SUGAR, [{ key: "g", name: "Sugar", color: "var(--s1)" }], "g", 30);
+  hbar($("#sugar-chart"), SUGAR, [{ key: "g", name: "Sugar", color: "var(--lime)" }], "g", 30);
   fillTable("sugar", SUGAR, ["g"]);
 
   $$("[data-toggle-table]").forEach((btn) => {
@@ -171,6 +171,28 @@
   }
   loadStats();
 
+  // ---- Flavour votes (saved locally, sent with signup) ----
+  const votes = new Set(JSON.parse(localStorage.getItem("salt_votes") || "[]"));
+  $$("[data-vote]").forEach((b) => {
+    const k = b.dataset.vote;
+    const paint = () => { const on = votes.has(k); b.setAttribute("aria-pressed", on); b.textContent = on ? "Voted ✓" : "Vote"; };
+    paint();
+    b.addEventListener("click", () => {
+      votes.has(k) ? votes.delete(k) : votes.add(k);
+      localStorage.setItem("salt_votes", JSON.stringify([...votes]));
+      paint();
+      const n = $(".vote-note");
+      if (n) n.textContent = votes.size ? `You voted for ${votes.size} flavour${votes.size > 1 ? "s" : ""}. Join the list below to make it count.` : "Your votes are saved with your waitlist signup.";
+    });
+  });
+
+  // ---- Pricing buttons preselect the pack ----
+  $$("[data-tier]").forEach((a) => a.addEventListener("click", () => {
+    const sel = $('#join-form select[name="tier"]');
+    if (sel) sel.value = a.dataset.tier;
+    track("tier_" + a.dataset.tier);
+  }));
+
   // ---- Signups ----
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -212,13 +234,13 @@
         await submit({ email, source: "hero" });
         track("signup_quick");
         joinForm.email.value = email;
-        $(".form-msg", joinForm).textContent = "You're on the list! Add your name to get your personal 20% code.";
+        $(".form-msg", joinForm).textContent = "You're on the list. Add your name to get your personal 20% code.";
         $(".form-msg", joinForm).classList.add("ok");
         $("#join").scrollIntoView({ behavior: "smooth" });
         setTimeout(() => joinForm.name.focus({ preventScroll: true }), 600);
-        btn.textContent = "You're on the list ✓";
+        btn.textContent = "You're in ✓";
       } catch (err) {
-        btn.disabled = false; btn.textContent = "Get 20% off at launch";
+        btn.disabled = false; btn.textContent = "Join the waitlist";
         alert(err.message);
       }
     });
@@ -238,13 +260,15 @@
       if (f.company.value) return;
 
       const btn = $("button[type=submit]", f);
-      btn.disabled = true; btn.textContent = "Reserving…";
+      btn.disabled = true; btn.textContent = "Saving…";
       try {
         const data = await submit({
           name, email, source: "join",
           use_case: (f.querySelector('input[name="use_case"]:checked') || {}).value || "",
           current_product: f.current_product.value,
-          price_point: f.price_point.value,
+          price_point: (f.querySelector('input[name="price_point"]:checked') || {}).value || "",
+          tier: f.tier.value,
+          flavour_vote: [...votes].join(","),
           consent: true,
         });
         track("signup_full");
@@ -252,7 +276,7 @@
         loadStats();
       } catch (err) {
         msg.textContent = err.message;
-        btn.disabled = false; btn.textContent = "Reserve my spot";
+        btn.disabled = false; btn.textContent = "Claim 20% off";
       }
     });
   }

@@ -5,7 +5,9 @@ CREATE TABLE IF NOT EXISTS signups (
   name            TEXT,
   use_case        TEXT,
   current_product TEXT,
-  price_point     TEXT,
+  price_point     TEXT,                   -- reaction to $7.99/10 tabs: yes | maybe | too_high
+  tier            TEXT,                   -- pack they'd buy first: single | monthly | team | unsure
+  flavour_vote    TEXT,                   -- comma list: lemon_lime,grapefruit,watermelon
   consent         INTEGER DEFAULT 0,
   code            TEXT NOT NULL UNIQUE,   -- personal 20% founder code (also the referral code)
   referred_by     TEXT,                   -- code of whoever referred them

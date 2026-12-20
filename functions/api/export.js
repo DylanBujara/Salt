@@ -32,17 +32,19 @@ export async function onRequestGet({ request, env }) {
     return json({
       ok: true,
       total: rows.length,
-      completed_survey: rows.filter((r) => r.use_case || r.price_point).length,
+      completed_survey: rows.filter((r) => r.use_case || r.price_point || r.tier).length,
       by_use_case: tally("use_case"),
       by_current_product: tally("current_product"),
-      by_price_point: tally("price_point"),
+      by_price_reaction: tally("price_point"),
+      by_tier: tally("tier"),
+      flavour_votes: rows.reduce((a, r) => { (r.flavour_vote || "").split(",").filter(Boolean).forEach((f) => (a[f] = (a[f] || 0) + 1)); return a; }, {}),
       by_utm_source: tally("utm_source"),
       by_country: tally("country"),
       rows,
     });
   }
 
-  const cols = ["created_at", "name", "email", "use_case", "current_product", "price_point", "consent",
+  const cols = ["created_at", "name", "email", "use_case", "current_product", "price_point", "tier", "flavour_vote", "consent",
                 "code", "referred_by", "referrals", "source", "utm_source", "utm_medium", "utm_campaign", "country"];
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\n");
   return new Response(csv, {

@@ -4,8 +4,10 @@ import { json, clean, makeCode } from "./_shared.js";
 const ALLOWED = {
   use_case: ["daily", "training", "sport", "endurance", "work", "coach", ""],
   current_product: ["nothing", "sports_drink", "powder", "tablet", "salt", "other", ""],
-  price_point: ["under5", "5-8", "8-12", "12plus", ""],
+  price_point: ["yes", "maybe", "too_high", ""],
+  tier: ["single", "monthly", "team", "unsure", ""],
 };
+const FLAVOURS = ["lemon_lime", "grapefruit", "watermelon"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -25,6 +27,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
     use_case: pick("use_case"),
     current_product: pick("current_product"),
     price_point: pick("price_point"),
+    tier: pick("tier"),
+    flavour_vote: String(body.flavour_vote || "").split(",").filter((f) => FLAVOURS.includes(f)).join(","),
     consent: body.consent ? 1 : 0,
     source: clean(body.source, 20),
     ref: clean(body.ref, 40).toUpperCase(),
@@ -46,19 +50,21 @@ export async function onRequestPost({ request, env, waitUntil }) {
          use_case = COALESCE(NULLIF(?, ''), use_case),
          current_product = COALESCE(NULLIF(?, ''), current_product),
          price_point = COALESCE(NULLIF(?, ''), price_point),
+         tier = COALESCE(NULLIF(?, ''), tier),
+         flavour_vote = COALESCE(NULLIF(?, ''), flavour_vote),
          consent = MAX(consent, ?),
          updated_at = datetime('now')
        WHERE email = ?`
-    ).bind(rec.name, rec.use_case, rec.current_product, rec.price_point, rec.consent, email).run();
+    ).bind(rec.name, rec.use_case, rec.current_product, rec.price_point, rec.tier, rec.flavour_vote, rec.consent, email).run();
   } else {
     for (let i = 0; i < 5; i++) {
       code = makeCode();
       try {
         await env.DB.prepare(
-          `INSERT INTO signups (email, name, use_case, current_product, price_point, consent, code,
+          `INSERT INTO signups (email, name, use_case, current_product, price_point, tier, flavour_vote, consent, code,
                                 referred_by, source, utm_source, utm_medium, utm_campaign, country)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(email, rec.name, rec.use_case, rec.current_product, rec.price_point, rec.consent, code,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(email, rec.name, rec.use_case, rec.current_product, rec.price_point, rec.tier, rec.flavour_vote, rec.consent, code,
                rec.ref && rec.ref !== code ? rec.ref : null, rec.source, rec.utm_source, rec.utm_medium,
                rec.utm_campaign, rec.country).run();
         break;

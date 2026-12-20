@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-labelledby="pk-t pk-d">
+  <title id="pk-t">SALT. electrolyte tabs pack</title>
+  <desc id="pk-d">A black pocket-sized pack of SALT. electrolyte tabs with a foil blister tray of white tablets sliding out, and loose tablets in front. 250mg sodium, 100mg potassium, 0g sugar.</desc>
+  <defs>
+    <linearGradient id="pk-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f4f6"/><stop offset=".45" stop-color="#c7d0d6"/>
+      <stop offset=".55" stop-color="#e7ecef"/><stop offset="1" stop-color="#aeb9c1"/>
+    </linearGradient>
+    <radialGradient id="pk-dome" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#eef3f6" stop-opacity=".6"/><stop offset="1" stop-color="#b8c4cc" stop-opacity=".55"/>
+    </radialGradient>
+    <radialGradient id="pk-tab" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde3e7"/>
+    </radialGradient>
+    <filter id="pk-sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+    <filter id="pk-blur"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="pk-sleeve"><rect width="360" height="232" rx="14"/></clipPath>
+  </defs>
+
+  <!-- blister tray sliding out -->
+  <g transform="translate(250 34) rotate(9)" filter="url(#pk-sh)">
+    <rect width="282" height="184" rx="12" fill="url(#pk-foil)"/>
+    <g id="pk-cell">
+      <circle cx="0" cy="0" r="25" fill="url(#pk-dome)" stroke="#a7b4bd"/>
+      <circle cx="0" cy="0" r="17" fill="url(#pk-tab)"/>
+      <path d="M-9 0h18" stroke="#c3ccd2" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <use href="#pk-cell" x="0" y="0" transform="translate(110 58)"/>
+    <use href="#pk-cell" transform="translate(172 58)"/>
+    <use href="#pk-cell" transform="translate(234 58)"/>
+    <use href="#pk-cell" transform="translate(110 126)"/>
+    <use href="#pk-cell" transform="translate(172 126)"/>
+    <g transform="translate(234 126)"><circle r="25" fill="#bcc6cd" stroke="#98a6b0" stroke-dasharray="4 3"/><path d="M-13 -5l8 4-6 7 10-2 4 9 3-10 9 1-7-7" fill="none" stroke="#8a99a3" stroke-width="1.5"/></g>
+  </g>
+
+  <!-- sleeve -->
+  <g transform="translate(28 120)" filter="url(#pk-sh)">
+    <g clip-path="url(#pk-sleeve)">
+      <rect width="360" height="232" fill="#121212"/>
+      <rect width="360" height="232" fill="url(#pk-foil)" opacity=".04"/>
+      <rect width="7" height="232" fill="#d4f53c"/>
+      <path d="M292 0h22l-58 232h-22z M326 0h14l-58 232h-14z" fill="#d4f53c"/>
+      <path d="M346 0h6l-58 232h-6z" fill="#ffffff" opacity=".7"/>
+    </g>
+    <rect width="360" height="232" rx="14" fill="none" stroke="#2c2c2c"/>
+    <!-- stats row -->
+    <g font-family="IBM Plex Mono, ui-monospace, monospace" fill="#ffffff">
+      <text x="28" y="40" font-size="19" font-weight="600">250<tspan font-size="11">MG</tspan></text>
+      <text x="28" y="54" font-size="8" letter-spacing="1" fill="#9a9a9a">SODIUM</text>
+      <path d="M98 26v30" stroke="#3a3a3a"/>
+      <text x="112" y="40" font-size="19" font-weight="600">100<tspan font-size="11">MG</tspan></text>
+      <text x="112" y="54" font-size="8" letter-spacing="1" fill="#9a9a9a">POTASSIUM</text>
+      <path d="M182 26v30" stroke="#3a3a3a"/>
+      <text x="196" y="40" font-size="19" font-weight="600">0<tspan font-size="11">G</tspan></text>
+      <text x="196" y="54" font-size="8" letter-spacing="1" fill="#9a9a9a">SUGAR</text>
+    </g>
+    <text x="24" y="128" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="900" font-style="italic" font-size="78" letter-spacing="-3" fill="#ffffff">SALT<tspan fill="#d4f53c">.</tspan></text>
+    <g transform="translate(26 144) skewX(-12)">
+      <rect width="222" height="32" fill="#d4f53c"/>
+      <text x="111" y="23" text-anchor="middle" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="800" font-style="italic" font-size="19" fill="#0a0a0a">ELECTROLYTE TABS</text>
+    </g>
+    <text x="28" y="206" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="#bdbdbd">10 TABS · 1 TAB PER 500ML</text>
+    <text x="28" y="221" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4" fill="#d4f53c">ORIGINAL · 0 ADDITIVES</text>
+  </g>
+
+  <!-- loose tablets -->
+  <g>
+    <ellipse cx="448" cy="402" rx="44" ry="9" fill="#000" opacity=".55" filter="url(#pk-blur)"/>
+    <g transform="translate(420 378)"><ellipse cy="7" rx="32" ry="12" fill="#c4ccd1"/><ellipse rx="32" ry="12" fill="url(#pk-tab)"/><path d="M-14 0h28" stroke="#c3ccd2" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g transform="translate(486 394) rotate(-10)"><ellipse cy="7" rx="30" ry="11" fill="#c4ccd1"/><ellipse rx="30" ry="11" fill="url(#pk-tab)"/><path d="M-13 0h26" stroke="#c3ccd2" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g transform="translate(466 352) rotate(62)"><rect x="-12" y="-30" width="24" height="60" rx="12" fill="#c4ccd1"/><rect x="-12" y="-30" width="15" height="60" rx="7.5" fill="url(#pk-tab)"/></g>
+  </g>
+</svg>

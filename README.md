@@ -1,20 +1,23 @@
-# Salt Tabs: pre-launch landing page
+# SALT. electrolyte tabs: pre-launch landing page
 
-Landing page and waitlist for **Salt Tabs**, sugar-free, additive-free electrolyte tablets in a blister pack
+Landing page and waitlist for **SALT.** (working brand name), sugar-free, additive-free electrolyte tablets in a blister pack
 (one tab per 500ml of water). The goal is to explain the product, collect names and emails, run light market
-research (use case, current product, price sensitivity), and later take pre-orders with Stripe.
+research (use case, current product, pack choice, price reaction, flavour votes), and later take pre-orders with Stripe.
 
 ## What's here
 
 ```
 public/                      static site (no build step)
-  index.html                 landing page: hero, problem, product, how/when to use, dashboard, waitlist, FAQ
+  index.html                 landing page: hero → 01 dose (how/when + calculator) → 02 label (facts panel + charts)
+                             → 03 flavours (votes) → 04 pricing → FAQ → email signup
   learn/why-add-electrolytes-to-water/   SEO explainer article
   privacy.html               privacy policy template (served at /privacy)
   app.js                     charts, hydration calculator, signup form, referral links  ← CONFIG at top
   styles.css
   robots.txt, sitemap.xml, site.webmanifest, _headers
-  img/                       SVG product art, OG share image, icons
+  img/pack.svg               product art (also inlined in index.html's hero so it uses the web fonts;
+                             if you edit one, copy it into the other)
+  img/                       OG share image, icons
 functions/api/               Cloudflare Pages Functions (the backend)
   subscribe.js               POST: saves signup to D1, issues a personal SALT-XXXXXX 20% code
   stats.js                   GET: public signup count (drives the "launch batch" progress bar)
@@ -51,7 +54,8 @@ npm run dev            # http://localhost:8788  (ADMIN_TOKEN=dev-token)
 ## Getting your data
 
 - CSV of all signups: `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`
-- Market-research summary (counts by use case, current product, price point, traffic source, country):
+- Market-research summary (counts by use case, current product, pack choice, reaction to the $7.99 price,
+  flavour votes, traffic source, country):
   `https://YOUR-SITE/api/export?format=json&token=YOUR_ADMIN_TOKEN`
 - Each signup has a `code` (their 20% code + referral code), `referred_by` and a `referrals` count.
 
@@ -65,6 +69,12 @@ every signup is forwarded there, so the welcome email with the code is sent auto
    or make one shared code for founders.
 3. Paste the Payment Link into `stripePaymentLink` in `public/app.js`. A "Pre-order now" button then
    appears after signup with the email pre-filled.
+
+## Prices and flavours on the page
+
+Pricing ($7.99 single / $39 monthly 6-pack / $149 team box) and the three flavours under test are
+placeholders for research. Change them in `public/index.html` (Pricing and Flavours sections), and keep the
+`$7.99` survey question and the `tier` options in sync with `functions/api/subscribe.js`.
 
 ## SEO checklist
 
