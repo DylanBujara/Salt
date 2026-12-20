@@ -34,19 +34,27 @@ body{font-family:A;color:${C.ink};background:${C.bg};position:relative;overflow:
 em{font-style:normal;color:${C.lime}}
 `;
 
-// --- icon: a bottle with a tab dropping in ---
-const icon = (size, { stroke = C.lime, tab = C.ink, bg = "none" } = {}) => `
+// --- icon: the breakout wave. A lime drop of sea salt (the tab, the limit) with a wave curling
+// through it; the crest shoots past the edge: "Sweat to the limit. Surge past it."
+// The curl is cut out with a mask, so the background shows through on any colour.
+let iconN = 0;
+const ICON_PATH = {
+  curl: "M4 70 C22 57 38 51 52 55 C65 59 67 75 56 77 C48 78 45 70 51 66.5",
+  body: '<circle cx="46" cy="58" r="34"/><path d="M15 47 C25 19 60 7 97 4 C77 17 67 30 63 47 C51 36 32 36 15 47Z"/>',
+};
+const icon = (size, { stroke = C.lime, bg = "none" } = {}) => {
+  const id = "cut" + ++iconN;
+  return `
 <svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   ${bg !== "none" ? `<rect width="100" height="100" fill="${bg}"/>` : ""}
-  <path d="M41 8h18v10c0 3 2 5 5 7 6 4 9 9 9 15v46a8 8 0 0 1-8 8H35a8 8 0 0 1-8-8V40c0-6 3-11 9-15 3-2 5-4 5-7z"
-        fill="none" stroke="${stroke}" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M30 56h40" stroke="${stroke}" stroke-width="4" opacity=".55"/>
-  <circle cx="50" cy="72" r="11" fill="${tab}"/>
-  <path d="M44 72h12" stroke="${C.bg}" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  <mask id="${id}"><rect width="100" height="100" fill="#fff"/>
+    <path d="${ICON_PATH.curl}" fill="none" stroke="#000" stroke-width="7.5" stroke-linecap="round"/></mask>
+  <g transform="translate(-3 1)" fill="${stroke}"><g mask="url(#${id})">${ICON_PATH.body}</g></g>
 </svg>`;
+};
 
 const wordmark = (px, color = C.ink, dot = C.lime) =>
-  `<div class="wm" style="font-size:${px}px;color:${color}"><span class="l">${BRAND.light}</span>${BRAND.bold}<i style="color:${dot}">.</i></div>`;
+  `<div class="wm" style="font-size:${px}px;color:${color}"><span class="l">${BRAND.light}</span>${BRAND.bold}<svg viewBox="0 0 40 60" style="height:.82em;width:.55em;margin-left:.1em;vertical-align:-.02em;overflow:visible"><path d="M0 60 C6 30 22 10 40 0 C30 14 24 30 20 60Z" fill="${dot}"/></svg></div>`;
 
 // small line icons for highlight covers (stroke = lime)
 const hi = {
@@ -66,7 +74,7 @@ const assets = [
 
   // ---------- profile pictures (one image works on all four platforms; key art stays inside the circle) ----------
   { file: "profile-icon.png", w: 1080, h: 1080, html: `<div class="glow" style="inset:60px"></div><div style="position:relative;height:100%;display:grid;place-items:center">${icon(620)}</div>` },
-  { file: "profile-icon-lime.png", w: 1080, h: 1080, bg: C.lime, html: `<div style="height:100%;display:grid;place-items:center">${icon(620, { stroke: C.bg, tab: C.bg })}</div>` },
+  { file: "profile-icon-lime.png", w: 1080, h: 1080, bg: C.lime, html: `<div style="height:100%;display:grid;place-items:center">${icon(620, { stroke: C.bg })}</div>` },
 
   // ---------- banners ----------
   // YouTube: 2560x1440, everything important inside the centre 1546x423 (shows on every device)

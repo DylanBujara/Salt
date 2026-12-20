@@ -53,16 +53,18 @@ In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold
 
 ## Logo
 
+**The breakout wave.** A lime drop of sea salt with a wave curling through it. The crest breaks past the edge of the drop: sweat to the limit, surge past it. In the wordmark, that crest replaces the full stop after SURGE.
+
 | File | Use |
 |---|---|
 | `logo-wordmark-dark.png` | Main logo on black |
 | `logo-wordmark-light.png` | On white backgrounds (print, partner decks) |
 | `logo-lockup.png` | Icon plus name plus "Sugar-free electrolyte tabs" |
-| `logo-icon.png` / `logo-icon.svg` | The bottle icon on its own |
+| `logo-icon.png` / `logo-icon.svg` | The breakout wave mark on its own |
 
 - Keep clear space around the logo of at least the height of the letter "S".
-- Don't stretch it, recolour SEA, add shadows or put it on busy photos.
-- **Never shorten the name to "SS".** Use the bottle icon where space is tight.
+- Don't stretch it, rotate the mark, recolour SEA, add shadows or put it on busy photos.
+- **Never shorten the name to "SS".** Use the wave mark where space is tight.
 
 ## Files and where they go
 
