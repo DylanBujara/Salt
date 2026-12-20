@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" role="img" aria-labelledby="t d">
+  <title id="t">500ml water bottle with a dissolving Salt tab</title>
+  <desc id="d">A clear 500ml bottle of water with a tablet fizzing as it dissolves and mineralizes the water.</desc>
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe3da" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2ec4b6" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset=".2" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".8" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".5"/>
+    </linearGradient>
+    <clipPath id="body"><path d="M60 70h80v28c0 14 22 24 22 52v228c0 14-10 24-24 24H62c-14 0-24-10-24-24V150c0-28 22-38 22-52z"/></clipPath>
+  </defs>
+  <rect x="66" y="18" width="68" height="40" rx="8" fill="#0b1f33"/>
+  <rect x="66" y="30" width="68" height="4" fill="#24435f"/>
+  <rect x="66" y="40" width="68" height="4" fill="#24435f"/>
+  <rect x="62" y="56" width="76" height="16" rx="4" fill="#c9d6e0"/>
+  <g clip-path="url(#body)">
+    <rect x="30" y="70" width="140" height="370" fill="#eaf6f8"/>
+    <path class="wave" d="M20 150c20-8 40 8 60 0s40-8 60 0 40 8 60 0v300H20z" fill="url(#water)"/>
+    <g class="bubbles" fill="#ffffff">
+      <circle cx="96" cy="330" r="4" opacity=".9"/><circle cx="108" cy="300" r="3" opacity=".8"/>
+      <circle cx="90" cy="270" r="2.5" opacity=".8"/><circle cx="112" cy="240" r="3.5" opacity=".7"/>
+      <circle cx="100" cy="205" r="2" opacity=".7"/><circle cx="86" cy="180" r="3" opacity=".6"/>
+    </g>
+    <ellipse cx="100" cy="388" rx="20" ry="7" fill="#ffffff" stroke="#cfdbe2"/>
+  </g>
+  <path d="M60 70h80v28c0 14 22 24 22 52v228c0 14-10 24-24 24H62c-14 0-24-10-24-24V150c0-28 22-38 22-52z" fill="url(#glass)" stroke="#9fb7c7" stroke-width="2"/>
+  <rect x="44" y="215" width="112" height="62" rx="6" fill="#0b1f33" opacity=".92"/>
+  <text x="100" y="244" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="20" fill="#fff">500ml</text>
+  <text x="100" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" letter-spacing="1.2" fill="#9fd9d3">+ 1 TAB</text>
+</svg>

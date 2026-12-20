@@ -1,0 +1,11 @@
+{
+  "name": "Salt Tabs",
+  "short_name": "Salt",
+  "icons": [
+    { "src": "/img/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/img/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ],
+  "theme_color": "#0b1f33",
+  "background_color": "#f7f5f0",
+  "display": "browser"
+}

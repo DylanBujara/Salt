@@ -1,0 +1,84 @@
+# Salt Tabs: pre-launch landing page
+
+Landing page and waitlist for **Salt Tabs**, sugar-free, additive-free electrolyte tablets in a blister pack
+(one tab per 500ml of water). The goal is to explain the product, collect names and emails, run light market
+research (use case, current product, price sensitivity), and later take pre-orders with Stripe.
+
+## What's here
+
+```
+public/                      static site (no build step)
+  index.html                 landing page: hero, problem, product, how/when to use, dashboard, waitlist, FAQ
+  learn/why-add-electrolytes-to-water/   SEO explainer article
+  privacy.html               privacy policy template (served at /privacy)
+  app.js                     charts, hydration calculator, signup form, referral links  ← CONFIG at top
+  styles.css
+  robots.txt, sitemap.xml, site.webmanifest, _headers
+  img/                       SVG product art, OG share image, icons
+functions/api/               Cloudflare Pages Functions (the backend)
+  subscribe.js               POST: saves signup to D1, issues a personal SALT-XXXXXX 20% code
+  stats.js                   GET: public signup count (drives the "launch batch" progress bar)
+  export.js                  GET: private CSV / JSON export + market-research summary
+schema.sql                   D1 (SQLite) table
+wrangler.toml                Cloudflare config
+```
+
+## Deploy (Cloudflare Pages, free tier)
+
+```bash
+npm install
+npx wrangler login
+npx wrangler d1 create salt-waitlist      # copy the database_id into wrangler.toml
+npm run db:remote                         # create the table
+npx wrangler pages project create salt-tabs --production-branch main
+npm run deploy
+npx wrangler pages secret put ADMIN_TOKEN --project-name salt-tabs   # a long random password
+```
+
+Then in the Cloudflare dashboard → Pages → salt-tabs → Custom domains, add your domain.
+
+**When you have a domain**, find & replace `https://salt-tabs.pages.dev` across `public/` with it
+(canonical tags, Open Graph, JSON-LD, sitemap, robots).
+
+## Run locally
+
+```bash
+npm install
+npm run db:local
+npm run dev            # http://localhost:8788  (ADMIN_TOKEN=dev-token)
+```
+
+## Getting your data
+
+- CSV of all signups: `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`
+- Market-research summary (counts by use case, current product, price point, traffic source, country):
+  `https://YOUR-SITE/api/export?format=json&token=YOUR_ADMIN_TOKEN`
+- Each signup has a `code` (their 20% code + referral code), `referred_by` and a `referrals` count.
+
+Optional: set a `SIGNUP_WEBHOOK_URL` env var (Zapier / Make / Mailchimp / ConvertKit / Klaviyo webhook) and
+every signup is forwarded there, so the welcome email with the code is sent automatically.
+
+## Switching on Stripe pre-orders
+
+1. In Stripe, create a Product + Price and a **Payment Link**. Enable "Allow promotion codes".
+2. Create a 20% coupon. Either bulk-import the `SALT-XXXXXX` codes from the export as promotion codes,
+   or make one shared code for founders.
+3. Paste the Payment Link into `stripePaymentLink` in `public/app.js`. A "Pre-order now" button then
+   appears after signup with the email pre-filled.
+
+## SEO checklist
+
+- [x] Title/description, canonical, Open Graph + Twitter image, favicon/manifest
+- [x] JSON-LD: Organization, Product, FAQPage, Article, Breadcrumbs
+- [x] robots.txt + sitemap.xml, semantic headings, fast static pages, accessible charts
+- [ ] Point a real domain at it and update URLs (above)
+- [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools
+- [ ] Add analytics (Plausible or GA4; `app.js` already fires `signup_quick` / `signup_full` events)
+- [ ] Publish more `/learn/` articles that target searches like "electrolytes without sugar",
+      "salt tablets for athletes", "does RO water need minerals", "how much sodium per hour running"
+
+## Before launch: claims and formula
+
+Nutrition values on the page (250mg sodium / 100mg potassium / 25mg magnesium) are a **target formula**
+and labelled as such. Confirm them with your manufacturer, and have health wording reviewed for your market
+(e.g. TGA/FSANZ, FDA/FTC, EFSA) before you sell.
