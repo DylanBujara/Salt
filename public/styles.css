@@ -1,4 +1,12 @@
 /* ===== SALT. — landing page (dark / lime) ===== */
+/* ===== Fonts (self-hosted, latin subset) ===== */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/fonts/archivo-italic.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/plexmono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/plexmono-500.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/plexmono-600.woff2) format("woff2"); }
+
+
 :root {
   color-scheme: dark;
   --bg: #0a0a0a;
@@ -35,7 +43,7 @@ p { margin: 0 0 1em; }
 .small { font-size: .92rem; }
 .tiny { font-size: .78rem; }
 .muted { color: var(--muted); }
-.sr-only, .hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-only, .hp { position: absolute !important; left: 0; top: 0; width: 1px !important; height: 1px !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; margin: 0 !important; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; flex: none !important; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--lime); color: #000; padding: 8px 14px; z-index: 100; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
@@ -67,7 +75,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .nav-links { display: none; } }
 
 /* ===== Hero ===== */
-.hero { padding: 56px 0 96px; }
+.hero { padding: 56px 0 96px; overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
 .bignum { display: flex; align-items: flex-end; gap: 28px; margin: 28px 0 34px; flex-wrap: wrap; }
 .bignum-n { font: 500 clamp(7rem, 15vw, 12rem)/.82 var(--mono); color: var(--lime); letter-spacing: -.04em; font-variant-numeric: slashed-zero; }
@@ -82,8 +90,7 @@ p { margin: 0 0 1em; }
 
 .hero-art { position: relative; }
 .hero-art[data-hero3d] { aspect-ratio: 1 / 1; display: flex; align-items: center; }
-.h3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; transition: opacity .25s linear;
-  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
+.h3d-canvas { transition: opacity .25s linear; } /* layout is set inline by hero3d.js */
 .hero-art.h3d-ready > svg { display: none; }
 .h3d-capture .h3d-steps li, .h3d-capture .h3d-steps, .h3d-capture .h3d-canvas { transition: none; }
 .h3d-steps { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); z-index: 2; display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; opacity: 0; transition: opacity .4s; }

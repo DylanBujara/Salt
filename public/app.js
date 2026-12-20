@@ -281,6 +281,15 @@
     });
   }
 
+  // ---- 3D hero: load only after the page has finished loading, so it never slows first paint ----
+  const heroBox = $("[data-hero3d]");
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (heroBox && heroBox.dataset.hero3dSrc && !saveData) {
+    const go = () => { const s = document.createElement("script"); s.type = "module"; s.src = heroBox.dataset.hero3dSrc; document.head.appendChild(s); };
+    const later = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 600));
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+  }
+
   function showSuccess(name, data) {
     const card = $(".form-card");
     $("#join-form").hidden = true;

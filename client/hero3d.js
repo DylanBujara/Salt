@@ -119,11 +119,16 @@ function fresnelMaterial(color, base, intensity, power) {
 
 // ---------- scene ----------
 export function initHero3D(container, opts = {}) {
+  const coarse = window.matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 600;
   const canvas = document.createElement("canvas");
   canvas.className = "h3d-canvas";
+  // inline layout so the canvas can never affect page height, even if the stylesheet is stale or missing
+  canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1;" +
+    "-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);";
   canvas.setAttribute("aria-hidden", "true");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opts.capture });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+  renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -142,7 +147,7 @@ export function initHero3D(container, opts = {}) {
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(4, 9, 7);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(key.shadow.camera, { left: -6, right: 12, top: 8, bottom: -6, near: 1, far: 30 });
   key.shadow.radius = 6;
   key.shadow.bias = -0.0004;
@@ -374,35 +379,63 @@ export function initHero3D(container, opts = {}) {
     steps.forEach((el, i) => el.classList.toggle("on", step === 3 || i === step));
   }
 
+  // ----- sizing: driven only by the container's width, never by the canvas -----
+  const cs = getComputedStyle(container);
+  if (cs.position === "static") container.style.position = "relative";
+  if (!cs.aspectRatio || cs.aspectRatio === "auto") container.style.aspectRatio = "1 / 1";
+  let lastW = 0, lastH = 0;
   function resize() {
-    const w = container.clientWidth, h = container.clientHeight;
-    if (!w || !h) return;
+    const r = container.getBoundingClientRect();
+    const w = Math.round(Math.min(r.width, 1600)), h = Math.round(Math.min(r.height, 1600));
+    if (!w || !h || (w === lastW && h === lastH)) return;
+    lastW = w; lastH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // keep the action framed on narrow screens
-    camera.fov = w / h < 0.9 ? 42 : 35;
+    camera.fov = w / h < 0.9 ? 42 : 35; // keep the action framed in tall boxes
     camera.updateProjectionMatrix();
   }
 
   container.prepend(canvas);
   resize();
-  new ResizeObserver(resize).observe(container);
+  new ResizeObserver(() => requestAnimationFrame(resize)).observe(container);
+
+  const fallback = container.querySelector(":scope > svg, :scope > img");
+  const ready = (...cls) => { container.classList.add("h3d-ready", ...cls); if (fallback) fallback.style.display = "none"; };
+  const giveUp = () => { container.classList.remove("h3d-ready"); canvas.remove(); if (fallback) fallback.style.display = ""; };
 
   function renderAt(t) { update(t % LOOP); renderer.render(scene, camera); }
 
-  if (opts.still) { renderAt(3.6); container.classList.add("h3d-ready"); return { renderAt }; }
-  if (opts.capture) { renderAt(0); container.classList.add("h3d-ready", "h3d-capture"); return { renderAt, LOOP }; }
+  if (opts.still) { renderAt(3.6); ready(); return { renderAt }; }
+  if (opts.capture) { renderAt(0); ready("h3d-capture"); return { renderAt, LOOP }; }
 
-  let visible = true, last = performance.now(), clock = 0;
-  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(container);
+  let running = true, visible = true, last = performance.now(), clock = 0;
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); running = false; giveUp(); });
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.02 }).observe(container);
+
+  // adaptive quality: if frames are slow, lower resolution; if still slow, show a still frame
+  let slowFrames = 0, sampled = 0;
+  function adapt(dt) {
+    if (sampled > 240) return;
+    sampled++;
+    if (dt > 1 / 28) slowFrames++;
+    if (sampled % 60 === 0) {
+      if (slowFrames > 30) {
+        if (pixelRatio > 0.8) { pixelRatio = Math.max(0.75, pixelRatio - 0.5); renderer.setPixelRatio(pixelRatio); lastW = 0; resize(); }
+        else { running = false; renderAt(3.6); steps.forEach((el) => el.classList.add("on")); }
+      }
+      slowFrames = 0;
+    }
+  }
+
   function frame(now) {
+    if (!running) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (visible && !document.hidden) { clock += dt; renderAt(clock); }
+    if (visible && !document.hidden) { clock += dt; renderAt(clock); adapt(dt); }
     requestAnimationFrame(frame);
   }
   renderAt(0);
-  container.classList.add("h3d-ready");
+  ready();
   requestAnimationFrame(frame);
   return { renderAt, LOOP };
 }
@@ -410,17 +443,20 @@ export function initHero3D(container, opts = {}) {
 // ---------- auto start ----------
 async function boot() {
   const el = document.querySelector("[data-hero3d]");
-  if (!el) return;
-  const params = new URLSearchParams(location.search);
-  const capture = params.has("capture");
+  if (!el || el.dataset.h3dBooted) return;
+  el.dataset.h3dBooted = "1";
+  const capture = new URLSearchParams(location.search).has("capture");
   try {
     const test = document.createElement("canvas");
-    if (!(test.getContext("webgl2") || test.getContext("webgl"))) return; // keep SVG fallback
-    await Promise.all([
-      document.fonts.load('italic 900 100px "Archivo"'),
-      document.fonts.load('italic 800 50px "Archivo"'),
-      document.fonts.load('600 40px "IBM Plex Mono"'),
-      document.fonts.load('400 20px "IBM Plex Mono"'),
+    if (!(test.getContext("webgl2") || test.getContext("webgl"))) return; // keep the SVG
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('italic 900 100px "Archivo"'),
+        document.fonts.load('italic 800 50px "Archivo"'),
+        document.fonts.load('600 40px "IBM Plex Mono"'),
+        document.fonts.load('400 20px "IBM Plex Mono"'),
+      ]),
+      new Promise((r) => setTimeout(r, 2500)),
     ]).catch(() => {});
     const still = !capture && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.__hero3d = initHero3D(el, { still, capture });

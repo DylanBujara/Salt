@@ -7,8 +7,9 @@
     "dev": "wrangler dev --var ADMIN_TOKEN:dev-token",
     "db:local": "wrangler d1 execute salt-waitlist --local --file=schema.sql",
     "db:remote": "wrangler d1 execute salt-waitlist --remote --file=schema.sql",
-    "deploy": "npm run build:3d && wrangler deploy",
-    "build:3d": "esbuild client/hero3d.js --bundle --minify --format=esm --target=es2020 --outfile=public/hero3d.js"
+    "deploy": "npm run build && wrangler deploy",
+    "build:3d": "esbuild client/hero3d.js --bundle --minify --format=esm --target=es2020 --outfile=public/hero3d.js",
+    "build": "npm run build:3d && node scripts/stamp.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
