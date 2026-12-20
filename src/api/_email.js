@@ -50,7 +50,7 @@ export async function sendWelcome(env, to, data) {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
     body: JSON.stringify({
-      from: env.EMAIL_FROM || "SALT. <hello@drinksalt.com>",
+      from: env.EMAIL_FROM || "SALT. <onboarding@resend.dev>",
       to: [to],
       reply_to: env.EMAIL_REPLY_TO || undefined,
       subject: msg.subject,

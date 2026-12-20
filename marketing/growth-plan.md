@@ -1,6 +1,6 @@
 # SALT. pre-launch growth plan: SEO + organic social
 
-**Goal:** get the right people to drinksalt.com, teach them why plain filtered water isn't enough, and collect
+**Goal:** get the right people to the site (salt-tabs.crme.workers.dev), teach them why plain filtered water isn't enough, and collect
 signups and survey answers that prove (or disprove) demand **before** spending on manufacturing.
 
 Every link you post carries a tag (`utm_source`), and the site saves it with each signup. So you'll know
@@ -34,7 +34,7 @@ quote (for example, how many units you need to sell to cover the minimum order a
 
 Only you can do this part: the platforms need your phone number and your own login.
 
-1. **Handle:** try to get the same name everywhere. First choice `@drinksalt`; backups `@drinksalt.co`,
+1. **Handle:** try to get the same name everywhere. First choice `@drinksalt`; backups `@drinksalt_`,
    `@drink.salt`, `@saltdrinks`. Check all four platforms before committing.
 2. **Accounts:**
    - **TikTok:** switch to a *Business account* (Settings → Account) for analytics and a clickable bio link.
@@ -49,11 +49,11 @@ Only you can do this part: the platforms need your phone number and your own log
 
    | Platform | Bio link |
    |---|---|
-   | TikTok | `https://drinksalt.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
-   | Instagram | `https://drinksalt.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
-   | YouTube | `https://drinksalt.com/?utm_source=youtube&utm_medium=social&utm_campaign=bio` |
-   | Facebook | `https://drinksalt.com/?utm_source=facebook&utm_medium=social&utm_campaign=bio` |
-   | Reddit / forums | `https://drinksalt.com/?utm_source=reddit&utm_medium=community` |
+   | TikTok | `https://salt-tabs.crme.workers.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
+   | Instagram | `https://salt-tabs.crme.workers.dev/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
+   | YouTube | `https://salt-tabs.crme.workers.dev/?utm_source=youtube&utm_medium=social&utm_campaign=bio` |
+   | Facebook | `https://salt-tabs.crme.workers.dev/?utm_source=facebook&utm_medium=social&utm_campaign=bio` |
+   | Reddit / forums | `https://salt-tabs.crme.workers.dev/?utm_source=reddit&utm_medium=community` |
 
 6. **Scheduling (free):** Meta Business Suite posts to Instagram + Facebook together. TikTok and YouTube
    Studio both have built-in schedulers on desktop. Batch-film on Sunday and schedule the week.
@@ -175,7 +175,7 @@ Keep each one under 35 seconds. Film vertical, face to camera, lots of light, ca
 
 **Script 6: How much salt do you sweat?** (Day 11)
 - HOOK: "Here's how much salt you lose at the gym."
-- Screen-record drinksalt.com/#calculator. Move the sliders to your weight, 60 minutes, hard, warm.
+- Screen-record salt-tabs.crme.workers.dev/#calculator. Move the sliders to your weight, 60 minutes, hard, warm.
 - "About X mg of sodium gone. One tab puts 250 mg back."
 - CTA: "Try it with your own numbers: link in bio."
 
@@ -218,8 +218,9 @@ Fast pages (Lighthouse: performance 99, SEO 100, accessibility 100), titles and 
 structured data, sitemap, robots.txt, share images, mobile layout, one explainer article.
 
 ### Do this week (about 30 minutes)
-1. **Google Search Console** (search.google.com/search-console): add `drinksalt.com` as a *Domain* property. Since the
-   domain is on Cloudflare, it can verify automatically. Then **Sitemaps → submit `https://drinksalt.com/sitemap.xml`**.
+1. **Google Search Console** (search.google.com/search-console): add `https://salt-tabs.crme.workers.dev/` as a
+   *URL prefix* property and pick **HTML tag** verification. Send me the `content="..."` value it shows (it is not a
+   secret) and I'll add the tag to the page. Then **Sitemaps → submit `https://salt-tabs.crme.workers.dev/sitemap.xml`**.
 2. **Bing Webmaster Tools:** import from Search Console in one click (this also covers DuckDuckGo and Yahoo).
 3. **Cloudflare Web Analytics:** dashboard → Analytics & Logs → Web Analytics → add the site. Free, cookie-free, and
    gives you visitor numbers for the conversion-rate target.
@@ -263,7 +264,7 @@ and a waitlist call-to-action. Repurpose each article as 2–3 short videos, and
 
 ## 8. Weekly review (15 minutes, every Monday)
 
-1. Open `https://drinksalt.com/api/export?format=json&token=YOUR_PASSWORD` and note `total`, `by_utm_source`,
+1. Open `https://salt-tabs.crme.workers.dev/api/export?format=json&token=YOUR_PASSWORD` and note `total`, `by_utm_source`,
    `by_price_reaction`, `by_tier`, `flavour_votes`.
 2. In each app, note the top 3 videos by views **and** by link clicks.
 3. Next week: make 2 more of whatever brought the most *signups* (not just views).

@@ -35,9 +35,9 @@ Settings → Build). Every push to the production branch builds and deploys auto
 - Build command: none · Deploy command: `npx wrangler deploy` · Root directory: `/`
 - The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
 - Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
-- Live at `https://drinksalt.com` (custom domain on the Worker: Settings → Domains & Routes).
-  The fallback address `salt-tabs.<your-subdomain>.workers.dev` also works.
-- If the domain ever changes, find & replace `https://drinksalt.com` across `public/`.
+- Live at `https://salt-tabs.crme.workers.dev`. Every canonical link, sitemap entry, share image and email link uses it.
+- Moving to a custom domain later: attach it under Settings → Domains & Routes, find & replace
+  `https://salt-tabs.crme.workers.dev` across `public/`, `marketing/` and `wrangler.toml` (`SITE_URL`), then redeploy.
 
 If a build fails at "Cloning repository", give the **Cloudflare Workers and Pages** GitHub App access to this
 repo (GitHub → Settings → Applications → Installed GitHub Apps → Configure), then reconnect the repo under
@@ -72,12 +72,17 @@ for browsers without WebGL. Visitors with "reduce motion" switched on see a stil
 
 New signups get an email with their founder code and referral link, sent through [Resend](https://resend.com) (free for 3,000 emails a month). The code is in `src/api/_email.js`. Nothing is sent until the key exists, and the page only says "we've emailed it" when an email actually went out.
 
-1. Create a Resend account, then **Domains → Add domain → drinksalt.com**. Resend gives you DNS records. Since the domain is on Cloudflare, use Resend's "Sign in to Cloudflare" button, or add the records under Cloudflare → drinksalt.com → DNS. Wait until it shows **Verified**.
-2. In Resend: **API Keys → Create** (permission: sending access, domain: drinksalt.com).
+Resend can only email *other people* from a domain you own and have verified. A workers.dev address can't be verified, so until a custom domain is connected:
+
+- **Testing now:** leave `EMAIL_FROM` unset. Emails go out from Resend's test sender `onboarding@resend.dev`, which only delivers to the email address your Resend account is registered with. Sign up on the site with that address to see the email.
+- **Real signups:** connect a domain first, then follow the steps below and set `EMAIL_FROM` (for example `SALT. <hello@yourdomain>`).
+
+1. Create a Resend account, then **Domains → Add domain → your domain**. Resend gives you DNS records. If the domain is on Cloudflare, use Resend's "Sign in to Cloudflare" button, or add the records under Cloudflare → your domain → DNS. Wait until it shows **Verified**.
+2. In Resend: **API Keys → Create** (permission: sending access).
 3. In Cloudflare: **Workers & Pages → the worker → Settings → Variables and Secrets → Add → Secret**, name `RESEND_API_KEY`, then paste the key there (never in chat or in the repo).
 4. Sign up on the site with a fresh email to test. Failures show in the worker's **Logs** tab as `welcome email failed`.
 
-Optional variables: `EMAIL_FROM` (default `SALT. <hello@drinksalt.com>`) and `EMAIL_REPLY_TO` (an inbox you read, so replies reach you). `SITE_URL` in `wrangler.toml` sets the links in the email.
+Optional variables: `EMAIL_FROM` (default `SALT. <onboarding@resend.dev>`, the Resend test sender) and `EMAIL_REPLY_TO` (an inbox you read, so replies reach you). `SITE_URL` in `wrangler.toml` sets the links in the email.
 
 ## Getting your data
 
