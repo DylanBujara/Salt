@@ -51,6 +51,17 @@ npm run db:local
 npm run dev            # http://localhost:8787  (ADMIN_TOKEN=dev-token)
 ```
 
+## 3D hero animation
+
+The hero is a live three.js scene (`client/hero3d.js`): gum-style pack → blister slides out → a tab pops →
+drops into a 500ml bottle → fizzes, with Pop / Drop / Drink captions. It's bundled into `public/hero3d.js`
+(about 140 KB gzipped, loaded after the page). The static pack SVG shows first, and stays as the fallback
+for browsers without WebGL. Visitors with "reduce motion" switched on see a still frame.
+
+- After editing `client/hero3d.js`, run `npm run build:3d` and commit `public/hero3d.js` (Cloudflare doesn't build it).
+- MP4 for social/ads: `media/salt-hero-1080.mp4` (1080×1080, 12s loop). Re-record with
+  `npm run dev` then `node scripts/record-hero.js` (needs ffmpeg).
+
 ## Getting your data
 
 - CSV of all signups: `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`
