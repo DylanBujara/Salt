@@ -42,7 +42,7 @@
   // ---- Tooltip ----
   const tip = document.createElement("div");
   tip.className = "tip";
-  tip.setAttribute("role", "tooltip");
+  tip.setAttribute("aria-hidden", "true"); // values are also in each chart's table view and label
   document.body.appendChild(tip);
   const showTip = (e, html) => {
     tip.innerHTML = html;

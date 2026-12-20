@@ -248,6 +248,14 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .price li { padding: 9px 0 9px 26px; border-top: 1px solid var(--line); position: relative; color: #cfcfcf; }
 .price li::before { content: "+"; position: absolute; left: 0; color: var(--lime); font-family: var(--mono); }
 @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
+.prices > *, .flavours > *, .tiles > *, .steps > *, .charts > *, .label-grid > *, .join-grid > *, .hero-grid > * { min-width: 0; }
+@media (max-width: 400px) {
+  .price { padding: 28px 20px; }
+  .price-amt { flex-wrap: wrap; gap: 4px 12px; }
+  .price-amt b { font-size: clamp(2.2rem, 12vw, 3.4rem); }
+  .tile-num { font-size: 2.8rem; }
+  .form-card, .dash { padding: 20px; }
+}
 
 /* ===== FAQ ===== */
 .faq { border-top: 1px solid var(--line); margin-top: 40px; }
@@ -297,7 +305,7 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .footer a { color: #cfcfcf; text-decoration: none; font: 400 .95rem var(--mono); }
 .footer a:hover { color: var(--lime); }
 .footer .logo { font: italic 900 2rem var(--font); color: var(--text); }
-.disclaimer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 22px; color: #6f6f6f; }
+.disclaimer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 22px; color: #8f8f8f; }
 @media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr; } }
 
 /* ===== Reveal ===== */

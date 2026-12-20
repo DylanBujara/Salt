@@ -448,7 +448,15 @@ async function boot() {
   const capture = new URLSearchParams(location.search).has("capture");
   try {
     const test = document.createElement("canvas");
-    if (!(test.getContext("webgl2") || test.getContext("webgl"))) return; // keep the SVG
+    const gl = test.getContext("webgl2") || test.getContext("webgl");
+    if (!gl) return; // keep the SVG
+    // No graphics chip (software rendering, e.g. SwiftShader/llvmpipe, or speed-test robots):
+    // the animation would hog the processor, so keep the still pack art instead.
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    const forced = new URLSearchParams(location.search).has("force3d");
+    if (!forced && !capture && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) return;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
     await Promise.race([
       Promise.all([
         document.fonts.load('italic 900 100px "Archivo"'),

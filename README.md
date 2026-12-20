@@ -58,7 +58,13 @@ drops into a 500ml bottle → fizzes, with Pop / Drop / Drink captions. It's bun
 (about 140 KB gzipped, loaded after the page). The static pack SVG shows first, and stays as the fallback
 for browsers without WebGL. Visitors with "reduce motion" switched on see a still frame.
 
-- After editing `client/hero3d.js`, run `npm run build:3d` and commit `public/hero3d.js` (Cloudflare doesn't build it).
+- **After editing `client/hero3d.js`, `public/styles.css` or `public/app.js`, run `npm run build` and commit the
+  results.** It rebuilds `public/hero3d.js` and stamps `?v=<hash>` onto CSS/JS links so visitors never get a stale
+  cached file. Cloudflare doesn't run a build step.
+- The 3D only starts after the page has fully loaded, lowers its resolution on slow devices, and is skipped
+  (still art shown) for reduced-motion visitors, browsers without WebGL, and machines with no graphics chip
+  (software rendering, which includes speed-test robots). Add `?force3d=1` to the URL to force it on.
+- Fonts are self-hosted in `public/fonts/` (latin subset) and preloaded; no Google Fonts requests.
 - MP4 for social/ads: `media/salt-hero-1080.mp4` (1080×1080, 12s loop). Re-record with
   `npm run dev` then `node scripts/record-hero.js` (needs ffmpeg).
 
