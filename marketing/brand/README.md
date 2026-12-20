@@ -2,7 +2,7 @@
 
 Everything you need to set up and post on TikTok, Instagram, YouTube Shorts and Facebook. The images in this folder are made by `scripts/brand-kit.js`. To change the name, handle or tagline, edit the `BRAND` block at the top of that script and run `node scripts/brand-kit.js`. SeaSurge is a working name to launch the accounts with; it can change later (see [`../naming-research.md`](../naming-research.md)).
 
-> The website still says **SALT.** Before you post, switch the site to SeaSurge, so the accounts and the site match.
+> The website uses the same name, logo and palette, so the accounts and the site match. Founder codes now start with SURGE-; codes from before the rename (SALT-) still work.
 
 ## The brand in one line
 

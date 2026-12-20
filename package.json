@@ -2,7 +2,7 @@
   "name": "salt-tabs",
   "private": true,
   "version": "0.1.0",
-  "description": "Pre-launch landing page and waitlist for Salt Tabs electrolyte tablets",
+  "description": "Pre-launch landing page and waitlist for SeaSurge electrolyte tablets",
   "scripts": {
     "dev": "wrangler dev --var ADMIN_TOKEN:dev-token",
     "db:local": "wrangler d1 execute salt-waitlist --local --file=schema.sql",

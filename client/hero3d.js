@@ -1,9 +1,10 @@
-// SALT. hero animation: gum-style pack → blister slides out → tab pops → drops into a 500ml bottle → fizz.
+// SeaSurge hero animation: gum-style pack → blister slides out → tab pops → drops into a 500ml bottle → fizz.
 // Built with three.js and bundled by `npm run build:3d` into public/hero3d.js.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const LIME = "#d4f53c";
+const LIME = "#3df5d0"; // surge aqua (brand accent)
+const NAVY = "#0b2a37";
 const LOOP = 12; // seconds
 
 // ---------- timing helpers ----------
@@ -40,8 +41,8 @@ function canvasTex(w, h, draw, renderer) {
 }
 
 function drawLabel(g, w, h) {
-  g.fillStyle = "#121212"; g.fillRect(0, 0, w, h);
-  // lime edge + racing stripes
+  g.fillStyle = NAVY; g.fillRect(0, 0, w, h);
+  // aqua edge + racing stripes
   g.fillStyle = LIME; g.fillRect(0, 0, 18, h);
   g.save(); g.translate(w * 0.80, 0); g.transform(1, 0, -0.26, 1, 0, 0);
   g.fillRect(0, 0, 62, h); g.fillRect(96, 0, 36, h); g.fillStyle = "#e9e9e9"; g.fillRect(156, 0, 14, h);
@@ -51,31 +52,37 @@ function drawLabel(g, w, h) {
     g.fillStyle = "#fff"; g.font = '600 52px "IBM Plex Mono", monospace'; g.fillText(big, x, 104);
     const bw = g.measureText(big).width;
     g.font = '600 26px "IBM Plex Mono", monospace'; g.fillText(unit, x + bw + 4, 104);
-    g.fillStyle = "#9a9a9a"; g.font = '400 20px "IBM Plex Mono", monospace'; g.fillText(small, x, 138);
+    g.fillStyle = "#8aa3ab"; g.font = '400 20px "IBM Plex Mono", monospace'; g.fillText(small, x, 138);
   };
   stat(70, "250", "MG", "SODIUM"); stat(290, "100", "MG", "POTASSIUM"); stat(510, "0", "G", "SUGAR");
-  g.fillStyle = "#3a3a3a"; g.fillRect(262, 64, 2, 80); g.fillRect(482, 64, 2, 80);
+  g.fillStyle = "#24505f"; g.fillRect(262, 64, 2, 80); g.fillRect(482, 64, 2, 80);
   // logo
-  g.fillStyle = "#fff"; g.font = 'italic 900 210px "Archivo", "Arial Black", sans-serif';
-  g.fillText("SALT", 58, 370);
-  const lw = g.measureText("SALT").width;
-  g.fillStyle = LIME; g.fillText(".", 58 + lw - 6, 370);
+  g.fillStyle = "#f4f1ea"; g.font = 'italic 300 96px "Archivo", "Arial Black", sans-serif';
+  g.fillText("SEA", 58, 350);
+  const sw = g.measureText("SEA").width;
+  g.font = 'italic 900 96px "Archivo", "Arial Black", sans-serif';
+  g.fillText("SURGE", 58 + sw, 350);
+  const lw = 58 + sw + g.measureText("SURGE").width + 8;
+  // the crest: a blade rising past the word (same shape as the logo)
+  g.fillStyle = LIME; g.beginPath();
+  g.moveTo(lw, 350); g.bezierCurveTo(lw + 12, 295, lw + 43, 257, lw + 79, 238);
+  g.bezierCurveTo(lw + 59, 264, lw + 47, 295, lw + 40, 350); g.closePath(); g.fill();
   // banner
   g.save(); g.translate(66, 408); g.transform(1, 0, -0.21, 1, 0, 0);
   g.fillStyle = LIME; g.fillRect(0, 0, 560, 82);
-  g.fillStyle = "#0a0a0a"; g.font = 'italic 800 50px "Archivo", "Arial Black", sans-serif';
+  g.fillStyle = "#06202b"; g.font = 'italic 800 50px "Archivo", "Arial Black", sans-serif';
   g.textAlign = "center"; g.fillText("ELECTROLYTE TABS", 288, 60);
   g.restore();
   g.textAlign = "left";
-  g.fillStyle = "#bdbdbd"; g.font = '400 24px "IBM Plex Mono", monospace';
+  g.fillStyle = "#b8c6c8"; g.font = '400 24px "IBM Plex Mono", monospace';
   g.fillText("10 TABS · 1 TAB PER 500ML", 70, 548);
   g.fillStyle = LIME; g.fillText("ORIGINAL · 0 ADDITIVES", 70, 584);
 }
 
 function drawSide(g, w, h) {
-  g.fillStyle = "#121212"; g.fillRect(0, 0, w, h);
+  g.fillStyle = NAVY; g.fillRect(0, 0, w, h);
   g.fillStyle = LIME; g.fillRect(0, h - 10, w, 10);
-  g.fillStyle = "#cfcfcf"; g.font = '500 30px "IBM Plex Mono", monospace';
+  g.fillStyle = "#c9d3d3"; g.font = '500 30px "IBM Plex Mono", monospace';
   g.fillText("SUGAR-FREE ELECTROLYTE TABS", 60, 80);
   g.fillStyle = LIME; g.textAlign = "right"; g.fillText("POP · DROP · DRINK", w - 60, 80); g.textAlign = "left";
 }
@@ -155,7 +162,7 @@ export function initHero3D(container, opts = {}) {
   const rim = new THREE.DirectionalLight(0xffdcaa, 1.6);
   rim.position.set(-6, 4, -6);
   scene.add(rim);
-  const limeFill = new THREE.PointLight(0xd4f53c, 3, 7, 2);
+  const limeFill = new THREE.PointLight(0x3df5d0, 3, 7, 2);
   limeFill.position.set(1, 1.2, 2.6);
   scene.add(limeFill);
 
@@ -170,7 +177,7 @@ export function initHero3D(container, opts = {}) {
   const pack = new THREE.Group();
   scene.add(pack);
   const SW = 3.2, SH = 0.45, SD = 1.9, TH = 0.03;
-  const black = new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.55, metalness: 0.1 });
+  const black = new THREE.MeshStandardMaterial({ color: 0x0b2a37, roughness: 0.55, metalness: 0.1 });
   const labelTex = canvasTex(1024, 608, drawLabel, renderer);
   const labelMat = new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.45, metalness: 0.05 });
   const sideTex = canvasTex(1024, 144, drawSide, renderer);
@@ -187,7 +194,7 @@ export function initHero3D(container, opts = {}) {
   const endCap = new THREE.Mesh(new THREE.BoxGeometry(TH, SH, SD), black);
   endCap.position.x = -SW / 2 + TH / 2;
   // lime lip around the open end
-  const lipMat = new THREE.MeshStandardMaterial({ color: LIME, roughness: 0.4, emissive: 0x2a3300 });
+  const lipMat = new THREE.MeshStandardMaterial({ color: LIME, roughness: 0.4, emissive: 0x0a3a32 });
   const lipT = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.035, SD), lipMat); lipT.position.set(SW / 2 - 0.02, SH / 2 - 0.01, 0);
   const lipB = lipT.clone(); lipB.position.y = -SH / 2 + 0.01;
   [top, bottom, front, back, endCap, lipT, lipB].forEach((m) => { m.castShadow = true; m.receiveShadow = true; pack.add(m); });

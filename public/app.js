@@ -1,4 +1,4 @@
-/* Salt Tabs landing page */
+/* SeaSurge landing page */
 (() => {
   "use strict";
 
@@ -58,7 +58,7 @@
     { label: "Purified / RO", note: "bottled", na: 1, k: 0, mg: 0 },
     { label: "Spring water", note: "typical", na: 5, k: 1, mg: 8 },
     { label: "Tap water", note: "typical city", na: 10, k: 1, mg: 4 },
-    { label: "+ 1 SALT. tab", note: "target formula", na: 250, k: 100, mg: 25, us: true },
+    { label: "+ 1 SeaSurge tab", note: "target formula", na: 250, k: 100, mg: 25, us: true },
   ];
   const SERIES = [
     { key: "na", name: "Sodium", color: "var(--s1)" },
@@ -69,7 +69,7 @@
     { label: "Sports drink", note: "typical", g: 30 },
     { label: "Coconut water", note: "typical", g: 25 },
     { label: "Electrolyte mix", note: "typical sachet", g: 11 },
-    { label: "SALT. tab", note: "per tab", g: 0, us: true },
+    { label: "SeaSurge tab", note: "per tab", g: 0, us: true },
   ];
 
   function hbar(container, rows, series, unit, maxVal) {
@@ -296,7 +296,7 @@
     const s = $(".success", card);
     s.hidden = false;
     $("[data-name]", s).textContent = name;
-    const code = data.code || "SALT-EARLY";
+    const code = data.code || "SURGE-EARLY";
     $("[data-code]", s).textContent = code;
     $("[data-email-note]", s).textContent = data.emailed ? "We've emailed it to you too (check spam). " : data.email_enabled && data.new === false ? "It's also in the email we sent when you joined. " : "Save this code. ";
     const link = `${location.origin}/?ref=${encodeURIComponent(data.referral || code)}`;

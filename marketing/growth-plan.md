@@ -1,4 +1,4 @@
-# SALT. pre-launch growth plan: SEO + organic social
+# SeaSurge pre-launch growth plan: SEO + organic social
 
 **Goal:** get the right people to the site (salt-tabs.crme.workers.dev), teach them why plain filtered water isn't enough, and collect
 signups and survey answers that prove (or disprove) demand **before** spending on manufacturing.
@@ -39,9 +39,9 @@ Only you can do this part: the platforms need your phone number and your own log
 2. **Accounts:**
    - **TikTok:** switch to a *Business account* (Settings → Account) for analytics and a clickable bio link.
    - **Instagram:** *Professional → Creator or Business*. Connect it to the Facebook Page.
-   - **Facebook:** create a *Page* (not a personal profile) called "SALT. Electrolyte Tabs".
+   - **Facebook:** create a *Page* (not a personal profile) called "SeaSurge | Electrolyte Tabs".
    - **YouTube:** create a channel `@drinksalt`. Shorts need no extra setup.
-3. **Profile picture:** `public/img/apple-touch-icon.png` (the white tab with the lime line), or the SALT. logo on black.
+3. **Profile picture:** `marketing/brand/profile-icon.png` (the aqua breakout wave on navy). See `marketing/brand/README.md`.
 4. **Bio (copy-paste):**
    > Sugar-free electrolyte tabs. 1 tab = 1 bottle. 0 sugar, 0 additives.
    > Launching 2027. Founders get 20% off ↓
@@ -170,7 +170,7 @@ Keep each one under 35 seconds. Film vertical, face to camera, lots of light, ca
 **Script 5: Sports drink label teardown** (Day 8)
 - HOOK: "Read the back of your sports drink with me."
 - Point to sugar, sweeteners, colours and flavours. "That's a lot of extras to get a bit of salt."
-- Show the SALT. label graphic: "Three minerals. Nothing else."
+- Show the SeaSurge label graphic: "Three minerals. Nothing else."
 - CTA: "Founders get 20% off. Link in bio."
 
 **Script 6: How much salt do you sweat?** (Day 11)

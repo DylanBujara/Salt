@@ -12,5 +12,5 @@ export function makeCode() {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   let s = "";
   for (const b of bytes) s += ALPHABET[b % ALPHABET.length];
-  return `SALT-${s}`;
+  return `SURGE-${s}`; // codes made before the rename start with SALT- and still work
 }

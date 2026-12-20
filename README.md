@@ -1,6 +1,6 @@
-# SALT. electrolyte tabs: pre-launch landing page
+# SeaSurge electrolyte tabs: pre-launch landing page
 
-Landing page and waitlist for **SALT.** (working brand name), sugar-free, additive-free electrolyte tablets in a blister pack
+Landing page and waitlist for **SeaSurge** (working brand name; renamed from SALT. in December 2026), sugar-free, additive-free electrolyte tablets in a blister pack
 (one tab per 500ml of water). The goal is to explain the product, collect names and emails, run light market
 research (use case, current product, pack choice, price reaction, flavour votes), and later take pre-orders with Stripe.
 
@@ -75,14 +75,14 @@ New signups get an email with their founder code and referral link, sent through
 Resend can only email *other people* from a domain you own and have verified. A workers.dev address can't be verified, so until a custom domain is connected:
 
 - **Testing now:** leave `EMAIL_FROM` unset. Emails go out from Resend's test sender `onboarding@resend.dev`, which only delivers to the email address your Resend account is registered with. Sign up on the site with that address to see the email.
-- **Real signups:** connect a domain first, then follow the steps below and set `EMAIL_FROM` (for example `SALT. <hello@yourdomain>`).
+- **Real signups:** connect a domain first, then follow the steps below and set `EMAIL_FROM` (for example `SeaSurge <hello@yourdomain>`).
 
 1. Create a Resend account, then **Domains → Add domain → your domain**. Resend gives you DNS records. If the domain is on Cloudflare, use Resend's "Sign in to Cloudflare" button, or add the records under Cloudflare → your domain → DNS. Wait until it shows **Verified**.
 2. In Resend: **API Keys → Create** (permission: sending access).
 3. In Cloudflare: **Workers & Pages → the worker → Settings → Variables and Secrets → Add → Secret**, name `RESEND_API_KEY`, then paste the key there (never in chat or in the repo).
 4. Sign up on the site with a fresh email to test. Failures show in the worker's **Logs** tab as `welcome email failed`.
 
-Optional variables: `EMAIL_FROM` (default `SALT. <onboarding@resend.dev>`, the Resend test sender) and `EMAIL_REPLY_TO` (an inbox you read, so replies reach you). `SITE_URL` in `wrangler.toml` sets the links in the email.
+Optional variables: `EMAIL_FROM` (default `SeaSurge <onboarding@resend.dev>`, the Resend test sender) and `EMAIL_REPLY_TO` (an inbox you read, so replies reach you). `SITE_URL` in `wrangler.toml` sets the links in the email.
 
 ## Getting your data
 

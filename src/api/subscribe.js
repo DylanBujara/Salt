@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: "Invalid request." }, 400); }
 
-  if (body.company) return json({ ok: true, code: "SALT-EARLY" }); // honeypot: pretend success
+  if (body.company) return json({ ok: true, code: "SURGE-EARLY" }); // honeypot: pretend success
 
   const email = clean(body.email, 160).toLowerCase();
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email address." }, 400);

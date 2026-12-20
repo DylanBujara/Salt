@@ -147,6 +147,17 @@ const assets = [
     <div style="position:absolute;left:80px;right:80px;top:420px;font:600 150px/.95 A;letter-spacing:-.05em">Your water is <em>empty.</em></div>
     <div style="position:absolute;left:0;right:0;top:900px;display:grid;place-items:center">${icon(520)}</div>` },
 
+  // ---------- website: social share image + iPhone home-screen icon (written to public/img) ----------
+  { file: "og-image.png", dir: path.join(ROOT, "public", "img"), w: 1200, h: 630, html: `
+    <div class="glow" style="left:600px;top:60px;width:620px;height:560px"></div>
+    <div style="position:absolute;left:72px;top:66px">${wordmark(46)}</div>
+    <div style="position:absolute;left:72px;top:140px;width:560px;font:600 64px/1.02 A;letter-spacing:-.04em">Electrolytes that aren't sugar water.</div>
+    <div style="position:absolute;left:72px;top:300px;font:500 170px/.8 M;color:${C.aqua};letter-spacing:-.05em;border-bottom:18px solid ${C.aqua};padding-bottom:14px">250</div>
+    <div class="mono" style="position:absolute;left:72px;top:500px;font-size:24px;color:${C.muted}">mg sodium · 0g sugar · 1 tab = 500ml</div>
+    <img src="data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, "public", "img", "pack.svg")).toString("base64")}" style="position:absolute;left:600px;top:70px;width:580px">
+    <div style="position:absolute;right:60px;bottom:40px;background:${C.flare};color:${C.bg};font:600 24px A;padding:16px 24px">Join the waitlist: 20% off</div>` },
+  { file: "apple-touch-icon.png", dir: path.join(ROOT, "public", "img"), w: 180, h: 180, html: `<div style="height:100%;display:grid;place-items:center">${icon(150)}</div>` },
+
   // ---------- Instagram highlight covers (icon stays inside the centre circle) ----------
   ...Object.entries(hi).map(([k, g]) => ({
     file: `highlight-${k}.png`, w: 1080, h: 1920, html: `
@@ -165,7 +176,7 @@ const assets = [
     await p.evaluate(async () => {
       await Promise.all(["italic 900 40px A", "italic 300 40px A", "600 40px A", "500 40px M", "400 40px M"].map((f) => document.fonts.load(f)));
     });
-    await p.screenshot({ path: path.join(OUT, a.file) });
+    await p.screenshot({ path: path.join(a.dir || OUT, a.file) });
     console.log("wrote", a.file);
   }
   fs.writeFileSync(path.join(OUT, "logo-icon.svg"), icon(512).trim() + "\n");

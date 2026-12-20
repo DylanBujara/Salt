@@ -72,7 +72,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
     <h1>SeaSurge. Sweat to the limit. Surge past it.</h1>
     <p>Sea for the sea salt inside, surge for the burst of energy. It's a working name to start the accounts with, and a search found no electrolyte or drink brand using it. This kit has everything you need to set up TikTok, Instagram, YouTube Shorts and Facebook.</p>
     <span class="pill">Before posting: run the trademark and handle checks</span>
-    <p class="small">The website still says SALT. Switch it to SeaSurge so the site and the accounts match.</p>
+    <p class="small">The website now uses the same name, logo and palette.</p>
   </div>
   <img src="logo-lockup.png" alt="SeaSurge logo: an aqua drop with a wave curling through it and its crest breaking past the edge, next to the SEASURGE wordmark and the line Sugar-free electrolyte tabs" width="1600" height="600">
 </header>
@@ -148,7 +148,7 @@ const names=[
   ["SweatSalt",3,"Clear for athletes, leaves out daily drinkers",false],
   ["SaltDrop",2,"Near SALTT \u201cElectrolyte Drops\u201d; \u201cdrops\u201d suggests a liquid",false],
   ["Salt Tabs",1.5,"Most obvious, but generic: likely refused as a trademark",false],
-  ["SALT. (current)",1,"Crowded by SaltStick, SALTT, SALTE; can\u2019t be owned",false]];
+  ["SALT. (old name)",1,"Crowded by SaltStick, SALTT, SALTE; can\u2019t be owned",false]];
 document.getElementById("names").innerHTML=names.map(([n,s,why,top])=>`<div class="row${top?" top":""}"><b>${n}</b><span>${why}</span><div><div class="bar"><i style="width:${s/4*100}%"></i></div><div class="small mono" style="margin-top:4px">${s} / 4</div></div></div>`).join("");
 
 const sw=[["Abyss navy","#06202b","Background"],["Deep navy","#0b2a37","Cards, panels"],["Surge aqua","#3df5d0","Logo, accent"],["Flare orange","#ff6a3d","Calls to action, \u201c0g sugar\u201d"],["Salt white","#f4f1ea","Text on navy"],["Sea grey","#8aa3ab","Small print"]];

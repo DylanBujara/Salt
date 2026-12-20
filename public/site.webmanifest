@@ -1,11 +1,11 @@
 {
-  "name": "SALT.",
-  "short_name": "Salt",
+  "name": "SeaSurge",
+  "short_name": "SeaSurge",
   "icons": [
     { "src": "/img/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/img/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
   ],
-  "theme_color": "#0a0a0a",
-  "background_color": "#0a0a0a",
+  "theme_color": "#06202b",
+  "background_color": "#06202b",
   "display": "browser"
 }

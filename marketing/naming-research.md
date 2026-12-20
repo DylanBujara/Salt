@@ -35,7 +35,7 @@ Each name was scored on what matters to you: does it say what the product is, do
 | SweatSalt | ✔ salt | ✔ for athletes only | ✔ | Likely | None found | Good if you go athlete-only |
 | SaltDrop | ✔ salt | ✔ drop it in | ✘ near SALTT "Electrolyte Drops"; "drops" suggests a liquid | Medium | Liquid drops category is busy | Risky |
 | SaltTab / Salt Tabs | ✔✔ | ~ | ✘ | ✘ clearly descriptive | Generic term | Avoid |
-| SALT. (current) | ✔ | ✘ | ✘ crowded field | ✘ | Many "Salt" brands | Replace before launch |
+| SALT. (old name) | ✔ | ✘ | ✘ crowded field | ✘ | Many "Salt" brands | Replace before launch |
 
 Searches behind the "Found in market search" column: SaltDrop, Bottle Salt, Sweat Salt, Salt Pop, Pocket Salt, Water Salt, Mineral Tabs and HydroTab ([SALTT drops listing](https://shop.app/products/8020952776952/electrolyte-drops-250ml), [Elete](https://well.ca/products/andersons-health-solutions-elete_216088.html?cat=1215), [Trace Minerals](https://ca.iherb.com/pr/trace-40-000-volts-electrolyte-concentrate-8-fl-oz-237-ml/22268)).
 
