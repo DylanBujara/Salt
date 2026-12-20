@@ -1,5 +1,7 @@
 # Naming research
 
+> **Decision (Dec 2026): SeaSurge** is the working name, with the domain seasurge.com (backup getseasurge.com), the handle @seasurge, and the tagline "Sweat to the limit. Surge past it." A web search for SeaSurge with electrolyte, drink or supplement found no product. Still check the CIPO and USPTO trademark databases before printing packaging.
+
 **Recommendation: BottleSalt.** It says what the product is (salt for your water) and how you use it (one tab per bottle), and the market research below found no electrolyte product using it. The brand kit in `marketing/brand/` is built on it. A different name is a one-line change in `scripts/brand-kit.js`.
 
 Before committing, do the checks at the bottom: trademark search, handles, domain, and a quick test with real people. This is market research, not legal advice. Have a Canadian trademark agent clear the final name before you print packaging.

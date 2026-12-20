@@ -1,19 +1,20 @@
-# BottleSalt social media brand kit
+# SeaSurge social media brand kit
 
-Everything you need to set up and post on TikTok, Instagram, YouTube Shorts and Facebook. The images in this folder are made by `scripts/brand-kit.js`. To change the name, handle or tagline, edit the `BRAND` block at the top of that script and run `node scripts/brand-kit.js`. Why this name: see [`../naming-research.md`](../naming-research.md).
+Everything you need to set up and post on TikTok, Instagram, YouTube Shorts and Facebook. The images in this folder are made by `scripts/brand-kit.js`. To change the name, handle or tagline, edit the `BRAND` block at the top of that script and run `node scripts/brand-kit.js`. SeaSurge is a working name to launch the accounts with; it can change later (see [`../naming-research.md`](../naming-research.md)).
 
-> The website still says **SALT.** Before you post, either switch the site to BottleSalt or regenerate this kit with the name you choose, so the accounts and the site match.
+> The website still says **SALT.** Before you post, switch the site to SeaSurge, so the accounts and the site match.
 
 ## The brand in one line
 
-**BottleSalt: sugar-free electrolyte tabs. One tab, one bottle.**
+**SeaSurge: sugar-free sea salt electrolyte tabs. Sweat to the limit. Surge past it.**
 
 - **What it is:** a tab of sea salt, potassium and magnesium that you drop into 500ml of water.
 - **Who it's for:** anyone drinking filtered or bottled water, plus people who train, sweat or travel.
 - **Why it's different:** three ingredients. No sugar, no sweeteners, no colours. It fits in your pocket like gum.
 
 ### Taglines (use one at a time)
-- **One tab. One bottle.** (main)
+- **Sweat to the limit. Surge past it.** (main)
+- One tab. One bottle. (dose posts)
 - Pop. Drop. Drink. (how-to posts)
 - Electrolytes without the sugar. (versus sports drinks)
 - Your water is empty. (hook for the problem)
@@ -45,7 +46,7 @@ Rule of thumb: black takes about 80% of the space, lime 10%, white text the rest
 ## Type
 
 Both fonts are free from Google Fonts. They're the same ones the website uses.
-- **Archivo** for headlines and the logo. Headlines are weight 600. The logo is Black Italic for SALT and Light Italic for BOTTLE.
+- **Archivo** for headlines and the logo. Headlines are weight 600. The logo is Black Italic for SURGE and Light Italic for SEA.
 - **IBM Plex Mono** for numbers, labels and small facts ("250mg sodium").
 
 In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold grotesk such as Inter or Helvetica.
@@ -60,8 +61,8 @@ In CapCut, Canva or Instagram, use Archivo if it's available. If not, use a bold
 | `logo-icon.png` / `logo-icon.svg` | The bottle icon on its own |
 
 - Keep clear space around the logo of at least the height of the letter "S".
-- Don't stretch it, recolour BOTTLE, add shadows or put it on busy photos.
-- **Never shorten the name to "BS".** Use the bottle icon where space is tight.
+- Don't stretch it, recolour SEA, add shadows or put it on busy photos.
+- **Never shorten the name to "SS".** Use the bottle icon where space is tight.
 
 ## Files and where they go
 
@@ -85,12 +86,12 @@ The three ready-made videos are in `../videos/`.
 
 | Platform | Limit | Bio |
 |---|---|---|
-| Instagram | 150 | Sugar-free electrolyte tabs. One tab, one bottle. 3 ingredients, 0 sugar. Join the waitlist for 20% off at launch ↓ |
+| Instagram | 150 | Sea salt electrolyte tabs. Sweat to the limit. Surge past it. 0 sugar. Join the waitlist for 20% off at launch ↓ |
 | TikTok | 80 | Electrolytes without the sugar. 1 tab = 1 bottle. 20% off waitlist ↓ |
 | Facebook (Intro) | 101 | Sugar-free electrolyte tabs. Pop one in your bottle. 3 ingredients. Waitlist: 20% off at launch. |
-| YouTube (About) | 1000 | Filtered and bottled water is clean, but it's missing the sodium, potassium and magnesium you sweat out. BottleSalt is a sugar-free electrolyte tab: one tab in a 500ml bottle, three ingredients, nothing else. Short videos on hydration, sweat and what's really in sports drinks. Join the waitlist for 20% off at launch: link below. |
+| YouTube (About) | 1000 | Filtered and bottled water is clean, but it's missing the sodium, potassium and magnesium you sweat out. SeaSurge is a sugar-free sea salt electrolyte tab: one tab in a 500ml bottle, three ingredients, nothing else. Short videos on hydration, sweat and what's really in sports drinks. Join the waitlist for 20% off at launch: link below. |
 
-**Display name:** `BottleSalt | Electrolyte Tabs`. Adding the category helps people find you in search on Instagram and TikTok.
+**Display name:** `SeaSurge | Electrolyte Tabs`. Adding the category helps people find you in search on Instagram and TikTok.
 
 ## Links (put these in each bio)
 

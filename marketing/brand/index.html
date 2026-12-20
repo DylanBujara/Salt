@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BottleSalt brand kit</title>
-<meta name="claude:search" content="Social media brand kit for BottleSalt, a sugar-free electrolyte tab: the recommended name with market research, logo, colours, type, profile pictures, banners, post and story templates, and ready-to-paste bios. Dark black and lime design with a gallery of every asset and copy buttons for bios and links.">
+<title>SeaSurge brand kit</title>
+<meta name="claude:search" content="Social media brand kit for SeaSurge, a sugar-free sea salt electrolyte tab: the working name, logo, colours, type, profile pictures, banners, post and story templates, and ready-to-paste bios. Dark black and lime design with a gallery of every asset and copy buttons for bios and links.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;1,300;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -69,16 +69,16 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 
 <header class="w hero">
   <div>
-    <h1>BottleSalt is the name. One tab, one bottle.</h1>
-    <p>It says what the product is (salt for your water) and how to use it (one tab per bottle). The market search found no electrolyte brand using it. This kit has everything you need to set up TikTok, Instagram, YouTube Shorts and Facebook.</p>
+    <h1>SeaSurge. Sweat to the limit. Surge past it.</h1>
+    <p>Sea for the sea salt inside, surge for the burst of energy. It's a working name to start the accounts with, and a search found no electrolyte or drink brand using it. This kit has everything you need to set up TikTok, Instagram, YouTube Shorts and Facebook.</p>
     <span class="pill">Before posting: run the trademark and handle checks</span>
-    <p class="small">The website still says SALT. Switch it to the chosen name, or regenerate this kit with another name, so the site and the accounts match.</p>
+    <p class="small">The website still says SALT. Switch it to SeaSurge so the site and the accounts match.</p>
   </div>
-  <img src="logo-lockup.png" alt="BottleSalt logo: a lime bottle outline with a white tab inside, next to the BOTTLESALT wordmark and the line Sugar-free electrolyte tabs" width="1600" height="600">
+  <img src="logo-lockup.png" alt="SeaSurge logo: a lime bottle outline with a white tab inside, next to the SEASURGE wordmark and the line Sugar-free electrolyte tabs" width="1600" height="600">
 </header>
 
 <section id="name"><div class="w">
-  <h2>BottleSalt beats five other names</h2>
+  <h2>How SeaSurge compares</h2>
   <p>Each name was scored out of 4: says what it is, says how it's used, stands apart from competitors, and can be protected as a trademark. Competitors already crowd "Salt" (SaltStick, SALTT, SALTE, Saltivate, LMNT's SALTY AF) and "Hydro" (SiS Hydro, Hydralyte).</p>
   <div class="rows" id="names"></div>
   <p class="small">Sources and full reasoning are in marketing/naming-research.md in the repo. This is market research, not legal advice: a Canadian trademark agent should clear the final name.</p>
@@ -100,7 +100,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 
 <section id="logo"><div class="w">
   <h2>Logo: name, icon, lockup</h2>
-  <p>Never shorten the name to "BS". Where space is tight, use the bottle icon.</p>
+  <p>Never shorten the name to "SS". Where space is tight, use the bottle icon.</p>
   <div class="grid g2" id="logos"></div>
 </div></section>
 
@@ -142,7 +142,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 <script>
 {
 const names=[
-  ["BottleSalt",4,"Says salt + bottle; dose built in; none found in market",true],
+  ["SeaSurge",3.5,"Sea salt + energy; sounds athletic; none found in market",true],
+  ["BottleSalt",3,"Says salt + bottle, but sounds flat",false],
   ["PocketSalt",3,"Distinctive; shows the pocket pack, less clear on water",false],
   ["SweatSalt",3,"Clear for athletes, leaves out daily drinkers",false],
   ["SaltDrop",2,"Near SALTT \u201cElectrolyte Drops\u201d; \u201cdrops\u201d suggests a liquid",false],
@@ -176,11 +177,11 @@ document.getElementById("storygrid").innerHTML=[
 const site="https://salt-tabs.crme.workers.dev/";
 const utm=s=>`${site}?utm_source=${s}&utm_medium=social&utm_campaign=bio`;
 const copy=[
-  ["Instagram bio","150 max","Sugar-free electrolyte tabs. One tab, one bottle. 3 ingredients, 0 sugar. Join the waitlist for 20% off at launch \u2193"],
+  ["Instagram bio","150 max","Sea salt electrolyte tabs. Sweat to the limit. Surge past it. 0 sugar. Join the waitlist for 20% off at launch \u2193"],
   ["TikTok bio","80 max","Electrolytes without the sugar. 1 tab = 1 bottle. 20% off waitlist \u2193"],
   ["Facebook intro","101 max","Sugar-free electrolyte tabs. Pop one in your bottle. 3 ingredients. Waitlist: 20% off at launch."],
-  ["YouTube about","1000 max","Filtered and bottled water is clean, but it's missing the sodium, potassium and magnesium you sweat out. BottleSalt is a sugar-free electrolyte tab: one tab in a 500ml bottle, three ingredients, nothing else. Short videos on hydration, sweat and what's really in sports drinks. Join the waitlist for 20% off at launch: link below."],
-  ["Display name","All platforms","BottleSalt | Electrolyte Tabs"],
+  ["YouTube about","1000 max","Filtered and bottled water is clean, but it's missing the sodium, potassium and magnesium you sweat out. SeaSurge is a sugar-free sea salt electrolyte tab: one tab in a 500ml bottle, three ingredients, nothing else. Short videos on hydration, sweat and what's really in sports drinks. Join the waitlist for 20% off at launch: link below."],
+  ["Display name","All platforms","SeaSurge | Electrolyte Tabs"],
   ["TikTok link","Bio link",utm("tiktok")],["Instagram link","Bio link",utm("instagram")],["YouTube link","Bio link",utm("youtube")],["Facebook link","Bio link",utm("facebook")]];
 const box=document.getElementById("copy");
 box.innerHTML=copy.map(([l,s,t],i)=>`<div class="cp"><b>${l}<small>${s}${s.includes("max")?` · ${[...t].length} used`:""}</small></b><code id="c${i}"></code><button type="button" data-i="${i}">Copy</button></div>`).join("");

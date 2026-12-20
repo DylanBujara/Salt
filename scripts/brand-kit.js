@@ -6,10 +6,11 @@ const fs = require("fs");
 const path = require("path");
 
 const BRAND = {
-  light: "Bottle",            // first half of the name, set lighter
-  bold: "Salt",               // second half, set heavy
-  handle: "@bottlesalt",
-  tagline: "One tab. One bottle.",
+  light: "Sea",               // first half of the name, set lighter
+  bold: "Surge",              // second half, set heavy
+  handle: "@seasurge",
+  tagline: "Sweat to the limit. Surge past it.",
+  taglineHtml: "Sweat to the limit. <em>Surge past it.</em>", // banners: second sentence in lime
   line: "Sugar-free electrolyte tabs",
   site: "salt-tabs.crme.workers.dev",
 };
@@ -73,14 +74,14 @@ const assets = [
     <div class="glow" style="left:1580px;top:380px;width:900px;height:680px"></div>
     <div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;gap:56px">
       ${icon(300)}
-      <div>${wordmark(150)}<div style="font:600 64px A;letter-spacing:-.02em;margin-top:20px">${BRAND.tagline} <em>Zero sugar.</em></div></div>
+      <div>${wordmark(150)}<div style="font:600 64px A;letter-spacing:-.02em;margin-top:20px">${BRAND.taglineHtml}</div></div>
     </div>` },
   // Facebook: 1640x624 upload (shows as 820x312 desktop; phones crop the sides, so content sits in the middle)
   { file: "banner-facebook-1640x624.png", w: 1640, h: 624, html: `
     <div class="glow" style="left:980px;top:40px;width:640px;height:560px"></div>
     <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:48px">
       ${icon(250)}
-      <div>${wordmark(120)}<div style="font:600 50px A;letter-spacing:-.02em;margin-top:16px">${BRAND.tagline} <em>Zero sugar.</em></div>
+      <div>${wordmark(120)}<div style="font:600 50px A;letter-spacing:-.02em;margin-top:16px">${BRAND.taglineHtml}</div>
       <div class="mono" style="font-size:30px;color:${C.muted};margin-top:18px">Join the waitlist · 20% off at launch</div></div>
     </div>` },
 
