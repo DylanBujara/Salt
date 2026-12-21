@@ -181,20 +181,21 @@ On TikTok and Reels, posting with a **trending sound** usually beats custom musi
 - **Loop:** no fade at the end. The last frame of shot 19 equals the first frame of shot 1 for a hard cut, and the music loops on the bar.
 - **Export:** 1080×1920, 30 fps, H.264 CRF 18, AAC 192k, music at −14 LUFS.
 
-Paste this into Claude Code once the clips are in one folder:
+**Assemble automatically.** Put the generated clips in `marketing/videos/relay/clips/shot01.mp4` … `shot19.mp4`. Optionally add `music.mp3` and `captions.txt` (`<shot> <caption>` per line; without it, the captions from the shot list are used). Then run:
 
+```bash
+python3 marketing/videos/relay/build.py
 ```
-Use ffmpeg and Python to build a finished looping 9:16 short from this folder:
-clips/shot01.mp4 ... shot19.mp4 (in order), music.mp3 (optional), captions.txt (shot number + caption text, one per line).
 
-1. ffprobe every clip and report durations first.
-2. Trim each clip to the shot-list duration in marketing/videos/relay/README.md (slow to min 0.8x if short). Hard cuts; add a 4-frame speed ramp into and out of the handoff shots (1,4,7,10,13,16,19).
-3. Burn in captions as an .ass file: bold rounded sans, #f4f1ea text, a 6px #3df5d0 bar under the text, upper third (y = 22% of height), quick pop-in (100% -> 110% -> 100% in 0.1 s), 1 s on screen.
-4. Overlay marketing/brand/logo-icon.png at 90px, top-left, 70% opacity, whole video.
-5. Music at -14 LUFS, cut so the last bar loops into the first; no fade-out.
-6. Export 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, final.mp4, plus final-nomusic.mp4.
-7. QC: 1-frame-per-second contact sheet; check the last frame matches the first frame, captions stay clear of faces and the pack, no black frames.
-```
+It does the following:
+- Reports each clip's length, then trims each one to the shot list (slowing short clips to no less than 0.8x and holding the last frame if still short).
+- Adds 4-frame 2x speed ramps into and out of the handoffs.
+- Burns in the captions (Nunito Black, salt white, aqua bar, 22% down, pop-in) and the logo bug.
+- Fits the music to whole bars so it loops, and levels the mix to −14 LUFS.
+- Writes `final.mp4`, `final-nomusic.mp4`, `captions.ass` and `contact-sheet.png`.
+- Prints a QC report: the loop seam match, black frames, and caption timings.
+
+Pass `--bpm 120` if the music tempo is mis-detected.
 
 ## 9. 20-second cut
 
