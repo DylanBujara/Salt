@@ -35,9 +35,11 @@ Settings → Build). Every push to the production branch builds and deploys auto
 - Build command: none · Deploy command: `npx wrangler deploy` · Root directory: `/`
 - The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
 - Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
-- Live at `https://salt-tabs.crme.workers.dev`. Every canonical link, sitemap entry, share image and email link uses it.
-- Moving to a custom domain later: attach it under Settings → Domains & Routes, find & replace
-  `https://salt-tabs.crme.workers.dev` across `public/`, `marketing/` and `wrangler.toml` (`SITE_URL`), then redeploy.
+- Live at `https://seasurge.shop` (custom domain, attached under Settings → Domains & Routes). Every canonical link,
+  sitemap entry, share image and email link uses it. The old address `https://salt-tabs.crme.workers.dev` still serves
+  the same site; its canonical tags point search engines at seasurge.shop.
+- Changing domain again: attach the new one under Settings → Domains & Routes, find & replace `https://seasurge.shop`
+  across `public/`, `marketing/`, `scripts/brand-kit.js` and `wrangler.toml` (`SITE_URL`), then redeploy.
 
 If a build fails at "Cloning repository", give the **Cloudflare Workers and Pages** GitHub App access to this
 repo (GitHub → Settings → Applications → Installed GitHub Apps → Configure), then reconnect the repo under
@@ -72,7 +74,7 @@ for browsers without WebGL. Visitors with "reduce motion" switched on see a stil
 
 New signups get an email with their founder code and referral link, sent through [Resend](https://resend.com) (free for 3,000 emails a month). The code is in `src/api/_email.js`. Nothing is sent until the key exists, and the page only says "we've emailed it" when an email actually went out.
 
-Resend can only email *other people* from a domain you own and have verified. A workers.dev address can't be verified, so until a custom domain is connected:
+Resend can only email *other people* from a domain you own and have verified. Verify **seasurge.shop** in Resend (steps below). Until it shows Verified:
 
 - **Testing now:** leave `EMAIL_FROM` unset. Emails go out from Resend's test sender `onboarding@resend.dev`, which only delivers to the email address your Resend account is registered with. Sign up on the site with that address to see the email.
 - **Real signups:** connect a domain first, then follow the steps below and set `EMAIL_FROM` (for example `SeaSurge <hello@yourdomain>`).

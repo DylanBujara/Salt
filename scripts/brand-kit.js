@@ -12,7 +12,7 @@ const BRAND = {
   tagline: "Sweat to the limit. Surge past it.",
   taglineHtml: "Sweat to the limit. <em>Surge past it.</em>", // banners: second sentence in lime
   line: "Sugar-free electrolyte tabs",
-  site: "salt-tabs.crme.workers.dev",
+  site: "seasurge.shop",
 };
 // Palette "Deep Water": abyss navy, salt white, surge aqua (brand accent), flare orange (calls to action, "0g sugar")
 const C = { bg: "#06202b", bg2: "#0b2a37", ink: "#f4f1ea", muted: "#8aa3ab", aqua: "#3df5d0", flare: "#ff6a3d", line: "#163845", glow: "rgba(61,245,208,.20)", red: "#ff6a3d" };
