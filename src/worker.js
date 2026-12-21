@@ -14,7 +14,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // Any other address (salt-tabs.crme.workers.dev, www.seasurge.shop) → the main domain, keeping the path and
+    // Any other address (the old *.workers.dev address, www.seasurge.shop) → the main domain, keeping the path and
     // UTM tags. Local dev is left alone, and the API stays reachable everywhere so an open page can still submit.
     const home = env.SITE_URL && new URL(env.SITE_URL).hostname;
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname);

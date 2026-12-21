@@ -29,14 +29,14 @@ wrangler.toml                Worker config: name, static assets, D1 binding
 
 ## Deploy (Cloudflare Workers, Git-connected)
 
-The Worker `salt-tabs` is connected to this GitHub repo in Cloudflare (Workers & Pages → salt-tabs →
+The Worker `salt` is connected to this GitHub repo in Cloudflare (Workers & Pages → salt →
 Settings → Build). Every push to the production branch builds and deploys automatically.
 
 - Build command: none · Deploy command: `npx wrangler deploy` · Root directory: `/`
-- The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
+- The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt`).
 - Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
 - Live at `https://seasurge.shop` (custom domain, attached under Settings → Domains & Routes). Every canonical link,
-  sitemap entry, share image and email link uses it. The old address `https://salt-tabs.crme.workers.dev` (and `www.seasurge.shop`, if attached) redirects
+  sitemap entry, share image and email link uses it. The old workers.dev address (and `www.seasurge.shop`, if attached) redirects
   (301, keeping the path and UTM tags) to seasurge.shop; only `/api/*` still answers there. The redirect lives in
   `src/worker.js`, which is why `run_worker_first = true` in `wrangler.toml`.
 - Changing domain again: attach the new one under Settings → Domains & Routes, find & replace `https://seasurge.shop`

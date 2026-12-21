@@ -1,4 +1,4 @@
-name = "salt-tabs"
+name = "salt"   # must match the Worker name in the Cloudflare dashboard
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
