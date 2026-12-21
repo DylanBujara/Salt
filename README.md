@@ -36,8 +36,9 @@ Settings → Build). Every push to the production branch builds and deploys auto
 - The Worker's name in the dashboard must match `name` in `wrangler.toml` (`salt-tabs`).
 - Secret: add `ADMIN_TOKEN` (a long random password) under Settings → Variables and Secrets.
 - Live at `https://seasurge.shop` (custom domain, attached under Settings → Domains & Routes). Every canonical link,
-  sitemap entry, share image and email link uses it. The old address `https://salt-tabs.crme.workers.dev` still serves
-  the same site; its canonical tags point search engines at seasurge.shop.
+  sitemap entry, share image and email link uses it. The old address `https://salt-tabs.crme.workers.dev` redirects
+  (301, keeping the path and UTM tags) to seasurge.shop; only `/api/*` still answers there. The redirect lives in
+  `src/worker.js`, which is why `run_worker_first = true` in `wrangler.toml`.
 - Changing domain again: attach the new one under Settings → Domains & Routes, find & replace `https://seasurge.shop`
   across `public/`, `marketing/`, `scripts/brand-kit.js` and `wrangler.toml` (`SITE_URL`), then redeploy.
 
