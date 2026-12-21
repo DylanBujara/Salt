@@ -14,9 +14,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // Old address (salt-tabs.crme.workers.dev) → the custom domain, keeping the path and UTM tags.
-    // The API stays reachable there so a page already open on the old address can still submit.
-    if (env.SITE_URL && url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/api/")) {
+    // Any other address (salt-tabs.crme.workers.dev, www.seasurge.shop) → the main domain, keeping the path and
+    // UTM tags. Local dev is left alone, and the API stays reachable everywhere so an open page can still submit.
+    const home = env.SITE_URL && new URL(env.SITE_URL).hostname;
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname);
+    if (home && url.hostname !== home && !local && !url.pathname.startsWith("/api/")) {
       return Response.redirect(env.SITE_URL + url.pathname + url.search, 301);
     }
     const mod = ROUTES[url.pathname.replace(/\/$/, "")];
