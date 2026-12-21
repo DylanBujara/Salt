@@ -31,6 +31,25 @@ export default {
       return json({ ok: false, error: "Method not allowed" }, 405);
     }
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "Not found" }, 404);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return url.pathname.endsWith(".mp4") ? withRange(request, res) : res;
   },
 };
+
+// Static assets ignore Range headers, but Safari (every iPhone browser) only plays video served as 206 partial content.
+async function withRange(request, res) {
+  if (res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set("accept-ranges", "bytes");
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
+  if (request.method !== "GET" || !m || (!m[1] && !m[2])) return new Response(res.body, { status: 200, headers });
+
+  const body = await res.arrayBuffer();   // product clips are about 1MB
+  const size = body.byteLength;
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+  headers.set("content-range", `bytes ${start}-${end}/${size}`);
+  headers.set("content-length", String(end - start + 1));
+  return new Response(body.slice(start, end + 1), { status: 206, headers });
+}
