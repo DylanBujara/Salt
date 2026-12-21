@@ -31,10 +31,13 @@ Generate one style-lock image per person, using the prompt in section 4. Then re
 | E | **Factory worker:** Big Gus, 52 | A huge, broad man with a shaved head and a thick grey beard. He wears navy overalls, ear defenders round his neck and big yellow work gloves. | Overalls bib pocket |
 | F | **9th grader:** Milo, 14 | A small, skinny boy with big round glasses and messy brown hair. He wears a gym T-shirt two sizes too big and carries a huge backpack. He is Gus's son. | Front pocket of the huge backpack |
 
-**The hero prop.** The SeaSurge pack is the reference image `reference/pack-closed.png` (and `pack-open.png` with the blister tray out):
-- a navy pack the size of a pack of gum, with aqua racing stripes;
+**The hero prop.** The SeaSurge pack is the reference image `reference/pack-closed.png` (and `pack-open.png` with the blister tray out). Both are rendered in the same sunny 3D look as the film. Use the `-cutout` versions (transparent background) for compositing in the edit. The pack has:
+- a rounded navy pack the size of a pack of gum, with two aqua racing stripes and one flare-orange stripe;
+- a stats row reading 250mg sea salt sodium · 100mg potassium · 0g sugar;
 - a white SEASURGE wordmark and an aqua ELECTROLYTE TABS band;
 - a foil blister tray of white tablets that slides out.
+
+Re-render the reference images any time with `node scripts/pack-reference.js`.
 
 Attach the pack reference to **every** shot.
 
@@ -79,7 +82,7 @@ High-end 3D animated feature film style character, original design. [DESIGN FROM
 **Hero prop sheet.** Attach `reference/pack-closed.png` and `reference/pack-open.png`:
 
 ```
-High-end 3D animated feature film prop render of the pocket-sized electrolyte tab pack in the reference images: navy pack the size of a pack of chewing gum, aqua diagonal racing stripes, white wordmark, aqua label band, foil blister tray of white round tablets sliding out of the side. Match colours and layout to the reference exactly. Bright sunny light, soft shadow, three angles on one sheet, 9:16. No other text, no watermark.
+High-end 3D animated feature film prop render of the pocket-sized electrolyte tab pack in the reference images: rounded navy pack the size of a pack of chewing gum, two aqua diagonal racing stripes and one flare-orange stripe, white wordmark, aqua label band, foil blister tray of white round tablets sliding out of the side. Match colours and layout to the reference exactly. Bright sunny light, soft shadow, three angles on one sheet, 9:16. No other text, no watermark.
 ```
 
 **World look.** Add this to every shot prompt:
