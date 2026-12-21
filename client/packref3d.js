@@ -53,7 +53,7 @@ function tabletGeometry(r = 0.17, h = 0.075) {
   return new THREE.LatheGeometry(pts, 48);
 }
 
-export function render(canvas, { open, transparent }) {
+export function render(canvas, { open, transparent, fov }) {
   const W = canvas.width, H = canvas.height;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -131,7 +131,7 @@ export function render(canvas, { open, transparent }) {
 
   pack.rotation.y = -0.22;
   pack.position.x = open ? -1.0 : 0;
-  const cam = new THREE.PerspectiveCamera(open ? 30 : 26, W / H, 0.1, 100);
+  const cam = new THREE.PerspectiveCamera(fov || (open ? 30 : 26), W / H, 0.1, 100);
   cam.position.set(open ? 0.3 : 0, 7.2, 6.0);
   cam.lookAt(open ? 0.35 : 0, -0.1, 0.15);
   renderer.render(scene, cam);

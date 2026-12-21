@@ -22,10 +22,17 @@ const FPS = 30;
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "frames-"));
   const total = Math.round((await page.evaluate(() => DURATION)) * FPS);
-  for (let i = 0; i < total; i++) {
-    await page.evaluate(t => render(t), i / FPS);
-    await svg.screenshot({ path: path.join(dir, String(i).padStart(4, "0") + ".png") });
-  }
+  const WORKERS = 4;   // render frames on several pages at once
+  await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
+    const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    await p.goto("file://" + page_);
+    await p.evaluate(() => document.fonts.ready);
+    const el = await p.$("svg");
+    for (let i = w; i < total; i += WORKERS) {
+      await p.evaluate(t => render(t), i / FPS);
+      await el.screenshot({ path: path.join(dir, String(i).padStart(4, "0") + ".png") });
+    }
+  }));
   await browser.close();
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.png"),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", out]);

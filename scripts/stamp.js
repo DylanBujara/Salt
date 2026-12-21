@@ -2,7 +2,7 @@
 // Run after changing public/styles.css, public/app.js or public/hero3d.js:  npm run build
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const root = path.join(__dirname, "..", "public");
-const assets = ["styles.css", "app.js", "hero3d.js"];
+const assets = ["styles.css", "app.js", "product.js", "hero3d.js"];
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(root, f))).digest("hex").slice(0, 10);
 const versions = Object.fromEntries(assets.map((a) => [a, hash(a)]));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".html") ? [path.join(d, e.name)] : []);

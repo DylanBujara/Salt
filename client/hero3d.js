@@ -45,7 +45,7 @@ function drawLabel(g, w, h) {
   // aqua edge + racing stripes
   g.fillStyle = LIME; g.fillRect(0, 0, 18, h);
   g.save(); g.translate(w * 0.80, 0); g.transform(1, 0, -0.26, 1, 0, 0);
-  g.fillRect(0, 0, 62, h); g.fillRect(96, 0, 36, h); g.fillStyle = "#e9e9e9"; g.fillRect(156, 0, 14, h);
+  g.fillRect(0, 0, 62, h); g.fillRect(96, 0, 36, h); g.fillStyle = "#ff6a3d"; g.fillRect(152, 0, 26, h);
   g.restore();
   // stats row
   const stat = (x, big, unit, small) => {

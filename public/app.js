@@ -137,7 +137,7 @@
       const showTable = table.hidden;
       table.hidden = !showTable;
       chart.hidden = showTable;
-      btn.textContent = showTable ? "View as chart" : "View as table";
+      btn.textContent = showTable ? "Chart" : "Table";
     });
   });
 
@@ -190,16 +190,9 @@
       localStorage.setItem("salt_votes", JSON.stringify([...votes]));
       paint();
       const n = $(".vote-note");
-      if (n) n.textContent = votes.size ? `You voted for ${votes.size} flavour${votes.size > 1 ? "s" : ""}. Join the list below to make it count.` : "Your votes are saved with your waitlist signup.";
+      if (n) n.textContent = votes.size ? `You voted for ${votes.size} flavour${votes.size > 1 ? "s" : ""}. Join the waitlist below to make it count.` : "Your votes are saved with your waitlist signup.";
     });
   });
-
-  // ---- Pricing buttons preselect the pack ----
-  $$("[data-tier]").forEach((a) => a.addEventListener("click", () => {
-    const sel = $('#join-form select[name="tier"]');
-    if (sel) sel.value = a.dataset.tier;
-    track("tier_" + a.dataset.tier);
-  }));
 
   // ---- Signups ----
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -227,33 +220,7 @@
     if (window.gtag) window.gtag("event", name);
   }
 
-  // Hero quick form: save the email now, then invite the rest
-  const quick = $('[data-form="quick"]');
   const joinForm = $("#join-form");
-  if (quick) {
-    quick.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = quick.email.value.trim();
-      const btn = $("button", quick);
-      if (!emailOk(email)) { quick.email.focus(); quick.email.setCustomValidity("Please enter a valid email"); quick.email.reportValidity(); quick.email.setCustomValidity(""); return; }
-      if (quick.company.value) return;
-      btn.disabled = true; btn.textContent = "Saving…";
-      try {
-        await submit({ email, source: "hero" });
-        track("signup_quick");
-        joinForm.email.value = email;
-        $(".form-msg", joinForm).textContent = "You're on the list. Add your name to get your personal 20% code.";
-        $(".form-msg", joinForm).classList.add("ok");
-        $("#join").scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => joinForm.name.focus({ preventScroll: true }), 600);
-        btn.textContent = "You're in ✓";
-      } catch (err) {
-        btn.disabled = false; btn.textContent = "Join the waitlist";
-        alert(err.message);
-      }
-    });
-  }
-
   if (joinForm) {
     joinForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -271,9 +238,9 @@
       btn.disabled = true; btn.textContent = "Saving…";
       try {
         const data = await submit({
-          name, email, source: "join",
+          name, email, source: f.dataset.source || "join",
           use_case: (f.querySelector('input[name="use_case"]:checked') || {}).value || "",
-          current_product: f.current_product.value,
+          current_product: f.current_product ? f.current_product.value : "",
           price_point: (f.querySelector('input[name="price_point"]:checked') || {}).value || "",
           tier: f.tier.value,
           flavour_vote: [...votes].join(","),
@@ -284,7 +251,7 @@
         loadStats();
       } catch (err) {
         msg.textContent = err.message;
-        btn.disabled = false; btn.textContent = "Claim 20% off";
+        btn.disabled = false; btn.textContent = "Join the waitlist";
       }
     });
   }

@@ -42,7 +42,7 @@
       <rect width="360" height="232" fill="url(#pk-foil)" opacity=".04"/>
       <rect width="7" height="232" fill="#3df5d0"/>
       <path d="M292 0h22l-58 232h-22z M326 0h14l-58 232h-14z" fill="#3df5d0"/>
-      <path d="M346 0h6l-58 232h-6z" fill="#ffffff" opacity=".7"/>
+      <path d="M348 0h10l-58 232h-10z" fill="#ff6a3d"/>
     </g>
     <rect width="360" height="232" rx="14" fill="none" stroke="#163845"/>
     <!-- stats row -->
