@@ -327,6 +327,10 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .footer a { color: #c9d3d3; text-decoration: none; font: 400 .95rem var(--mono); }
 .footer a:hover { color: var(--lime); }
 .footer .logo { font: italic 900 1.7rem/1 var(--font); color: var(--text); }
+.footer ul.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.socials a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line-2); color: var(--text); font: 500 .9rem var(--font); transition: border-color .15s, color .15s; }
+.socials a:hover { border-color: var(--lime); color: var(--lime); }
+.socials svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .disclaimer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 22px; color: #8f8f8f; }
 @media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr; } }
 

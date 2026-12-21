@@ -96,6 +96,17 @@ The three ready-made videos are in `../videos/`.
 
 **Display name:** `SeaSurge | Electrolyte Tabs`. Adding the category helps people find you in search on Instagram and TikTok.
 
+## The accounts
+
+| Platform | Handle | Link |
+|---|---|---|
+| TikTok | @sea_surge | https://www.tiktok.com/@sea_surge |
+| Instagram | @seasurge_ | https://www.instagram.com/seasurge_/ |
+| Facebook | SeaSurge | https://www.facebook.com/profile.php?id=61597734006018 |
+
+The site footer, the privacy page and the site's structured data (`sameAs`) link to all three.
+Note: the post images say `@seasurge` (set in `scripts/brand-kit.js`); change `BRAND.handle` and rerun it to match.
+
 ## Links (put these in each bio)
 
 Each link records which platform a signup came from:
