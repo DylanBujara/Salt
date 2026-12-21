@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SeaSurge · Pocket-sized (9:16)</title>
+<style>
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; src: url(../../../public/fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: italic; font-weight: 100 900; src: url(../../../public/fonts/archivo-italic.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(../../../public/fonts/plexmono-500.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; src: url(../../../public/fonts/plexmono-600.woff2) format("woff2"); }
+html, body { margin: 0; background: #06202b; }
+svg { display: block; width: 1080px; height: 1920px; }
+.h { font-family: Archivo, Arial, sans-serif; font-weight: 700; letter-spacing: -3px; fill: #f4f1ea; }
+.m { font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: 4px; fill: #8aa3ab; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#123542"/></pattern>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15485a"/><stop offset="1" stop-color="#061a22"/></linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4a33"/><stop offset="1" stop-color="#4a301f"/></linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e9ec"/><stop offset="1" stop-color="#93a1a8"/></linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c873"/><stop offset="1" stop-color="#a77f2c"/></linearGradient>
+  <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset="1" stop-color="#a9b6bd"/></linearGradient>
+  <linearGradient id="drink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e0532a"/></linearGradient>
+  <radialGradient id="tab" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5dcdf"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3df5d0" stop-opacity=".28"/><stop offset="1" stop-color="#3df5d0" stop-opacity="0"/></radialGradient>
+  <clipPath id="packclip"><rect width="250" height="148" rx="12"/></clipPath>
+  <pattern id="twill" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#2d4f73"/><rect width="6" height="14" fill="#36597f"/></pattern>
+  <pattern id="twill2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#28476a"/><rect width="6" height="14" fill="#305276"/></pattern>
+  <mask id="wavecut"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><path d="M4 70C22 57 38 51 52 55 65 59 67 75 56 77 48 78 45 70 51 66.5" fill="none" stroke="#000" stroke-width="8.5" stroke-linecap="round"/></mask>
+</defs>
+
+<rect width="1080" height="1920" fill="#06202b"/>
+<rect width="1080" height="1920" fill="url(#dots)"/>
+<ellipse id="glowE" cx="540" cy="1000" rx="560" ry="560" fill="url(#glow)"/>
+
+<!-- ============ SCENE A: the old way ============ -->
+<g id="aTitle"><text class="h" x="540" y="330" text-anchor="middle" font-size="96">Still carrying</text><text class="h" x="540" y="440" text-anchor="middle" font-size="96">all <tspan fill="#ff6a3d" font-style="italic" font-weight="900">this?</tspan></text></g>
+
+<g id="bottle"><g filter="url(#sh)" transform="translate(-70 -230)">
+  <rect x="38" y="0" width="64" height="42" rx="8" fill="#e9eef0"/>
+  <rect x="48" y="40" width="44" height="22" fill="#cfd8dc"/>
+  <path d="M20 90 Q20 62 50 62 H90 Q120 62 120 90 V430 Q120 460 90 460 H50 Q20 460 20 430Z" fill="#cfeff7" fill-opacity=".35" stroke="#a9c7cf" stroke-width="3"/>
+  <path d="M22 200 H118 V430 Q118 458 90 458 H50 Q22 458 22 430Z" fill="url(#drink)" opacity=".9"/>
+  <rect x="22" y="230" width="96" height="120" fill="#06202b" opacity=".85"/>
+  <text x="70" y="275" text-anchor="middle" font-family="Archivo, Arial" font-weight="900" font-style="italic" font-size="22" fill="#f4f1ea">SPORTS</text>
+  <text x="70" y="300" text-anchor="middle" font-family="Archivo, Arial" font-weight="900" font-style="italic" font-size="22" fill="#f4f1ea">DRINK</text>
+  <text x="70" y="335" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="600" font-size="17" fill="#ff8a3d">30G SUGAR</text>
+</g></g>
+
+<g id="tub"><g filter="url(#sh)" transform="translate(-130 -150)">
+  <rect x="0" y="0" width="260" height="52" rx="12" fill="#d9dde0"/>
+  <path d="M14 50 H246 L236 300 Q234 318 216 318 H44 Q26 318 24 300Z" fill="#f2f4f5"/>
+  <rect x="34" y="110" width="192" height="130" fill="#7a5bd6"/>
+  <text x="130" y="165" text-anchor="middle" font-family="Archivo, Arial" font-weight="900" font-style="italic" font-size="34" fill="#fff">POWDER</text>
+  <text x="130" y="205" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="600" font-size="18" fill="#fff">+ SCOOP</text>
+</g></g>
+
+<g id="sachets"><g filter="url(#sh)" transform="translate(-90 -150)">
+  <g transform="rotate(-10 60 150)"><path d="M20 20 l10 -10 10 10 10 -10 10 10 10 -10 10 10 10 -10 10 10 V280 H20Z" fill="#ffd23f"/><text x="70" y="160" text-anchor="middle" font-family="Archivo" font-weight="900" font-style="italic" font-size="22" fill="#5a3b00" transform="rotate(-90 70 150)">STICKY MIX</text></g>
+  <g transform="rotate(12 120 150)"><path d="M90 30 l10 -10 10 10 10 -10 10 10 10 -10 10 10 10 -10 10 10 V290 H90Z" fill="#ff5fa2"/><text x="140" y="170" text-anchor="middle" font-family="Archivo" font-weight="900" font-style="italic" font-size="22" fill="#5a0030" transform="rotate(-90 140 160)">SACHET</text></g>
+</g></g>
+
+<g id="xA"><text x="0" y="40" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="280" fill="#ff6a3d">✕</text></g>
+<g id="xB"><text x="0" y="40" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="280" fill="#ff6a3d">✕</text></g>
+<g id="xC"><text x="0" y="40" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="280" fill="#ff6a3d">✕</text></g>
+
+<!-- ============ SCENE B: everyday carry ============ -->
+<g id="bTitle">
+  <text class="h" x="80" y="300" font-size="112"><tspan id="w1">Phone. </tspan><tspan id="w2">Wallet.</tspan></text>
+  <text class="h" x="80" y="420" font-size="112"><tspan id="w3">Keys. </tspan><tspan id="w4" fill="#3df5d0" font-style="italic" font-weight="900">SeaSurge.</tspan></text>
+</g>
+
+<g id="phone"><g filter="url(#sh)" transform="translate(-195 -318)">
+  <rect x="70" y="62" width="250" height="512" rx="40" fill="#0e161a" stroke="#2c434c" stroke-width="3"/>
+  <rect x="81" y="73" width="228" height="490" rx="31" fill="url(#screen)"/>
+  <rect x="160" y="88" width="70" height="20" rx="10" fill="#03090c"/>
+  <text x="195" y="188" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="66" fill="#f4f1ea" letter-spacing="-2">7:42</text>
+  <text x="195" y="216" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" fill="#8aa3ab" letter-spacing="1">SATURDAY</text>
+  <rect x="101" y="410" width="188" height="64" rx="14" fill="#f4f1ea" fill-opacity=".09"/>
+  <circle cx="127" cy="442" r="12" fill="#3df5d0"/>
+  <text x="148" y="437" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="14" fill="#f4f1ea">Long run · 10 km</text>
+  <text x="148" y="456" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#8aa3ab">pack the tabs</text>
+  <rect x="160" y="540" width="70" height="5" rx="2.5" fill="#f4f1ea" fill-opacity=".5"/>
+</g></g>
+
+<g id="wallet"><g filter="url(#sh)" transform="translate(-530 -180)">
+  <rect x="425" y="52" width="112" height="70" rx="6" fill="#3df5d0" transform="rotate(-9 481 87)"/>
+  <rect x="455" y="58" width="112" height="70" rx="6" fill="#f4f1ea" transform="rotate(4 511 93)"/>
+  <rect x="380" y="80" width="300" height="218" rx="18" fill="url(#leather)"/>
+  <rect x="391" y="91" width="278" height="196" rx="12" fill="none" stroke="#a37c5b" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M380 189h300" stroke="#3b2618" stroke-width="3" opacity=".6"/>
+</g></g>
+
+<g id="keys"><g filter="url(#sh)" transform="translate(-575 -470)">
+  <rect x="404" y="430" width="88" height="128" rx="26" fill="#161c20" stroke="#2c3a40" stroke-width="2" transform="rotate(-14 448 494)"/>
+  <circle cx="438" cy="478" r="10" fill="#2a3338" transform="rotate(-14 448 494)"/>
+  <circle cx="438" cy="512" r="10" fill="#2a3338" transform="rotate(-14 448 494)"/>
+  <circle cx="520" cy="412" r="40" fill="none" stroke="url(#steel)" stroke-width="8"/>
+  <g transform="rotate(18 560 440)"><circle cx="566" cy="440" r="30" fill="url(#steel)"/><circle cx="566" cy="440" r="8" fill="#0b2a37"/><path d="M594 430h150v10l-10 6 10 6-10 6 10 6h-150z" fill="url(#steel)"/></g>
+  <g transform="rotate(52 545 455)"><rect x="532" y="440" width="46" height="34" rx="10" fill="url(#brass)"/><circle cx="545" cy="457" r="6" fill="#0b2a37"/><path d="M578 450h120l8 7-8 7-10-5-8 5-10-5-8 5h-84z" fill="url(#brass)"/></g>
+</g></g>
+
+<g id="lbls" class="m" font-size="26">
+  <text id="lPhone" x="270" y="1215" text-anchor="middle">PHONE</text>
+  <text id="lWallet" x="720" y="885" text-anchor="middle">WALLET</text>
+  <text id="lKeys" x="720" y="1150" text-anchor="middle">KEYS</text>
+  <text id="lPack" x="500" y="1560" text-anchor="middle" style="fill:#3df5d0">SEASURGE · 10 TABS</text>
+</g>
+
+<!-- ============ SCENE C: pocket ============ -->
+<g id="cTitle">
+  <text class="h" x="540" y="270" text-anchor="middle" font-size="112">Fits in your</text>
+  <text class="h" x="540" y="390" text-anchor="middle" font-size="112" font-style="italic" font-weight="900" style="fill:#3df5d0">pocket.</text>
+  <text class="m" x="540" y="480" text-anchor="middle" font-size="34" style="fill:#f4f1ea">NO LIQUIDS · NO POWDER · NO MESS</text>
+</g>
+<g id="denim"><rect x="0" y="0" width="1080" height="1300" fill="url(#twill)"/><rect x="0" y="0" width="1080" height="1300" fill="#06202b" opacity=".15"/><rect x="0" y="0" width="1080" height="14" fill="#1f3a57"/><path d="M0 22 H1080" stroke="#e0a64a" stroke-width="3" stroke-dasharray="12 9"/></g>
+
+<!-- the pack (shared by B and C) -->
+<g id="pack"><g transform="translate(-125 -74)">
+  <g id="tray"><g filter="url(#sh)">
+    <rect width="230" height="126" rx="10" fill="url(#foil)"/>
+    <circle cx="196" cy="98" r="17" fill="url(#tab)" stroke="#b7c2c8"/><path d="M188 98h16" stroke="#aeb9bf" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="150" cy="98" r="17" fill="url(#tab)" stroke="#b7c2c8"/><path d="M142 98h16" stroke="#aeb9bf" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="196" cy="56" r="17" fill="#c3ccd1" stroke="#98a6ae" stroke-dasharray="4 3"/>
+  </g></g>
+  <g filter="url(#sh)">
+    <g clip-path="url(#packclip)">
+      <rect width="250" height="148" fill="#0b2a37"/>
+      <rect width="6" height="148" fill="#3df5d0"/>
+      <path d="M196 0h16l-38 148h-16z M220 0h10l-38 148h-10z" fill="#3df5d0"/>
+      <path d="M236 0h4l-38 148h-4z" fill="#f4f1ea" opacity=".7"/>
+    </g>
+    <rect width="250" height="148" rx="12" fill="none" stroke="#24505f" stroke-width="2"/>
+  </g>
+  <g font-family="'IBM Plex Mono', monospace" fill="#f4f1ea">
+    <text x="18" y="30" font-size="14" font-weight="600">250<tspan font-size="8">MG</tspan></text>
+    <text x="72" y="30" font-size="14" font-weight="600">100<tspan font-size="8">MG</tspan></text>
+    <text x="126" y="30" font-size="14" font-weight="600">0<tspan font-size="8">G</tspan></text>
+  </g>
+  <text x="16" y="80" font-family="Archivo, Arial, sans-serif" font-style="italic" font-weight="900" font-size="21" letter-spacing="-.6" fill="#f4f1ea"><tspan font-weight="300">SEA</tspan>SURGE</text>
+  <path d="M141 80C143 70 148 63 155 60 151 65 149 71 148 80Z" fill="#3df5d0"/>
+  <g transform="translate(17 94) skewX(-12)"><rect width="138" height="20" fill="#3df5d0"/><text x="69" y="15" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-style="italic" font-weight="800" font-size="12" fill="#06202b">ELECTROLYTE TABS</text></g>
+  <text x="18" y="132" font-family="'IBM Plex Mono', monospace" font-size="8" letter-spacing="1" fill="#8aa3ab">10 TABS · 1 PER 500ML</text>
+</g></g>
+
+<g id="tab1"><g filter="url(#sh)"><circle r="30" fill="url(#tab)" stroke="#b7c2c8" stroke-width="2"/><path d="M-14 0h28" stroke="#aeb9bf" stroke-width="4" stroke-linecap="round"/></g></g>
+<g id="tab2"><g filter="url(#sh)"><ellipse rx="30" ry="19" fill="url(#tab)" stroke="#b7c2c8" stroke-width="2" transform="rotate(-20)"/></g></g>
+
+<g id="pocketFront"><g filter="url(#sh)">
+  <path d="M78 150 Q240 132 402 150 L390 400 L240 470 L90 400 Z" fill="url(#twill2)"/>
+  <path d="M92 163 Q240 146 388 163 L377 392 L240 456 L103 392 Z" fill="none" stroke="#e0a64a" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path d="M100 176 Q240 160 380 176" fill="none" stroke="#e0a64a" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="96" cy="168" r="6" fill="#c99a3e"/><circle cx="384" cy="168" r="6" fill="#c99a3e"/>
+</g></g>
+
+<!-- ============ SCENE D: end card ============ -->
+<rect id="fade" width="1080" height="1920" fill="#06202b"/>
+<g id="dGlow"><ellipse cx="540" cy="760" rx="520" ry="520" fill="url(#glow)"/></g>
+<g id="dMark"><g transform="translate(-275 -240) scale(5)" fill="#3df5d0"><g transform="translate(-3 1)" mask="url(#wavecut)"><circle cx="46" cy="58" r="34"/><path d="M15 47C25 19 60 7 97 4 77 17 67 30 63 47 51 36 32 36 15 47Z"/></g></g></g>
+<g id="dWord">
+  <text x="540" y="1110" text-anchor="middle" font-family="Archivo, Arial" font-style="italic" font-weight="900" font-size="150" letter-spacing="-5" fill="#f4f1ea"><tspan font-weight="300">SEA</tspan>SURGE</text>
+</g>
+<g id="dTag">
+  <text class="h" x="540" y="1230" text-anchor="middle" font-size="60" letter-spacing="-1.5">Sweat to the limit.</text>
+  <text class="h" x="540" y="1305" text-anchor="middle" font-size="60" letter-spacing="-1.5" font-style="italic" font-weight="900" style="fill:#3df5d0">Surge past it.</text>
+</g>
+<g id="dCta">
+  <rect x="200" y="1380" width="680" height="110" rx="55" fill="#ff6a3d"/>
+  <text x="540" y="1452" text-anchor="middle" font-family="Archivo, Arial" font-weight="800" font-size="46" fill="#06202b">20% off · join early</text>
+  <text class="m" x="540" y="1560" text-anchor="middle" font-size="40" style="fill:#f4f1ea">seasurge.shop</text>
+  <text class="m" x="540" y="1615" text-anchor="middle" font-size="24">SUGAR-FREE ELECTROLYTE TABS</text>
+</g>
+</svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(1, v));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const inCubic = x => x * x * x;
+const outBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+function put(id, x, y, r = 0, s = 1, o = 1) {
+  const el = $(id);
+  el.setAttribute("transform", `translate(${x} ${y}) rotate(${r}) scale(${s})`);
+  el.setAttribute("opacity", Math.max(0, Math.min(1, o)));
+}
+function fadeUp(id, t, a, dur = .35, out = Infinity, outDur = .3) {
+  const k = outCubic(p(t, a, a + dur)), ko = out === Infinity ? 0 : p(t, out, out + outDur);
+  put(id, 0, (1 - k) * 40 - ko * 30, 0, 1, k * (1 - ko));
+}
+
+const DURATION = 14;
+
+function render(t) {
+  // ---------- Scene A: 0 - 2.9s ----------
+  fadeUp("aTitle", t, 0.05, .35, 2.45, .3);
+  const fall = k => inCubic(k) * 1500;
+  [["bottle", 230, 1100, -6, .15], ["tub", 560, 1170, 4, .3], ["sachets", 860, 1150, 8, .45]].forEach(([id, x, y, r, d]) => {
+    const kin = outBack(p(t, d, d + .45));
+    const kout = p(t, 2.3 + d / 3, 2.8 + d / 3);
+    put(id, x, lerp(y - 900, y, kin) + fall(kout), r + kout * 30, 1.3, p(t, d, d + .1) * (1 - p(t, 2.7, 2.9)));
+  });
+  [["xA", 230, 1080, 1.1], ["xB", 560, 1150, 1.3], ["xC", 860, 1130, 1.5]].forEach(([id, x, y, d]) => {
+    const k = p(t, d, d + .18);
+    const kout = p(t, 2.3, 2.6);
+    put(id, x, y + fall(kout), -8, lerp(2.2, 1, outCubic(k)), k * (1 - kout));
+  });
+
+  // ---------- Scene B: 2.9 - 6.6s ----------
+  const bOut = p(t, 6.3, 6.7);
+  put("bTitle", 0, -bOut * 40, 0, 1, 1 - bOut);
+  [["w1", 3.0], ["w2", 3.75], ["w3", 4.5], ["w4", 5.25]].forEach(([id, d]) => $(id).setAttribute("opacity", outCubic(p(t, d, d + .25))));
+  const kPh = outCubic(p(t, 3.0, 3.5));
+  put("phone", lerp(-300, 270, kPh), 880 + bOut * 60, -6, 1.1, kPh * (1 - bOut));
+  const kW = outBack(p(t, 3.75, 4.2));
+  put("wallet", 720, lerp(380, 720, kW) + bOut * 60, 5, 1.0, p(t, 3.75, 3.9) * (1 - bOut));
+  const kK = outBack(p(t, 4.5, 5.0));
+  put("keys", lerp(1300, 720, kK), 1010 + bOut * 60, lerp(-40, 0, kK), .95, p(t, 4.5, 4.6) * (1 - bOut));
+  const lab = (id, d) => $(id).setAttribute("opacity", p(t, d, d + .3) * (1 - p(t, 6.2, 6.4)));
+  lab("lPhone", 3.4); lab("lWallet", 4.1); lab("lKeys", 4.9); lab("lPack", 5.7);
+
+  // pack: B entry -> lift -> drop into pocket
+  const kP = outBack(p(t, 5.25, 5.75));
+  let px = 500, py = lerp(1900, 1330, kP), pr = -6, ps = 1.8, po = p(t, 5.25, 5.35);
+  const kLift = outCubic(p(t, 6.4, 7.0));
+  px = lerp(px, 540, kLift); py = lerp(py, 740, kLift); pr = lerp(pr, 0, kLift); ps = lerp(ps, 2.0, kLift);
+  const kDrop = p(t, 7.85, 8.45), eDrop = outBack(kDrop);
+  px = lerp(px, 520, eDrop); py = lerp(py, 950, eDrop); pr = lerp(pr, -11, eDrop); ps = lerp(ps, 1.55, eDrop);
+  const wig = t > 8.45 ? Math.sin((t - 8.45) * 18) * 3 * Math.exp(-(t - 8.45) * 5) : 0;
+  put("pack", px, py + wig, pr, ps, po * (1 - p(t, 10.0, 10.3)));
+  // tray slides out on entry, back in before the pocket
+  const kTray = outCubic(p(t, 5.75, 6.15)) * (1 - outCubic(p(t, 7.1, 7.5)));
+  $("tray").setAttribute("transform", `translate(${40 * kTray} ${70 * kTray})`);
+  const kT1 = outBack(p(t, 5.95, 6.3)) * (1 - p(t, 6.3, 6.6));
+  put("tab1", 740, 1520, 0, kT1, kT1 > 0 ? 1 : 0);
+  const kT2 = outBack(p(t, 6.05, 6.4)) * (1 - p(t, 6.3, 6.6));
+  put("tab2", 810, 1480, 0, kT2, kT2 > 0 ? 1 : 0);
+
+  // ---------- Scene C: 6.6 - 10.2s ----------
+  fadeUp("cTitle", t, 6.8, .4, 9.9, .3);
+  const kDen = outCubic(p(t, 7.1, 7.75));
+  put("denim", 0, lerp(1920, 800, kDen), 0, 1, 1 - p(t, 10.0, 10.3));
+  put("pocketFront", 520 - 240 * 1.85, lerp(1920, 1065 - 150 * 1.85, kDen), 0, 1.85, 1 - p(t, 10.0, 10.3));
+  $("glowE").setAttribute("opacity", 1 - p(t, 9.9, 10.3));
+
+  // ---------- Scene D: 10.2 - 14s ----------
+  $("fade").setAttribute("opacity", p(t, 10.0, 10.3));
+  $("dGlow").setAttribute("opacity", p(t, 10.2, 10.8));
+  const kM = outBack(p(t, 10.25, 10.75));
+  put("dMark", 540, 760, lerp(-20, 0, kM), lerp(.4, 1, kM), p(t, 10.25, 10.35));
+  fadeUp("dWord", t, 10.6, .35);
+  fadeUp("dTag", t, 10.95, .35);
+  const kC = outBack(p(t, 11.4, 11.8));
+  put("dCta", 540 * (1 - kC), 1435 * (1 - kC), 0, kC, p(t, 11.4, 11.5));
+}
+window.render = render;
+window.DURATION = DURATION;
+render(0);
+</script>
+</body>
+</html>
