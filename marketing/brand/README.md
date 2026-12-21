@@ -105,7 +105,7 @@ The three ready-made videos are in `../videos/`.
 | Facebook | SeaSurge | https://www.facebook.com/profile.php?id=61597734006018 |
 
 The site footer, the privacy page and the site's structured data (`sameAs`) link to all three.
-Note: the post images say `@seasurge` (set in `scripts/brand-kit.js`); change `BRAND.handle` and rerun it to match.
+The feed posts show the Instagram handle `@seasurge_` (`BRAND.handle` in `scripts/brand-kit.js`).
 
 ## Links (put these in each bio)
 

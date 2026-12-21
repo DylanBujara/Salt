@@ -8,7 +8,8 @@ const path = require("path");
 const BRAND = {
   light: "Sea",               // first half of the name, set lighter
   bold: "Surge",              // second half, set heavy
-  handle: "@seasurge",
+  handle: "@seasurge_",       // Instagram (used on the feed posts, which go on Instagram/Facebook)
+  tiktok: "@sea_surge",
   tagline: "Sweat to the limit. Surge past it.",
   taglineHtml: "Sweat to the limit. <em>Surge past it.</em>", // banners: second sentence in lime
   line: "Sugar-free electrolyte tabs",
