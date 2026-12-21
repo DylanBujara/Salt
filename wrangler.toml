@@ -19,3 +19,5 @@ enabled = true
 
 [vars]
 SITE_URL = "https://seasurge.shop"
+# Set to "true" once https://seasurge.shop loads, to send the workers.dev address (and www) there.
+REDIRECT_TO_SITE_URL = "false"

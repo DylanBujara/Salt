@@ -16,7 +16,8 @@ export default {
 
     // Any other address (the old *.workers.dev address, www.seasurge.shop) → the main domain, keeping the path and
     // UTM tags. Local dev is left alone, and the API stays reachable everywhere so an open page can still submit.
-    const home = env.SITE_URL && new URL(env.SITE_URL).hostname;
+    // Off unless REDIRECT_TO_SITE_URL = "true" (turn it on only once SITE_URL loads, or every other address breaks too).
+    const home = env.REDIRECT_TO_SITE_URL === "true" && env.SITE_URL && new URL(env.SITE_URL).hostname;
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname);
     if (home && url.hostname !== home && !local && !url.pathname.startsWith("/api/")) {
       return Response.redirect(env.SITE_URL + url.pathname + url.search, 301);
