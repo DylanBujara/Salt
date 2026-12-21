@@ -46,18 +46,43 @@ SeaSurge · ${origin.replace(/^https?:\/\//, "")}`;
 
 export async function sendWelcome(env, to, data) {
   const msg = welcomeEmail(data);
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM || "SeaSurge <onboarding@resend.dev>",
-      to: [to],
-      reply_to: env.EMAIL_REPLY_TO || undefined,
-      subject: msg.subject,
-      text: msg.text,
-      html: msg.html,
-    }),
+  const body = JSON.stringify({
+    from: env.EMAIL_FROM || "SeaSurge <onboarding@resend.dev>",
+    to: [to],
+    reply_to: env.EMAIL_REPLY_TO || undefined,
+    subject: msg.subject,
+    text: msg.text,
+    html: msg.html,
   });
-  if (!res.ok) console.log("welcome email failed", res.status, await res.text().catch(() => ""));
-  return res.ok;
+  const headers = {
+    authorization: `Bearer ${env.RESEND_API_KEY}`,
+    "content-type": "application/json",
+    // one welcome email per address, even if the form is submitted twice
+    "idempotency-key": `welcome/${to.toLowerCase()}`.slice(0, 256),
+  };
+  // Retry network errors, 429 and 5xx (respecting retry-after); never retry other 4xx.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    let res;
+    try {
+      res = await fetch("https://api.resend.com/emails", { method: "POST", headers, body });
+    } catch (e) {
+      console.log("welcome email network error", attempt, String(e));
+      if (attempt < 3) { await new Promise((r) => setTimeout(r, 500 * 2 ** attempt)); continue; }
+      return false;
+    }
+    if (res.ok) {
+      const out = await res.json().catch(() => ({}));
+      console.log("welcome email sent", out.id);
+      return true;
+    }
+    const text = await res.text().catch(() => "");
+    console.log("welcome email failed", res.status, text);
+    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+      const wait = Math.min(Number(res.headers.get("retry-after")) * 1000 || 500 * 2 ** attempt, 5000);
+      await new Promise((r) => setTimeout(r, wait));
+      continue;
+    }
+    return false;
+  }
+  return false;
 }

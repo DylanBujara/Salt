@@ -21,3 +21,6 @@ enabled = true
 SITE_URL = "https://seasurge.shop"
 # Set to "true" once https://seasurge.shop loads, to send the workers.dev address (and www) there.
 REDIRECT_TO_SITE_URL = "true"
+# Welcome-email sender: must be on the domain verified in Resend (mail.seasurge.shop).
+# The key itself is the RESEND_API_KEY secret, set in the Cloudflare dashboard, never here.
+EMAIL_FROM = "SeaSurge <hello@mail.seasurge.shop>"
