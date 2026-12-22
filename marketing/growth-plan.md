@@ -68,7 +68,7 @@ Only you can do this part: the platforms need your phone number and your own log
 | **Sweat & sport**: sweat-loss weigh-ins, sodium per hour, cramp talk | Pulls in athletes, the highest-value buyers | 25% |
 | **Founder journey**: building a product from zero, samples, factory quotes, mistakes | Pre-launch audiences love following along, and it builds trust | 20% |
 | **Product demo**: the 3D animation, pack mock-ups, "pop drop drink" | Makes the product concrete | 10% |
-| **Ask the audience**: polls on price, flavour, pack size | Engagement and free market research; every poll points to the waitlist | 10% |
+| **Ask the audience**: polls on price and pack size | Engagement and free market research; every poll points to the waitlist | 10% |
 
 **Props to buy now (about $40 total):** a **TDS meter** (~$10–15; it shows total dissolved minerals in ppm, the
 star of most videos), a few brands of bottled water, a cheap kitchen scale, a clear 500ml bottle, and a phone tripod.
@@ -114,7 +114,7 @@ Every caption ends with: *"Founders get 20% off. Link in bio."*
 | 11 | V | "How much salt do you actually sweat out?" | Use the site calculator on screen. **Script 6** |
 | 12 | C | "Electrolytes 101: sodium, potassium, magnesium" | One slide per mineral |
 | 13 | V | "Day 13 of building a hydration brand: factory quotes" | Founder update |
-| 14 | P | "Original, Lemon Lime, Grapefruit or Watermelon?" | Flavour vote; link to `/#flavours` |
+| 14 | P | "How many ingredients are in your sports drink?" | Quiz sticker; link to `/#label` |
 | 15 | V | "Keto or fasting and feel awful? It might be salt." | Keto/fasting angle. **Script 7** |
 | 16 | A | `pop-drop-drink` clip | "This is the whole routine." |
 | 17 | V | "Why gum-style packs? Here's the design." | Pack mock-up and 3D render, why blister vs tub |
