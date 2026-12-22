@@ -32,6 +32,12 @@ export default {
     }
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "Not found" }, 404);
     const res = await env.ASSETS.fetch(request);
+    // A 404 inherits the week-long /img cache rule; never let a browser remember one (e.g. mid-deploy)
+    if (res.status === 404) {
+      const headers = new Headers(res.headers);
+      headers.set("cache-control", "no-store");
+      return new Response(res.body, { status: 404, headers });
+    }
     return url.pathname.endsWith(".mp4") ? withRange(request, res) : res;
   },
 };
