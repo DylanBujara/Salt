@@ -14,6 +14,8 @@
     now = i;
     $("[data-pg-now]").textContent = i + 1;
     thumbs.forEach((t, k) => (k === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+    const strip = $(".pg-thumbs"), t = thumbs[i];
+    strip.scrollTo({ left: t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     $(".pg-arrow.prev").disabled = i === 0;
     $(".pg-arrow.next").disabled = i === slides.length - 1;
     slides.forEach((s, k) => {

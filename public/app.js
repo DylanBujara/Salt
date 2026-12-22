@@ -180,6 +180,7 @@
   loadStats();
 
   // ---- Flavour votes (saved locally, sent with signup) ----
+  let joined = null, voteTimer;   // name + email of a signup made on this page view (kept in memory only)
   const votes = new Set(JSON.parse(localStorage.getItem("salt_votes") || "[]"));
   $$("[data-vote]").forEach((b) => {
     const k = b.dataset.vote;
@@ -190,7 +191,16 @@
       localStorage.setItem("salt_votes", JSON.stringify([...votes]));
       paint();
       const n = $(".vote-note");
-      if (n) n.textContent = votes.size ? `You voted for ${votes.size} flavour${votes.size > 1 ? "s" : ""}. Join the waitlist below to make it count.` : "Your votes are saved with your waitlist signup.";
+      const said = `You voted for ${votes.size} flavour${votes.size > 1 ? "s" : ""}.`;
+      if (!n) return;
+      if (!votes.size) { n.textContent = "Your votes are saved with your waitlist signup."; return; }
+      if (!joined) { n.innerHTML = `${said} <a href="#join">Join the waitlist</a> to make it count.`; return; }
+      // Already joined on this visit: the flavours sit below the form, so add the vote to that signup
+      n.textContent = said;
+      clearTimeout(voteTimer);
+      voteTimer = setTimeout(() => submit({ ...joined, flavour_vote: [...votes].join(",") })
+        .then(() => { n.textContent = `${said} Saved to your signup.`; })
+        .catch(() => { n.textContent = "We couldn't save your vote. Please try again."; }), 700);
     });
   });
 
@@ -246,6 +256,7 @@
           flavour_vote: [...votes].join(","),
           consent: true,
         });
+        joined = { name, email, source: "vote", consent: true };
         track("signup_full");
         showSuccess(name, data);
         loadStats();
@@ -256,12 +267,17 @@
     });
   }
 
-  // ---- 3D hero: load only after the page has finished loading, so it never slows first paint ----
+  // ---- 3D loop: load only once the page is ready and the visitor is getting close to it ----
   const heroBox = $("[data-hero3d]");
   const saveData = navigator.connection && navigator.connection.saveData;
   if (heroBox && heroBox.dataset.hero3dSrc && !saveData) {
     const go = () => { const s = document.createElement("script"); s.type = "module"; s.src = heroBox.dataset.hero3dSrc; document.head.appendChild(s); };
-    const later = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 600));
+    const near = () => {
+      if (!("IntersectionObserver" in window) || params.has("capture")) return go();
+      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "400px 0px" });
+      io.observe(heroBox);
+    };
+    const later = () => ("requestIdleCallback" in window ? requestIdleCallback(near, { timeout: 2000 }) : setTimeout(near, 600));
     if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
   }
 

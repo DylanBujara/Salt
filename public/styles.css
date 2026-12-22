@@ -675,3 +675,28 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 /* Products: orange call to action in the header. On the product page itself, Join the waitlist keeps the orange. */
 .nav-links .nav-shop a:not([aria-current]) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #ff6a3d; color: #06202b; font: 600 1rem/1 var(--font); }
 .nav-links .nav-shop a:not([aria-current]):hover { background: #ff8259; color: #06202b; }
+
+/* ===== Photo hero, 3D loop in the dose section, photo pair in Pocket-sized ===== */
+.hero-photo { margin: 0; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+.dose { overflow-x: clip; }
+.dose-loop { margin: 8px auto 32px; max-width: 560px; }
+.dose-loop .hero-art[data-hero3d] { width: 100%; margin: 0 auto; }
+.carry-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.carry-art { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.carry-fig-side { max-width: none; }
+.vote-note a { display: inline-block; padding: 6px 0; }
+@media (max-width: 960px) {
+  .hero-photo { order: -1; margin: 0 -16px; }
+  .hero-photo img { aspect-ratio: 4 / 3; border-width: 0 0 1px; max-height: 70svh; }
+}
+@media (max-width: 900px) {
+  .hero-grid { gap: 20px; }
+  .dose-loop { margin: 0 auto 12px; }
+  .carry-fig-main img { aspect-ratio: 4 / 3; object-position: 50% 45%; }
+}
+/* Gallery thumbnails scroll sideways when they don't fit */
+.pg-thumbs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.pg-thumbs::-webkit-scrollbar { display: none; }
+.pg-thumbs li { flex: 0 0 72px; }
+@media (max-width: 900px) { .pg-thumbs li { flex-basis: 62px; } }

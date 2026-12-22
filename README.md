@@ -132,5 +132,5 @@ and labelled as such. Confirm them with your manufacturer, and have health wordi
 
 `public/products/electrolyte-tabs/` (linked as **Products** in the nav). Checkout is locked: the button is disabled and there is no payment link. The waitlist form under it saves the chosen pack with `source = product`.
 
-- Gallery stills: `node scripts/product-images.js`. Videos in `public/img/product/` come from `scripts/record-hero.js` and `marketing/videos/src/render.js`.
+- Pack photos (`pack-*.webp`) are AI-generated; check every number on the label before adding a new one. The facts card comes from `node scripts/product-images.js`. Videos in `public/img/product/` come from `scripts/record-hero.js` and `marketing/videos/src/render.js`.
 - Prices, pack sizes and part numbers are the `data-*` values on the pack radio buttons. Keep them in step with the pricing section on the homepage.
