@@ -73,7 +73,7 @@ p { margin: 0 0 1em; }
 .logo { font: italic 900 1.7rem/1 var(--font); color: var(--text); text-decoration: none; letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; }
 .logo .l { font-weight: 300; letter-spacing: -.02em; }
 .logo .crest { display: inline-block; width: .55em; height: .82em; margin-left: .1em; vertical-align: -.02em; fill: var(--lime); overflow: visible; }
-.nav-links { display: flex; gap: 34px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav-links { display: flex; align-items: center; gap: 34px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .nav-links a { color: #cfcfcf; text-decoration: none; font: 400 1.02rem var(--mono); }
 .nav-links a:hover { color: var(--lime); }
 .nav-links [aria-current] { color: var(--lime); }
@@ -672,3 +672,6 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 }
 @media (max-width: 900px) { .pd-form { padding: 16px; } .pg-arrow { display: none; } }
 @media (max-width: 900px) and (orientation: landscape) { .pg-slide { aspect-ratio: auto; height: 76svh; } .pg-slide img, .pg-slide video { object-fit: contain; } }
+/* Products: orange call to action in the header. On the product page itself, Join the waitlist keeps the orange. */
+.nav-links .nav-shop a:not([aria-current]) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #ff6a3d; color: #06202b; font: 600 1rem/1 var(--font); }
+.nav-links .nav-shop a:not([aria-current]):hover { background: #ff8259; color: #06202b; }
