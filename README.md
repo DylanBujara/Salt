@@ -9,7 +9,7 @@ research (use case, current product, pack choice, price reaction, flavour votes)
 ```
 public/                      static site (no build step)
   index.html                 landing page: hero → 01 dose (how/when + calculator) → 02 label (facts panel + charts)
-                             → 03 flavours (votes) → 04 pricing → FAQ → email signup
+                             → 03 pocket-sized → email signup → 04 pricing → FAQ
   learn/why-add-electrolytes-to-water/   SEO explainer article
   privacy.html               privacy policy template (served at /privacy)
   app.js                     charts, hydration calculator, signup form, votes, referral links  ← CONFIG at top
@@ -115,10 +115,13 @@ every signup is forwarded there, so the welcome email with the code is sent auto
 3. Paste the Payment Link into `stripePaymentLink` in `public/app.js`. A "Pre-order now" button then
    appears after signup with the email pre-filled.
 
-## Prices and flavours on the page
+## Prices on the page
 
-Pricing ($7.99 single / $39 monthly 6-pack / $149 team box) and the three flavours under test are
-placeholders for research. Change them in `public/index.html` (Pricing and Flavours sections), and keep the
+The flavour-vote section was removed in December 2026 to keep the message to three minerals and nothing else. It is in
+git history, and the vote code in `app.js` and the API still works if it returns.
+
+Pricing ($7.99 single / $39 monthly 6-pack / $149 team box) are
+placeholders for research. Change them in `public/index.html` (Pricing section), and keep the
 `$7.99` survey question and the `tier` options in sync with `functions/api/subscribe.js`.
 
 ## SEO checklist

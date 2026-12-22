@@ -17,7 +17,7 @@ ${link}
 
 What you signed up for: sugar-free, additive-free electrolyte tabs. One tab, one 500ml bottle, 250mg sodium.
 
-No spam. One email when we launch, plus the odd update on flavours and pricing.
+No spam. One email when we launch, plus the odd update on pricing.
 Not you? Ignore this email and you won't hear from us again.
 
 SeaSurge · ${origin.replace(/^https?:\/\//, "")}`;
@@ -39,7 +39,7 @@ SeaSurge · ${origin.replace(/^https?:\/\//, "")}`;
 <tr><td style="padding-top:28px">
   <a href="${esc(origin)}/#dose" style="display:inline-block;background:#ff6a3d;color:#06202b;text-decoration:none;font-weight:bold;padding:14px 22px">How SeaSurge works</a>
 </td></tr>
-<tr><td style="padding-top:32px;font-size:12px;line-height:1.6;color:#8f8f8f">No spam. One email when we launch, plus the odd update on flavours and pricing.<br>Not you? Ignore this email and you won't hear from us again.</td></tr>
+<tr><td style="padding-top:32px;font-size:12px;line-height:1.6;color:#8f8f8f">No spam. One email when we launch, plus the odd update on pricing.<br>Not you? Ignore this email and you won't hear from us again.</td></tr>
 </table></td></tr></table></body></html>`;
   return { subject: `Your SeaSurge founder code: ${code}`, text, html };
 }
