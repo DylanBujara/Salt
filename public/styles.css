@@ -700,3 +700,12 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .pg-thumbs::-webkit-scrollbar { display: none; }
 .pg-thumbs li { flex: 0 0 72px; }
 @media (max-width: 900px) { .pg-thumbs li { flex-basis: 62px; } }
+
+/* Price cards: the whole card is one link to the product page */
+.price-link { color: inherit; text-decoration: none; }
+.price-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.price { transition: border-color .15s, background .15s; }
+.price:hover { border-color: var(--lime); background: var(--bg-3); }
+.price:has(.price-link:focus-visible) { outline: 2px solid var(--lime); outline-offset: 3px; }
+.price-link:focus-visible { outline: none; }
+.price h3::after { content: "\2192"; color: var(--lime); margin-left: .4em; font-weight: 400; }

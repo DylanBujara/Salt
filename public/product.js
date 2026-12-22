@@ -42,6 +42,10 @@
     $("#join-form").tier.value = d.value;
   };
   $$('input[name="pack"]').forEach((r) => r.addEventListener("change", pick));
+  // Homepage price cards link here with ?pack=single, monthly or team
+  const want = new URLSearchParams(location.search).get("pack");
+  const match = $$('input[name="pack"]').find((r) => r.value === want);
+  if (match) match.checked = true;
   pick();
 
   // ---- Waitlist: both buttons open the form ----
