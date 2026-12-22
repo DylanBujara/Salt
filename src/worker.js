@@ -1,11 +1,13 @@
 // Cloudflare Worker: serves the static site from /public and the waitlist API under /api/*
 import * as subscribe from "./api/subscribe.js";
+import * as contact from "./api/contact.js";
 import * as stats from "./api/stats.js";
 import * as exportApi from "./api/export.js";
 import { json } from "./api/_shared.js";
 
 const ROUTES = {
   "/api/subscribe": subscribe,
+  "/api/contact": contact,
   "/api/stats": stats,
   "/api/export": exportApi,
 };

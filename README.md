@@ -86,6 +86,16 @@ Nothing is sent until the key exists, and the page only says "we've emailed it" 
 - **Replies (optional):** set `EMAIL_REPLY_TO` to an inbox you read; mail.seasurge.shop itself can't receive.
 - **Check a send:** Resend → Emails shows each email and its status; the Worker logs `welcome email sent <id>`.
 
+## Contact form
+
+`/contact/` posts to `/api/contact` (`src/api/contact.js`). Every message is saved in the `contact_messages` table, then
+emailed through Resend with the visitor as Reply-To.
+
+- **Inbox:** the `CONTACT_TO` secret on the `salt` Worker (Settings → Variables and Secrets, type *Secret*). Until it is
+  set, messages are saved but not emailed.
+- **Limits:** 5 messages an hour per sender, and 40 emails a day (the rest are saved only), plus a hidden spam-trap field.
+- **All messages:** `https://YOUR-SITE/api/export?type=messages&token=YOUR_ADMIN_TOKEN`
+
 ## Getting your data
 
 - CSV of all signups: `https://YOUR-SITE/api/export?token=YOUR_ADMIN_TOKEN`

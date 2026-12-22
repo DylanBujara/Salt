@@ -21,3 +21,16 @@ CREATE TABLE IF NOT EXISTS signups (
 );
 CREATE INDEX IF NOT EXISTS idx_signups_referred_by ON signups(referred_by);
 CREATE INDEX IF NOT EXISTS idx_signups_created ON signups(created_at);
+
+-- Contact page messages
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  name        TEXT NOT NULL,
+  email       TEXT NOT NULL,
+  topic       TEXT NOT NULL,
+  message     TEXT NOT NULL,
+  emailed     INTEGER NOT NULL DEFAULT 0,  -- 1 once it was emailed to CONTACT_TO
+  country     TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at);
