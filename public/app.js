@@ -269,18 +269,15 @@
     });
   }
 
-  // ---- 3D loop: load only once the page is ready and the visitor is getting close to it ----
-  const heroBox = $("[data-hero3d]");
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if (heroBox && heroBox.dataset.hero3dSrc && !saveData) {
-    const go = () => { const s = document.createElement("script"); s.type = "module"; s.src = heroBox.dataset.hero3dSrc; document.head.appendChild(s); };
-    const near = () => {
-      if (!("IntersectionObserver" in window) || params.has("capture")) return go();
-      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "400px 0px" });
-      io.observe(heroBox);
-    };
-    const later = () => ("requestIdleCallback" in window ? requestIdleCallback(near, { timeout: 2000 }) : setTimeout(near, 600));
-    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+  // ---- Dose film: loads and plays only while it is on screen ----
+  const film = $("[data-loop]");
+  if (film) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+    if (still || !("IntersectionObserver" in window)) film.controls = true;
+    else new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) film.play().catch((err) => { if (err.name === "NotAllowedError") film.controls = true; });   // e.g. iPhone low power mode
+      else film.pause();
+    }, { threshold: .25 }).observe(film);
   }
 
   function showSuccess(form, email, tier, data) {

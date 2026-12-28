@@ -54,22 +54,17 @@ npm run db:local
 npm run dev            # http://localhost:8787  (ADMIN_TOKEN=dev-token)
 ```
 
-## 3D hero animation
+## Dose film
 
-The hero is a live three.js scene (`client/hero3d.js`): gum-style pack → blister slides out → a tab pops →
-drops into a 500ml bottle → fizzes, with Pop / Drop / Drink captions. It's bundled into `public/hero3d.js`
-(about 140 KB gzipped, loaded after the page). The static pack SVG shows first, and stays as the fallback
-for browsers without WebGL. Visitors with "reduce motion" switched on see a still frame.
+The loop in "The dose" (and in the product gallery) is a Blender render: a tab drops into a 500ml bottle, sinks and
+dissolves with **no bubbles**, because the formula has nothing in it that fizzes. The dissolve is sped up and says so.
 
-- **After editing `client/hero3d.js`, `public/styles.css` or `public/app.js`, run `npm run build` and commit the
-  results.** It rebuilds `public/hero3d.js` and stamps `?v=<hash>` onto CSS/JS links so visitors never get a stale
-  cached file. Cloudflare doesn't run a build step.
-- The 3D only starts after the page has fully loaded, lowers its resolution on slow devices, and is skipped
-  (still art shown) for reduced-motion visitors, browsers without WebGL, and machines with no graphics chip
-  (software rendering, which includes speed-test robots). Add `?force3d=1` to the URL to force it on.
+- Scene: `media/dose-film/scene.py` (`pip install bpy`), pack artwork: `media/dose-film/label.png`.
+- Site files: `public/img/product/dose-film.mp4` and `dose-film.webp`. Render and encode commands: `media/dose-film/README.md`.
+- It loads and plays only while on screen. Visitors with "reduce motion" or data saver on get the still with a play button.
+- **After editing `public/styles.css`, `public/app.js` or product media, run `npm run build` and commit the results.** It
+  stamps `?v=<hash>` onto links so visitors never get a stale cached file. Cloudflare doesn't run a build step.
 - Fonts are self-hosted in `public/fonts/` (latin subset) and preloaded; no Google Fonts requests.
-- MP4 for social/ads: `media/salt-hero-1080.mp4` (1080×1080, 12s loop). Re-record with
-  `npm run dev` then `node scripts/record-hero.js` (needs ffmpeg).
 
 ## Confirmation email (founder code)
 
@@ -145,5 +140,5 @@ and labelled as such. Confirm them with your manufacturer, and have health wordi
 
 `public/products/electrolyte-tabs/` (linked as **Products** in the nav). Checkout is locked: the button is disabled and there is no payment link. The waitlist form under it saves the chosen pack with `source = product`.
 
-- Pack photos (`pack-*.webp`) are AI-generated; check every number on the label before adding a new one. The facts card comes from `node scripts/product-images.js`. Videos in `public/img/product/` come from `scripts/record-hero.js` and `marketing/videos/src/render.js`.
+- Pack photos (`pack-*.webp`) are AI-generated; check every number on the label before adding a new one. The facts card comes from `node scripts/product-images.js`. Videos in `public/img/product/` come from `media/dose-film/` and `marketing/videos/src/render.js`.
 - Prices, pack sizes and part numbers are the `data-*` values on the pack radio buttons. Keep them in step with the pricing section on the homepage.

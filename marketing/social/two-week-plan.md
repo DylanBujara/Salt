@@ -249,7 +249,7 @@ Vertical 9:16, 5 to 10 seconds, no words on screen (I'll add text). Upload `pack
 
 **Video A: The drop**
 ```
-Extreme close-up, slow motion. A small round white tablet falls into a clear unbranded 500ml bottle of still water. Splash, then a trail of fine bubbles as the tablet sinks and dissolves. The water stays clear and colourless. Dark navy background, aqua backlight, crisp studio lighting. Camera slowly pushes in. No text, no logos.
+Extreme close-up, slow motion. A small round white tablet falls into a clear unbranded 500ml bottle of still water. A small ripple, then the tablet sinks and slowly dissolves. No bubbles, no fizz. The water stays clear and colourless. Dark navy background, aqua backlight, crisp studio lighting. Camera slowly pushes in. No text, no logos.
 ```
 
 **Video B: 30g vs 0g**

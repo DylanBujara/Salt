@@ -128,7 +128,7 @@ Extreme close-up, 3D animated feature film style. [HAND A] passes the SeaSurge p
 08 · Animate: Raj slides the SeaSurge pack into his navy suit breast pocket next to his pen; it fits perfectly; he pats the pocket flat and gives a tiny satisfied nod. Chest-level close-up, warm office-window light. 2 s.
 ```
 ```
-09 · Animate: In a bright glass meeting room, Raj drops one tablet into his clear water bottle, a gentle fizz of bubbles, then straightens his jacket and walks confidently toward the door. Over-the-shoulder medium shot. 2 s.
+09 · Animate: In a bright glass meeting room, Raj drops one tablet into his clear water bottle, with a small ripple and no bubbles, then straightens his jacket and walks confidently toward the door. Over-the-shoulder medium shot. 2 s.
 ```
 ```
 10 · Animate: In a sunny office lobby, Danny (reference) holds out a parcel; Raj signs and slides the SeaSurge pack across the parcel to him. Top-down close-up, the pack sliding into focus; Danny pinches it with a surprised grin. 1.6 s.
@@ -163,7 +163,7 @@ Extreme close-up, 3D animated feature film style. [HAND A] passes the SeaSurge p
 
 ## 6. Voice
 
-None. It plays like a silent short film: music plus small sound effects (tab plop, fizz, pack slap, the crowd cheer in shot 18).
+None. It plays like a silent short film: music plus small sound effects (tab plop, pack slap, the crowd cheer in shot 18).
 
 ## 7. Music bed
 

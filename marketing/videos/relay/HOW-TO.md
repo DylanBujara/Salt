@@ -117,7 +117,7 @@ Sunny, joyous, warm golden sunlight, soft lens flare, saturated but soft colours
 | k06 | Theo | Wide shot: Theo running across a sunny city bridge, sipping from his bottle, zipping his running belt pouch, big smile. |
 | k07 | Theo + Raj + pack | Close-up at a sunny street coffee cart: Theo's hand passing Raj a silver pen with the SeaSurge pack resting on top of it, Raj's hand reaching in, both slightly blurred behind. |
 | k08 | Raj + pack | Chest-level close-up: Raj sliding the SeaSurge pack into his navy suit breast pocket next to his silver pen, a small satisfied smile. |
-| k09 | Raj | Bright glass meeting room: Raj dropping a white tablet into his clear water bottle with a little fizz, about to walk to a meeting. Over-the-shoulder medium shot. |
+| k09 | Raj | Bright glass meeting room: Raj dropping a white tablet into his clear water bottle (no bubbles), about to walk to a meeting. Over-the-shoulder medium shot. |
 | k10 | Raj + Danny + pack | Top-down close-up on an office lobby counter: Raj's hand sliding the SeaSurge pack across a cardboard parcel towards Danny's freckled hand. |
 | k11 | Danny + pack | Inside a delivery van cab, dashboard angle, sun through the windscreen: Danny clipping the SeaSurge pack onto his lanyard, a water bottle in the cupholder. |
 | k12 | Danny | Sunny residential street at midday: Danny setting down a stack of parcels at a front door, taking a big swig from his bottle. |
