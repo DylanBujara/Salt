@@ -753,3 +753,4 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .dose-loop video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #06202b; border: 1px solid var(--line); }
 .dose-loop figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); }
 @media (max-width: 960px) { .dose-loop { margin: 20px auto 24px; } }
+.contact-mail { margin: -8px 0 20px; } .contact-mail a { display: inline-block; padding: 10px 0; font-weight: 600; }

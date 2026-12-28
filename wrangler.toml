@@ -24,3 +24,5 @@ REDIRECT_TO_SITE_URL = "true"
 # Welcome-email sender: must be on the domain verified in Resend (mail.seasurge.shop).
 # The key itself is the RESEND_API_KEY secret, set in the Cloudflare dashboard, never here.
 EMAIL_FROM = "SeaSurge <hello@mail.seasurge.shop>"
+# Replies to the welcome email go to the Zoho inbox (mail.seasurge.shop can only send).
+EMAIL_REPLY_TO = "hello@seasurge.shop"
