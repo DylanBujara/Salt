@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeaSurge email signature</title>
+<style>
+body{font:16px/1.5 Arial,sans-serif;margin:0;padding:24px;background:#eef3f3;color:#06202b}main{max-width:560px;margin:auto}
+h1{font-size:1.4rem;margin:0 0 16px}label{display:block;margin:0 0 12px;font-weight:bold}input{display:block;box-sizing:border-box;width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #8aa3ab}
+#box{background:#fff;padding:24px;margin:20px 0;border:1px solid #cdd8db}button{font:bold 1rem Arial,sans-serif;background:#ff6a3d;color:#06202b;border:0;padding:14px 22px;cursor:pointer}#msg{margin-left:12px}
+</style></head><body><main>
+<h1>Your email signature</h1>
+<label>Name<input id="n" value="Dylan Bujara"></label>
+<label>Title<input id="t" value="Founder, SeaSurge"></label>
+<label>Email<input id="e" value="hello@seasurge.shop"></label>
+<div id="box"><table id="sig" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#06202b">
+<tr><td style="padding:0 0 12px 0"><a href="https://seasurge.shop" style="text-decoration:none"><img src="https://seasurge.shop/img/seasurge-email.png" width="244" height="60" alt="SeaSurge" style="display:block;border:0"></a></td></tr>
+<tr><td style="font-size:16px;line-height:22px;font-weight:bold;color:#06202b" data-n></td></tr>
+<tr><td style="font-size:14px;line-height:20px;color:#4b6068" data-t></td></tr>
+<tr><td style="font-size:14px;line-height:22px;padding:8px 0 0 0"><a data-e style="color:#0b7a6b;text-decoration:none"></a> &nbsp;|&nbsp; <a href="https://seasurge.shop" style="color:#0b7a6b;text-decoration:none">seasurge.shop</a></td></tr>
+<tr><td style="font-size:14px;line-height:22px"><a href="https://www.instagram.com/seasurge_" style="color:#0b7a6b;text-decoration:none">Instagram</a> &nbsp;|&nbsp; <a href="https://www.tiktok.com/@sea_surge" style="color:#0b7a6b;text-decoration:none">TikTok</a> &nbsp;|&nbsp; <a href="https://www.facebook.com/profile.php?id=61597734006018" style="color:#0b7a6b;text-decoration:none">Facebook</a></td></tr>
+<tr><td style="font-size:13px;line-height:20px;padding:8px 0 0 0;font-style:italic;color:#4b6068">Sweat to the limit. Surge past it.</td></tr>
+</table></div>
+<button id="c">Copy signature</button><span id="msg" role="status"></span>
+<script>
+const g=i=>document.getElementById(i),q=s=>document.querySelector(s);
+function draw(){q("[data-n]").textContent=g("n").value;q("[data-t]").textContent=g("t").value;const a=q("[data-e]");a.textContent=g("e").value;a.href="mailto:"+g("e").value}
+["n","t","e"].forEach(i=>g(i).addEventListener("input",draw));draw();
+g("c").onclick=()=>{const r=document.createRange();r.selectNode(g("sig"));const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand("copy");g("msg").textContent=ok?"Copied. Paste it into Zoho.":"Selected. Press Ctrl+C to copy."};
+</script></main></body></html>
