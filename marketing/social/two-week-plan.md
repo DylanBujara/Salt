@@ -15,11 +15,11 @@ what Buffer's free plan can hold (10 scheduled posts per account).
 | 3 | Thu 31 Dec | Pop. Drop. Drink. (video) | `03-pop-drop-drink.mp4` | Ready |
 | 4 | Sat 2 Jan | What's in your gym bag? (photo) | `04-gym-bag.jpg` | Ready |
 | 5 | Sun 3 Jan | The drop (video) | **You make: video A** | Needed by Fri 1 Jan |
-| 6 | Mon 4 Jan | Your water is empty (photo) | `06-empty-water.png` | Ready |
+| 6 | Mon 4 Jan | Your water is empty (photo) | `06-empty-water.jpg` | Ready |
 | 7 | Wed 6 Jan | 30g vs 0g (video) | **You make: video B** | Needed by Mon 4 Jan |
 | 8 | Thu 7 Jan | Track day (photo) | `08-in-hand.jpg` | Ready |
 | 9 | Sat 9 Jan | One pack, whole day (video) | **You make: video C** | Needed by Thu 7 Jan |
-| 10 | Sun 10 Jan | Be first. Pay less. (photo) | `10-waitlist.png` | Ready |
+| 10 | Sun 10 Jan | Be first. Pay less. (photo) | `10-waitlist.jpg` | Ready |
 
 **Times (your local time):** Facebook 9am, Instagram 7pm, TikTok 7pm. On Sundays, post TikTok at 9am instead.
 These are starting points from Buffer's research. After two weeks we use your own numbers.
