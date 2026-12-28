@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="/img/product/pack-minerals.webp?v=08def4a004" imagesrcset="/img/product/pack-minerals-720.webp?v=206966f743 720w, /img/product/pack-minerals.webp?v=08def4a004 1024w" imagesizes="(max-width: 960px) 100vw, 50vw">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plexmono-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=4354ab9cf4">
+  <link rel="stylesheet" href="/styles.css?v=7c95f791fd">
 
   <script type="application/ld+json">
   {
@@ -72,7 +72,7 @@
   }
   </script>
 </head>
-<body>
+<body class="has-bar">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="top">
@@ -99,16 +99,27 @@
           <p class="kicker">Sugar-free sea salt electrolyte tabs</p>
           <h1>Electrolytes that aren't sugar water.</h1>
 
+          <p class="lead">One tab in a 500ml bottle. Zero sugar, zero additives.</p>
+
+          <form class="quick" data-signup data-source="hero" novalidate>
+            <p class="quick-title">Join the waitlist, get <b>20% off</b></p>
+            <div class="quick-row">
+              <input type="email" name="email" aria-label="Email address" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="160">
+              <button class="btn" type="submit">Join</button>
+            </div>
+            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <p class="quick-note">We'll email your code and launch news. No payment. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+          </form>
+          <p class="hero-shop"><a href="/products/electrolyte-tabs/">See the product and prices →</a></p>
+
           <div class="bignum">
             <div class="bignum-n"><span>250</span></div>
-            <p class="bignum-cap">mg of sodium<br>in every tab</p>
+            <p class="bignum-cap">mg of sodium<br>in every tab, plus<br>potassium and magnesium</p>
           </div>
-
-          <p class="lead">One tab, one 500ml bottle. Plus potassium and magnesium. Zero sugar, zero additives.</p>
-
         </div>
 
-        <figure class="hero-photo"><img src="/img/product/pack-minerals.webp?v=08def4a004" srcset="/img/product/pack-minerals-720.webp?v=206966f743 720w, /img/product/pack-minerals.webp?v=08def4a004 1024w" sizes="(max-width: 960px) 100vw, 50vw" width="1024" height="1024" fetchpriority="high" alt="SeaSurge electrolyte tabs pack on black slate with sea salt crystals and white mineral powder"></figure>
+        <figure class="hero-photo"><a href="/products/electrolyte-tabs/" aria-label="See SeaSurge electrolyte tabs and prices"><img src="/img/product/pack-minerals.webp?v=08def4a004" srcset="/img/product/pack-minerals-720.webp?v=206966f743 720w, /img/product/pack-minerals.webp?v=08def4a004 1024w" sizes="(max-width: 960px) 100vw, 50vw" width="1024" height="1024" fetchpriority="high" alt="SeaSurge electrolyte tabs pack on black slate with sea salt crystals and white mineral powder"></a></figure>
       </div>
     </section>
 
@@ -413,78 +424,16 @@
         </div>
 
         <div class="form-card">
-          <form id="join-form" data-form="full" novalidate>
-            <div class="field-row">
-              <label>First name
-                <input type="text" name="name" autocomplete="given-name" required maxlength="80">
-              </label>
-              <label>Email
-                <input type="email" name="email" autocomplete="email" required maxlength="160">
-              </label>
+          <form class="quick" id="join-form" data-signup data-source="join" novalidate>
+            <p class="quick-title">Your email is all we need</p>
+            <div class="quick-row">
+              <input type="email" name="email" aria-label="Email address" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="160">
+              <button class="btn" type="submit">Join</button>
             </div>
-
-            <fieldset>
-              <legend>I'd mostly use SeaSurge for…</legend>
-              <div class="pills">
-                <label><input type="radio" name="use_case" value="daily"><span>Everyday hydration</span></label>
-                <label><input type="radio" name="use_case" value="training"><span>Gym &amp; training</span></label>
-                <label><input type="radio" name="use_case" value="sport"><span>Team sport</span></label>
-                <label><input type="radio" name="use_case" value="endurance"><span>Endurance / running</span></label>
-                <label><input type="radio" name="use_case" value="work"><span>Outdoor / physical work</span></label>
-                <label><input type="radio" name="use_case" value="coach"><span>Buying for a team</span></label>
-              </div>
-            </fieldset>
-
-            <div class="field-row">
-              <label>What do you use now?
-                <select name="current_product">
-                  <option value="">Choose one</option>
-                  <option value="nothing">Nothing, just water</option>
-                  <option value="sports_drink">Sports drinks</option>
-                  <option value="powder">Electrolyte powder / sachets</option>
-                  <option value="tablet">Fizzy electrolyte tablets</option>
-                  <option value="salt">Pinch of salt in water</option>
-                  <option value="other">Something else</option>
-                </select>
-              </label>
-              <label>Which pack would you buy first?
-                <select name="tier">
-                  <option value="">Choose one</option>
-                  <option value="single">Single · 10 tabs</option>
-                  <option value="monthly">Monthly · 60 tabs</option>
-                  <option value="team">Team box · 300 tabs</option>
-                  <option value="unsure">Not sure yet</option>
-                </select>
-              </label>
-            </div>
-
-            <fieldset>
-              <legend>Is $7.99 for 10 tabs…</legend>
-              <div class="pills">
-                <label><input type="radio" name="price_point" value="yes"><span>A fair price</span></label>
-                <label><input type="radio" name="price_point" value="maybe"><span>A bit much</span></label>
-                <label><input type="radio" name="price_point" value="too_high"><span>Too expensive</span></label>
-              </div>
-            </fieldset>
-
-            <label class="check"><input type="checkbox" name="consent" required> Email me my founder code and launch news. Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</label>
             <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-block" type="submit">Join the waitlist</button>
             <p class="form-msg" role="status" aria-live="polite"></p>
+            <p class="quick-note">We'll email your code and launch news. No payment. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
           </form>
-
-          <div class="success" hidden>
-            <p class="sec-num">You're on the list</p>
-            <h3>Nice one, <span data-name>friend</span>.</h3>
-            <p>Your founder code for <b>20% off</b> at launch:</p>
-            <button class="code" type="button" data-code title="Copy code">SURGE-EARLY</button>
-            <p class="small muted"><span data-email-note>Save this code. </span>Share your link to move up the list:</p>
-            <div class="share">
-              <input type="text" readonly data-ref-link aria-label="Your referral link">
-              <button class="btn btn-sm" type="button" data-copy-ref>Copy</button>
-            </div>
-            <a class="btn btn-ghost btn-sm" data-preorder hidden href="#">Pre-order now</a>
-          </div>
         </div>
       </div>
     </section>
@@ -560,6 +509,45 @@
       </div>
     </section>
   </main>
+  <div class="pd-bar" data-bar hidden>
+    <a class="btn btn-ghost" href="/products/electrolyte-tabs/">See the product</a>
+    <button class="btn" type="button" data-go-join>Join the waitlist</button>
+  </div>
+  <template id="signup-done">
+    <div class="success" tabindex="-1">
+      <p class="sec-num">You're on the list</p>
+      <p class="done-lead">Your code for <b>20% off</b> at launch:</p>
+      <button class="code" type="button" data-code title="Copy code">SURGE-EARLY</button>
+      <p class="small muted" data-email-note>Save this code.</p>
+      <div class="asks">
+        <p class="small muted" data-ask-head>Optional: 1 tap each, helps us get it right</p>
+        <div class="ask" data-ask="use_case" hidden>
+          <p class="ask-q" tabindex="-1">What would you mostly use it for?</p>
+          <div class="pills"><button type="button" data-v="daily">Everyday hydration</button><button type="button" data-v="training">Gym &amp; training</button><button type="button" data-v="sport">Team sport</button><button type="button" data-v="endurance">Endurance / running</button><button type="button" data-v="work">Outdoor / physical work</button><button type="button" data-v="coach">Buying for a team</button></div>
+        </div>
+        <div class="ask" data-ask="price_point" hidden>
+          <p class="ask-q" tabindex="-1">Is $7.99 for 10 tabs…</p>
+          <div class="pills"><button type="button" data-v="yes">A fair price</button><button type="button" data-v="maybe">A bit much</button><button type="button" data-v="too_high">Too expensive</button></div>
+        </div>
+        <div class="ask" data-ask="tier" hidden>
+          <p class="ask-q" tabindex="-1">Which pack would you buy first?</p>
+          <div class="pills"><button type="button" data-v="single">Single · 10 tabs</button><button type="button" data-v="monthly">Monthly · 60 tabs</button><button type="button" data-v="team">Team box · 300 tabs</button><button type="button" data-v="unsure">Not sure yet</button></div>
+        </div>
+        <div class="ask" data-ask="current_product" hidden>
+          <p class="ask-q" tabindex="-1">What do you use now?</p>
+          <div class="pills"><button type="button" data-v="nothing">Just water</button><button type="button" data-v="sports_drink">Sports drinks</button><button type="button" data-v="powder">Powder / sachets</button><button type="button" data-v="tablet">Fizzy tablets</button><button type="button" data-v="salt">Salt in water</button><button type="button" data-v="other">Something else</button></div>
+        </div>
+        <p class="ask-done" data-ask-done role="status" hidden>Thank you. That really helps.</p>
+      </div>
+      <p class="small muted">Know someone who trains? Send them your link:</p>
+      <div class="share">
+        <input type="text" readonly data-ref-link aria-label="Your referral link">
+        <button class="btn btn-sm" type="button" data-copy-ref>Copy</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" data-preorder hidden href="#">Pre-order now</a>
+    </div>
+  </template>
+
 
   <footer class="footer">
     <div class="wrap foot-grid">
@@ -582,6 +570,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=befdfc19aa" defer></script>
+  <script src="/app.js?v=80c3534c77" defer></script>
 </body>
 </html>

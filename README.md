@@ -12,7 +12,7 @@ public/                      static site (no build step)
                              → 03 pocket-sized → email signup → 04 pricing → FAQ
   learn/why-add-electrolytes-to-water/   SEO explainer article
   privacy.html               privacy policy template (served at /privacy)
-  app.js                     charts, hydration calculator, signup form, votes, referral links  ← CONFIG at top
+  app.js                     charts, hydration calculator, email-only signup with one-tap questions after, Join bar, referral links  ← CONFIG at top
   styles.css
   robots.txt, sitemap.xml, site.webmanifest, _headers
   img/pack.svg               product art (also inlined in index.html's hero so it uses the web fonts;

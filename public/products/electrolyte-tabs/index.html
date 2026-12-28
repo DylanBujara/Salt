@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/product/pack-stone.webp?v=c539e83273" as="image">
-  <link rel="stylesheet" href="/styles.css?v=4354ab9cf4">
+  <link rel="stylesheet" href="/styles.css?v=7c95f791fd">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +31,7 @@
   }
   </script>
 </head>
-<body class="product-page">
+<body class="product-page has-bar">
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="top">
     <div class="wrap nav-inner">
@@ -99,38 +99,22 @@
           </div>
         </fieldset>
 
-        <button class="btn btn-block btn-locked" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>Checkout opens in 2027</button>
-        <button class="btn btn-block" type="button" data-open-join aria-expanded="false" aria-controls="join">Join the waitlist</button>
-        <p class="pd-under">Launching 2027. No payment now. 20% off your first order.</p>
-
-        <div class="form-card pd-form" id="join" hidden>
-          <form id="join-form" data-source="product" novalidate>
+        <div class="form-card pd-form" id="join">
+          <form class="quick" id="join-form" data-signup data-source="product" novalidate>
+            <p class="quick-title">Join the waitlist, get <b>20% off</b></p>
             <p class="pd-picked">Your pick: <b data-picked>Single</b></p>
-            <label>First name
-              <input type="text" name="name" autocomplete="given-name" required maxlength="80">
-            </label>
-            <label>Email
-              <input type="email" name="email" autocomplete="email" required maxlength="160">
-            </label>
-            <label class="check"><input type="checkbox" name="consent" required> Email me my founder code and launch news. Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</label>
             <input type="hidden" name="tier" value="single">
-            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-block" type="submit">Join the waitlist</button>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-          </form>
-          <div class="success" hidden>
-            <p class="sec-num">You're on the list</p>
-            <h3>Nice one, <span data-name>friend</span>.</h3>
-            <p>Your founder code for <b>20% off</b> at launch:</p>
-            <button class="code" type="button" data-code title="Copy code">SURGE-EARLY</button>
-            <p class="small muted"><span data-email-note>Save this code. </span>Share your link to move up the list:</p>
-            <div class="share">
-              <input type="text" readonly data-ref-link aria-label="Your referral link">
-              <button class="btn btn-sm" type="button" data-copy-ref>Copy</button>
+            <div class="quick-row">
+              <input type="email" name="email" aria-label="Email address" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="160">
+              <button class="btn" type="submit">Join</button>
             </div>
-            <a class="btn btn-ghost btn-sm" data-preorder hidden href="#">Pre-order now</a>
-          </div>
+            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <p class="quick-note">We'll email your code and launch news. No payment. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+          </form>
         </div>
+
+        <button class="btn btn-block btn-locked" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>Checkout opens in 2027</button>
 
         <div class="faq pd-info">
           <details open>
@@ -181,10 +165,45 @@
       </section>
     </div>
   </main>
+  <template id="signup-done">
+    <div class="success" tabindex="-1">
+      <p class="sec-num">You're on the list</p>
+      <p class="done-lead">Your code for <b>20% off</b> at launch:</p>
+      <button class="code" type="button" data-code title="Copy code">SURGE-EARLY</button>
+      <p class="small muted" data-email-note>Save this code.</p>
+      <div class="asks">
+        <p class="small muted" data-ask-head>Optional: 1 tap each, helps us get it right</p>
+        <div class="ask" data-ask="use_case" hidden>
+          <p class="ask-q" tabindex="-1">What would you mostly use it for?</p>
+          <div class="pills"><button type="button" data-v="daily">Everyday hydration</button><button type="button" data-v="training">Gym &amp; training</button><button type="button" data-v="sport">Team sport</button><button type="button" data-v="endurance">Endurance / running</button><button type="button" data-v="work">Outdoor / physical work</button><button type="button" data-v="coach">Buying for a team</button></div>
+        </div>
+        <div class="ask" data-ask="price_point" hidden>
+          <p class="ask-q" tabindex="-1">Is $7.99 for 10 tabs…</p>
+          <div class="pills"><button type="button" data-v="yes">A fair price</button><button type="button" data-v="maybe">A bit much</button><button type="button" data-v="too_high">Too expensive</button></div>
+        </div>
+        <div class="ask" data-ask="tier" hidden>
+          <p class="ask-q" tabindex="-1">Which pack would you buy first?</p>
+          <div class="pills"><button type="button" data-v="single">Single · 10 tabs</button><button type="button" data-v="monthly">Monthly · 60 tabs</button><button type="button" data-v="team">Team box · 300 tabs</button><button type="button" data-v="unsure">Not sure yet</button></div>
+        </div>
+        <div class="ask" data-ask="current_product" hidden>
+          <p class="ask-q" tabindex="-1">What do you use now?</p>
+          <div class="pills"><button type="button" data-v="nothing">Just water</button><button type="button" data-v="sports_drink">Sports drinks</button><button type="button" data-v="powder">Powder / sachets</button><button type="button" data-v="tablet">Fizzy tablets</button><button type="button" data-v="salt">Salt in water</button><button type="button" data-v="other">Something else</button></div>
+        </div>
+        <p class="ask-done" data-ask-done role="status" hidden>Thank you. That really helps.</p>
+      </div>
+      <p class="small muted">Know someone who trains? Send them your link:</p>
+      <div class="share">
+        <input type="text" readonly data-ref-link aria-label="Your referral link">
+        <button class="btn btn-sm" type="button" data-copy-ref>Copy</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" data-preorder hidden href="#">Pre-order now</a>
+    </div>
+  </template>
+
 
   <div class="pd-bar" data-bar hidden>
     <p><b data-label>Single</b><span data-now>$6.39</span></p>
-    <button class="btn" type="button" data-open-join aria-controls="join">Join the waitlist</button>
+    <button class="btn" type="button" data-go-join>Join the waitlist</button>
   </div>
 
   <footer class="footer">
@@ -208,7 +227,7 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=befdfc19aa" defer></script>
-  <script src="/product.js?v=db82e20e43" defer></script>
+  <script src="/app.js?v=80c3534c77" defer></script>
+  <script src="/product.js?v=5e6d57f69b" defer></script>
 </body>
 </html>

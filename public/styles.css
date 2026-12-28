@@ -739,3 +739,32 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
   .connect-list { gap: 8px; }
   .connect-list a { padding: 14px 16px; gap: 14px; }
 }
+
+/* ===== Email-only signup ===== */
+.quick { display: grid; gap: 10px; max-width: 520px; }
+.quick-title { margin: 0; font-weight: 600; font-size: 1.15rem; line-height: 1.3; } .quick-title b { color: var(--lime); font-weight: 600; }
+.quick-row { display: flex; }
+.quick-row input[type=email], .form-card .quick-row input[type=email] { flex: 1; min-width: 0; height: 54px; padding: 0 .9em; font: 400 1rem var(--font); color: #06202b; background: #fff; border: 0; border-radius: 0; }
+.quick-row input::placeholder { color: #55686f; opacity: 1; }
+.quick-row input:focus { outline: 3px solid var(--lime); outline-offset: 0; }
+.quick-row .btn { flex: none; height: 54px; padding: 0 1.5em; font-weight: 600; }
+.quick-note { margin: 0; font-size: .82rem; line-height: 1.45; color: var(--muted); }
+.quick .form-msg:empty { display: none; }
+.form-card form.quick { gap: 10px; }
+.hero .quick { margin-top: 22px; }
+.hero-shop { margin: 8px 0 0; } .hero-shop a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.hero-photo a { display: block; }
+.success:focus { outline: none; }
+.done-lead { margin: 0; } .success .code { margin: .4em 0 .5em; }
+.asks { margin: 18px 0; padding: 16px 0; border: solid var(--line); border-width: 1px 0; } .asks > p { margin: 0 0 8px; }
+.ask-q { font-weight: 600; margin: 0 0 10px; } .ask-q:focus { outline: none; }
+.pills button { font: 400 .92rem var(--font); min-height: 44px; padding: 0 .95em; color: var(--text); background: none; border: 1px solid var(--line-2); cursor: pointer; }
+.pills button:hover { border-color: var(--lime); }
+.asks > .ask-done { margin: 0; color: var(--lime); }
+.pd-form { margin: 0 0 12px; }
+.pd-bar .btn-ghost { text-decoration: none; }
+@media (max-width: 900px) { .hero .quick { margin-top: 14px; } .hero-copy .lead { margin-bottom: 0; } .has-bar .footer { padding-bottom: 88px; } }
+@media (max-width: 380px) { .pd-bar { gap: 8px; } .pd-bar .btn { padding: .8em .85em; font-size: .92rem; } }
+.hero-copy h1 + .lead { margin-top: 14px; }
+.hero .success { margin-top: 22px; }
+.has-bar .pd-bar { background: var(--bg); }

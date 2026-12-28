@@ -1,4 +1,4 @@
-/* SeaSurge product page: gallery, pack picker, waitlist reveal. Signup itself lives in app.js. */
+/* SeaSurge product page: gallery and pack picker. Signup and the Join bar live in app.js. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -38,8 +38,8 @@
   const pick = () => {
     const d = $('input[name="pack"]:checked');
     for (const k of ["was", "now", "per", "sku", "label"]) $$(`[data-${k}]:not(input)`).forEach((el) => (el.textContent = d.dataset[k]));
-    $("[data-picked]").textContent = d.dataset.label;
-    $("#join-form").tier.value = d.value;
+    const f = $("#join-form");   // gone once someone has joined
+    if (f) { $("[data-picked]").textContent = d.dataset.label; f.elements.tier.value = d.value; }
   };
   $$('input[name="pack"]').forEach((r) => r.addEventListener("change", pick));
   // Homepage price cards link here with ?pack=single, monthly or team
@@ -47,21 +47,4 @@
   const match = $$('input[name="pack"]').find((r) => r.value === want);
   if (match) match.checked = true;
   pick();
-
-  // ---- Waitlist: both buttons open the form ----
-  const card = $("#join"), openers = $$("[data-open-join]"), bar = $("[data-bar]");
-  const open = () => {
-    card.hidden = false;
-    openers[0].hidden = true;
-    bar.hidden = true;
-    openers.forEach((b) => b.setAttribute("aria-expanded", "true"));
-    card.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-    const f = $("#join-form");
-    if (!f.hidden) f.name.focus({ preventScroll: true });
-  };
-  openers.forEach((b) => b.addEventListener("click", open));
-  if (location.hash === "#join") open();
-
-  // Sticky bar on phones once the main button has scrolled off the top
-  new IntersectionObserver(([e]) => { if (card.hidden) bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(openers[0]);
 })();

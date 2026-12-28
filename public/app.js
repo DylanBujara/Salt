@@ -230,40 +230,42 @@
     if (window.gtag) window.gtag("event", name);
   }
 
-  const joinForm = $("#join-form");
-  if (joinForm) {
-    joinForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = $(".form-msg", joinForm);
-      msg.classList.remove("ok");
-      msg.textContent = "";
-      const f = joinForm;
-      const name = f.name.value.trim(), email = f.email.value.trim();
-      if (!name) { msg.textContent = "Please add your first name."; f.name.focus(); return; }
-      if (!emailOk(email)) { msg.textContent = "Please enter a valid email address."; f.email.focus(); return; }
-      if (!f.consent.checked) { msg.textContent = "Please tick the box so we can send your code."; return; }
-      if (f.company.value) return;
+  // Every signup form is just an email box. The optional questions come after, one tap each.
+  const forms = $$("form[data-signup]");
+  forms.forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $(".form-msg", f), email = f.email.value.trim();
+    msg.textContent = "";
+    if (!emailOk(email)) { msg.textContent = email ? "That email doesn't look right. Please check it." : "Please type your email first."; f.email.focus(); return; }
+    if (f.company.value) return;
+    const btn = $("button[type=submit]", f);
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const tier = f.elements.tier ? f.elements.tier.value : "";
+      const data = await submit({ email, source: f.dataset.source || "join", tier, flavour_vote: [...votes].join(","), consent: true });
+      joined = { email, source: "vote", consent: true };
+      track("signup");
+      showSuccess(f, email, tier, data);
+      loadStats();
+    } catch (err) {
+      msg.textContent = err.message;
+      btn.disabled = false; btn.textContent = "Join";
+    }
+  }));
 
-      const btn = $("button[type=submit]", f);
-      btn.disabled = true; btn.textContent = "Saving…";
-      try {
-        const data = await submit({
-          name, email, source: f.dataset.source || "join",
-          use_case: (f.querySelector('input[name="use_case"]:checked') || {}).value || "",
-          current_product: f.current_product ? f.current_product.value : "",
-          price_point: (f.querySelector('input[name="price_point"]:checked') || {}).value || "",
-          tier: f.tier.value,
-          flavour_vote: [...votes].join(","),
-          consent: true,
-        });
-        joined = { name, email, source: "vote", consent: true };
-        track("signup_full");
-        showSuccess(name, data);
-        loadStats();
-      } catch (err) {
-        msg.textContent = err.message;
-        btn.disabled = false; btn.textContent = "Join the waitlist";
-      }
+  // Phones: a Join bar stays at the bottom whenever no signup form is on screen
+  const bar = $("[data-bar]");
+  if (bar && forms.length && "IntersectionObserver" in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      bar.hidden = seen.size > 0 || !!joined;
+    }, { rootMargin: "-56px 0px -72px 0px" });
+    forms.forEach((f) => io.observe($(".quick-row", f)));
+    $("[data-go-join]", bar).addEventListener("click", () => {
+      const f = $("#join-form"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      f.email.focus({ preventScroll: true });
+      f.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
     });
   }
 
@@ -281,15 +283,26 @@
     if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
   }
 
-  function showSuccess(name, data) {
-    const card = $(".form-card");
-    $("#join-form").hidden = true;
-    const s = $(".success", card);
-    s.hidden = false;
-    $("[data-name]", s).textContent = name;
+  function showSuccess(form, email, tier, data) {
+    const s = $("#signup-done").content.cloneNode(true).firstElementChild;
+    form.replaceWith(s);
+    // Any other form on the page would only confuse someone who has just joined
+    forms.forEach((f) => { if (f !== form) { const p = document.createElement("p"); p.className = "quick-title"; p.textContent = "You're on the list. Thank you."; f.replaceWith(p); } });
+    if (bar) bar.hidden = true;
     const code = data.code || "SURGE-EARLY";
     $("[data-code]", s).textContent = code;
-    $("[data-email-note]", s).textContent = data.emailed ? "We've emailed it to you too (check spam). " : data.email_enabled && data.new === false ? "It's also in the email we sent when you joined. " : "Save this code. ";
+    $("[data-email-note]", s).textContent = data.emailed ? "We've emailed it to you too (check spam)." : data.email_enabled && data.new === false ? "You'd already joined. It's also in the email we sent then." : "Save this code.";
+    const asks = $$("[data-ask]", s).filter((a) => !(tier && a.dataset.ask === "tier"));
+    asks[0].hidden = false;
+    asks.forEach((a, i) => a.addEventListener("click", (e) => {
+      const v = e.target.dataset.v;
+      if (!v) return;
+      submit({ email, [a.dataset.ask]: v }).catch(() => {});   // optional answers: never bother the visitor about a failed one
+      a.hidden = true;
+      const next = asks[i + 1];
+      if (next) { next.hidden = false; $(".ask-q", next).focus({ preventScroll: true }); }
+      else { $("[data-ask-head]", s).hidden = true; $("[data-ask-done]", s).hidden = false; }
+    }));
     const link = `${location.origin}/?ref=${encodeURIComponent(data.referral || code)}`;
     $("[data-ref-link]", s).value = link;
     const copy = async (text, el, label) => {
@@ -302,6 +315,7 @@
       p.hidden = false;
       p.href = CONFIG.stripePaymentLink + (CONFIG.stripePaymentLink.includes("?") ? "&" : "?") + "prefilled_email=" + encodeURIComponent(data.email || "");
     }
+    s.focus({ preventScroll: true });
     s.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 })();
