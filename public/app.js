@@ -269,6 +269,33 @@
     });
   }
 
+  // ---- Homepage photo carousel: native swipe, plus arrows and arrow keys. It never moves by itself. ----
+  const hc = $("[data-carousel]");
+  if (hc) {
+    const track = $(".hc-track", hc), links = $$("a", track), dots = $$(".hc-dots i", hc), last = links.length - 1;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let now = 0;
+    const go = (i, how) => track.scrollTo({ left: Math.max(0, Math.min(last, i)) * track.clientWidth, behavior: how || (calm ? "auto" : "smooth") });
+    track.addEventListener("scroll", () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i === now) return;
+      now = i;
+      dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      links.forEach((l, k) => (l.tabIndex = k === i ? 0 : -1));
+      $(".prev", hc).disabled = i === 0;
+      $(".next", hc).disabled = i === last;
+    }, { passive: true });
+    addEventListener("resize", () => go(now, "auto"));
+    $$("[data-hc]", hc).forEach((b) => b.addEventListener("click", () => go(now + +b.dataset.hc)));
+    track.addEventListener("keydown", (e) => {
+      const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (d) { e.preventDefault(); go(now + d); }
+    });
+    // Fetch the other photos once the page has finished loading, so a swipe never shows a blank slide
+    const rest = () => $$("img[loading=lazy]", track).forEach((m) => (m.loading = "eager"));
+    if (document.readyState === "complete") rest(); else addEventListener("load", rest);
+  }
+
   // ---- Dose film: loads and plays only while it is on screen ----
   const film = $("[data-loop]");
   if (film) {

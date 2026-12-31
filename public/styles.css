@@ -754,3 +754,24 @@ input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--lime); }
 .dose-loop figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); }
 @media (max-width: 960px) { .dose-loop { margin: 20px auto 24px; } }
 .contact-mail { margin: -8px 0 20px; } .contact-mail a { display: inline-block; padding: 10px 0; font-weight: 600; }
+
+/* ===== Homepage photo carousel ===== */
+.hc { position: relative; border: 1px solid var(--line); overflow: hidden; }
+.hc-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hc-track::-webkit-scrollbar { display: none; }
+.hc-track:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+.hc-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; background: var(--bg-2, #0b2a37); }
+.hc-slide a { color: #fff; text-decoration: none; }
+.hc-slide a::before { content: ""; position: absolute; inset: 0 0 58%; background: linear-gradient(rgba(6,32,43,.78), rgba(6,32,43,0)); }
+.hc-slide.dark a { color: #06202b; } .hc-slide.dark a::before { display: none; }
+.hero .hc-slide img { border: 0; }
+.hc-cap { position: absolute; left: 24px; top: 22px; max-width: 60%; font: 700 clamp(1.45rem, 2.3vw, 2.1rem)/1.12 var(--font); letter-spacing: -.02em; }
+.hc-dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 7px; padding: 7px 10px; background: rgba(6,32,43,.72); border-radius: 20px; pointer-events: none; }
+.hc-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgba(255,255,255,.45); transition: width .2s; }
+.hc-dots .on { width: 22px; background: var(--lime); }
+@media (max-width: 960px) { .hc { border-width: 0 0 1px; } .hero .hc-slide img { aspect-ratio: 1 / .86; object-position: 50% 45%; } .hc-cap { left: 16px; top: 16px; } .hc-dots { bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .hc-dots i { transition: none; } }
+.hc .pg-arrow { display: block; }
+@media (max-width: 960px) { .hc .pg-arrow.prev { left: 8px; } .hc .pg-arrow.next { right: 8px; } }
+.hc-cap { text-wrap: balance; }
+@media (max-width: 960px) { .hc-dots { bottom: 6px; padding: 5px 8px; gap: 6px; } .hc-dots i { width: 6px; height: 6px; } .hc-dots .on { width: 16px; } }
