@@ -57,7 +57,7 @@ The day moves forward through the video. It starts in morning sun and passes thr
 | 6 | 9.2–11.2 | Theo · city run | He runs over a bridge at sunrise, sips, and zips the pack back into his belt, still smiling. | Wide tracking | — | Crossing a street |
 | 7 | 11.2–12.8 | **HANDOFF → Raj** | At a coffee cart, Raj drops his pen. Theo hands it back with the pack on top: "Try one." | Close-up of two hands, the pack in focus | — | Raj's hand takes it |
 | 8 | 12.8–14.8 | Raj · pocket | He slips the pack into his suit breast pocket next to the pen. It fits perfectly. He gives a tiny satisfied nod. | Chest close-up | `BUSINESSMAN` | The pocket pats flat |
-| 9 | 14.8–16.8 | Raj · before the pitch | In a sunny glass meeting room, he drops a tab into his water bottle. Fizz. He straightens his jacket and walks in confidently. | Medium over the shoulder | — | The door swings |
+| 9 | 14.8–16.8 | Raj · before the pitch | In a sunny glass meeting room, he drops a tab into his water bottle. It sinks with no bubbles. He straightens his jacket and walks in confidently. | Medium over the shoulder | — | The door swings |
 | 10 | 16.8–18.4 | **HANDOFF → Danny** | In the office lobby, Danny holds out a parcel; Raj signs and slides the pack across the counter onto the parcel. | Top-down close-up on the pack sliding | — | Danny pinches it |
 | 11 | 18.4–20.4 | Danny · van cab | He clips the pack to his lanyard, pops a tab into the bottle in the cupholder and pulls out. | Inside the cab, dashboard angle | `DELIVERY` | The van moves |
 | 12 | 20.4–22.4 | Danny · hot street | He carries a stack of boxes up front steps, puts them down, swigs and wipes his brow. Bright midday sun. | Medium, handheld feel | — | He turns to the dock |
