@@ -1,6 +1,6 @@
 # Homepage carousel shots
 
-Three studio stills for the first image on the homepage: `set`, `drop` and `carry`. They reuse the pack, bottle and tab from `../dose-film/scene.py`.
+Studio stills for the first image on the homepage: `set` (everyone), then one per lifestyle: `lifter`, `business`, `trades`, `delivery` (gear is in `props.py`). `drop` and `carry` are spares in `marketing/social/extra/`. All reuse the pack, bottle and tab from `../dose-film/scene.py`.
 
 ```bash
 python3 scene.py set set.png 64 1080

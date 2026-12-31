@@ -1,5 +1,5 @@
-"""Homepage carousel studio shots, lit by slatted sunlight: set (packs, bottle, tabs), drop (tab sinking in a bottle), carry (phone, wallet, keys, pack).
-Reuses the pack, bottle and tab from ../dose-film/scene.py. Usage: python3 scene.py set|drop|carry OUT.png [samples] [size]   needs: pip install bpy"""
+"""Homepage carousel studio shots, lit by slatted sunlight: set (packs, bottle, tabs), lifter, business, trades and delivery (one lifestyle each), drop (tab sinking in a bottle), carry (phone, wallet, keys, pack).
+Reuses the pack, bottle and tab from ../dose-film/scene.py. Usage: python3 scene.py set|lifter|business|trades|delivery|drop|carry OUT.png [samples] [size]   needs: pip install bpy"""
 import bpy, math, os, sys
 SHOT, OUT = sys.argv[1], os.path.abspath(sys.argv[2]); SPP, SIZE = sys.argv[3] if len(sys.argv) > 3 else "96", sys.argv[4] if len(sys.argv) > 4 else "1200"
 FILM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dose-film"); sys.path.insert(0, FILM)
@@ -10,7 +10,8 @@ S = D.S
 for o in list(S.objects):
     if o.type == "LIGHT" or o.name.startswith("floor") or o is D.haze: bpy.data.objects.remove(o, do_unlink=True)
 
-COL = {"set": ((.50, .070, .018, 1), (.66, .20, .085, 1)), "drop": ((.018, .30, .26, 1), (.10, .46, .40, 1)), "carry": ((.60, .50, .38, 1), (.62, .52, .40, 1))}[SHOT]
+COL = {"set": ((.50, .070, .018, 1), (.66, .20, .085, 1)), "drop": ((.018, .30, .26, 1), (.10, .46, .40, 1)), "lifter": ((.30, .34, .37, 1), (.43, .47, .49, 1)), "business": ((.50, .36, .25, 1), (.62, .48, .35, 1)), "trades": ((.022, .13, .30, 1), (.09, .27, .47, 1)), "delivery": ((.018, .30, .26, 1), (.10, .46, .40, 1)),
+       "carry": ((.60, .50, .38, 1), (.62, .52, .40, 1))}[SHOT]
 WALL = D.mat("wall", Base_Color=COL[0], Roughness=.85, Specular_IOR_Level=.15)
 BLOCK = D.mat("block", Base_Color=COL[1], Roughness=.8, Specular_IOR_Level=.2)
 D.obj("backdrop", [(-150, 34, -60), (150, 34, -60), (150, 34, 120), (-150, 34, 120)], [(0, 1, 2, 3)], WALL, False)
@@ -43,6 +44,8 @@ elif SHOT == "drop":
     bottle(4.6, 0); pose(pk, 1.1, (-5.0, 1.6, D.PH/2*1.1), (0, 0, 16))
     tabs((4.3, -.4, 9.2, (.9, .35, .5)), (-3.4, -6.4, .17, (0, 0, .9)))
     CAM, AIM, LENS, FOCUS = (1.0, -52, 13), (-.4, 0, 8.4), 70, (3, -1.5, 8)
+elif SHOT in ("lifter", "business", "trades", "delivery"):
+    import props; CAM, AIM, LENS, FOCUS = props.build(SHOT, D, S, dict(pose=pose, pk=pk, tabs=tabs, bottle=bottle, slab=slab))
 else:
     bottle(200, 0); BODY = D.mat("body", Base_Color=(.018, .02, .024, 1), Roughness=.32); LENSM = D.mat("lens", Base_Color=(.004, .005, .008, 1), Roughness=.06)
     HIDE = D.mat("hide", Base_Color=(.16, .055, .022, 1), Roughness=.6); THREAD = D.mat("thread", Base_Color=(.55, .36, .18, 1), Roughness=.8); STEEL = D.mat("steel", Base_Color=(.70, .68, .64, 1), Metallic=1, Roughness=.24)
