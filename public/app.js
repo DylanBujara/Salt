@@ -38,7 +38,7 @@
   if (Object.keys(utm).length) sessionStorage.setItem("salt_utm", JSON.stringify(utm));
 
   // ---- Reveal on scroll ----
-  const revealEls = $$(".carry-art, .steps, .when, .dash, .label-grid, .charts, .flavours, .prices, .form-card");
+  const revealEls = $$(".carry-art, .steps, .when, .dash, .label-grid, .charts, .flavours, .packs, .form-card");
   revealEls.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
