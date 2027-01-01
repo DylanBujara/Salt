@@ -801,3 +801,20 @@ h2 { text-wrap: balance; }
 .hero h1 { font-size: clamp(2.1rem, 3.5vw, 3.2rem); line-height: 1.1; max-width: 15em; margin: 0 0 clamp(22px, 3.4vh, 34px); text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--lime); }
 @media (max-width: 900px) { .hero h1 { font-size: clamp(1.55rem, 7vw, 2.4rem); line-height: 1.14; margin-bottom: 0; } }
+
+/* light sections: comparison and pricing on salt white */
+.vs, #pricing { --bg: #f4f1ea; --bg-2: #fff; --line: #ddd7ca; --line-2: #cfc8b8; --text: #06202b; --muted: #4a6069; --lime: #08705d; background: #f4f1ea; color: var(--text); border-color: transparent; }
+.vs-table thead th, .vs-table td, #pricing .price li, #pricing .love span { color: #24424e; }
+.vs-table thead .us { background: #3df5d0; color: #06202b; }
+.vs-table td.us { background: #06202b; box-shadow: none; color: #fff; }
+.vs-table td.us b { color: #3df5d0; }
+.tag.best, .us .yes { background: #3df5d0; color: #06202b; }
+.tag.worst { color: #a8330b; box-shadow: inset 0 0 0 1px #d98a6c; }
+.vs .no { color: #b83a0e; } .vs .yes { color: #24424e; box-shadow: inset 0 0 0 1.5px #7f949c; }
+.vs .us .yes { color: #06202b; box-shadow: none; }
+#pricing .price { background: #fff; }
+#pricing .price.featured { border: 2px solid #06202b; box-shadow: 0 24px 50px -34px rgba(6,32,43,.5); }
+#pricing .price-flag { background: #3df5d0; color: #06202b; }
+#pricing .price-amt s { color: #5f6f76; }
+#pricing .love { background: #e3f4ee; }
+.vs .lead, #pricing .lead { color: #24424e; }
