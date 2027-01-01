@@ -857,3 +857,5 @@ h2 { text-wrap: balance; }
 .packs em { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 5px 10px; border-radius: 20px; font: 600 .78rem/1 var(--font); background: var(--aqua); color: var(--text); }
 .packs-go { margin: 0 0 24px; }
 @media (max-width: 900px) { .packs { gap: 8px; margin: 26px 0 14px; } .packs a { padding: 18px 10px; text-align: center; } .packs b { font-size: 1.15rem; } .packs span { font-size: .9rem; } .packs em { font-size: .72rem; padding: 4px 8px; } .packs-go .btn { width: 100%; } }
+
+.hero h1 em { display: block; margin-top: .55em; font-size: .6em; line-height: 1.25; letter-spacing: -.015em; }
