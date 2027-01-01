@@ -254,6 +254,22 @@
   }));
 
   // Phones: a Join bar stays at the bottom whenever no signup form is on screen
+  // Phones: the keyboard covers the lower half of the page without changing its layout, so
+  // put the form just under the header, and again once the keyboard has finished opening.
+  const toForm = (f, calm) => {
+    const go = (behavior) => scrollTo({ top: f.getBoundingClientRect().top + scrollY - (($(".nav") || {}).offsetHeight || 0) - 20, behavior });
+    go(calm ? "auto" : "smooth");
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let t;
+    const settle = () => { clearTimeout(t); t = setTimeout(() => { if (f.contains(document.activeElement)) go("auto"); }, 120); };
+    vv.addEventListener("resize", settle);
+    setTimeout(() => vv.removeEventListener("resize", settle), 1500);
+  };
+  // The bottom bar would sit on top of the box being typed in, so it steps aside while typing
+  const typing = (e) => e.target.matches("input[type=email], input[type=text], textarea");
+  document.addEventListener("focusin", (e) => { if (typing(e)) document.body.classList.add("typing"); });
+  document.addEventListener("focusout", (e) => { if (typing(e)) document.body.classList.remove("typing"); });
   const bar = $("[data-bar]");
   if (bar && forms.length && "IntersectionObserver" in window) {
     const seen = new Set();
@@ -265,7 +281,7 @@
     $("[data-go-join]", bar).addEventListener("click", () => {
       const f = $("#join-form"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       f.email.focus({ preventScroll: true });
-      f.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+      toForm(f, calm);
     });
   }
 
