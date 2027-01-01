@@ -1,6 +1,6 @@
 # Homepage carousel shots
 
-The homepage carousel uses photo-style shots, one per lifestyle. Runner and weightlifter are `pack-in-hand` and `pack-gym-bag`. The rest come from `photo.py`:
+The homepage carousel uses photo-style shots, one per lifestyle. The runner set comes from `runner.py` (`python3 runner.py r-runner.png 72 1080`), the weightlifter is `pack-gym-bag`. The rest come from `photo.py`:
 
 ```bash
 python3 photo.py business|trades|delivery|carry OUT.png 48 1080

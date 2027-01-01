@@ -287,6 +287,27 @@
     });
   }
 
+  // ---- Headline: words light up one after another at reading speed, once per visit to the page ----
+  const line = $(".hero h1");
+  if (line && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let at = 250;
+    const plain = line.innerHTML;
+    const wrap = (node) => [...node.childNodes].forEach((c) => {
+      if (c.nodeType !== 3) return wrap(c);
+      const out = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w.trim()) return out.append(w);
+        const s = document.createElement("span");
+        s.className = "w"; s.textContent = w; s.style.animationDelay = at + "ms";
+        at += 130 + w.length * 14 + (/[.,]$/.test(w) ? (w.endsWith(".") ? 320 : 120) : 0);   // longer words and pauses take longer to read
+        out.append(s);
+      });
+      c.replaceWith(out);
+    });
+    wrap(line);
+    setTimeout(() => { line.innerHTML = plain; }, at + 700);   // back to ordinary text, so it can never be left faint
+  }
+
   // ---- Homepage photo carousel: native swipe, plus arrows and arrow keys. It never moves by itself. ----
   const hc = $("[data-carousel]");
   if (hc) {
