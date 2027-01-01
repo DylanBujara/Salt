@@ -115,7 +115,7 @@ every signup is forwarded there, so the welcome email with the code is sent auto
 The flavour-vote section was removed in December 2026 to keep the message to three minerals and nothing else. It is in
 git history, and the vote code in `app.js` and the API still works if it returns.
 
-Pricing ($7.99 single / $39 monthly 6-pack / $149 team box) are
+Pricing ($7.99 for 1 pack / $21 for 3 / $39 for 6) are
 placeholders for research. Change them in `public/index.html` (Pricing section), and keep the
 `$7.99` survey question and the `tier` options in sync with `functions/api/subscribe.js`.
 

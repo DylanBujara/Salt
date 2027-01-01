@@ -818,3 +818,6 @@ h2 { text-wrap: balance; }
 #pricing .price-amt s { color: #5f6f76; }
 #pricing .love { background: #e3f4ee; }
 .vs .lead, #pricing .lead { color: #24424e; }
+
+.pd-opts label { position: relative; }
+.pd-pop { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font: 600 .7rem/1 var(--font); font-style: normal; background: var(--lime); color: #06202b; }

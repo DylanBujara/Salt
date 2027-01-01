@@ -42,7 +42,7 @@
     if (f) { $("[data-picked]").textContent = d.dataset.label; f.elements.tier.value = d.value; }
   };
   $$('input[name="pack"]').forEach((r) => r.addEventListener("change", pick));
-  // Homepage price cards link here with ?pack=single, monthly or team
+  // Homepage price cards link here with ?pack=single, three or six
   const want = new URLSearchParams(location.search).get("pack");
   const match = $$('input[name="pack"]').find((r) => r.value === want);
   if (match) match.checked = true;

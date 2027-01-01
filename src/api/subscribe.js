@@ -6,7 +6,7 @@ const ALLOWED = {
   use_case: ["daily", "training", "sport", "endurance", "work", "coach", ""],
   current_product: ["nothing", "sports_drink", "powder", "tablet", "salt", "other", ""],
   price_point: ["yes", "maybe", "too_high", ""],
-  tier: ["single", "monthly", "team", "unsure", ""],
+  tier: ["single", "three", "six", "unsure", "monthly", "team", ""],   // monthly and team: retired packs, kept for pages still open
 };
 const FLAVOURS = ["lemon_lime", "grapefruit", "watermelon"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

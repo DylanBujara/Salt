@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/product/pack-stone.webp?v=c539e83273" as="image">
-  <link rel="stylesheet" href="/styles.css?v=d159a93c82">
+  <link rel="stylesheet" href="/styles.css?v=1ae15dee19">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,8 +82,8 @@
       <section class="pd-buy" aria-labelledby="pd-title">
         <p class="crumbs"><a href="/">Home</a> / Products</p>
         <h1 id="pd-title">SeaSurge Electrolyte Tabs</h1>
-        <p class="pd-sub">Unflavoured · <span data-sku>SS-ORG-010</span></p>
-        <p class="pd-price"><b data-now>$6.39</b> <s data-was>$7.99</s> <span><span data-per>$0.64</span> per tab</span></p>
+        <p class="pd-sub">Unflavoured · <span data-sku>SS-ORG-030</span></p>
+        <p class="pd-price"><b data-now>$16.80</b> <s data-was>$21</s> <span><span data-per>$0.56</span> per tab</span></p>
         <p class="tiny muted pd-pnote">Expected launch price with the 20% waitlist discount.</p>
 
         <ul class="pd-stats" aria-label="Per tab">
@@ -93,17 +93,17 @@
         <fieldset class="pd-packs">
           <legend>Pack size</legend>
           <div class="pd-opts">
-              <label><input type="radio" name="pack" value="single" data-was="$7.99" data-now="$6.39" data-per="$0.64" data-sku="SS-ORG-010" data-label="Single" checked><span><b>Single</b><small>1 pack · 10 tabs</small></span></label>
-              <label><input type="radio" name="pack" value="monthly" data-was="$39" data-now="$31.20" data-per="$0.52" data-sku="SS-ORG-060" data-label="Monthly"><span><b>Monthly</b><small>6 packs · 60 tabs</small></span></label>
-              <label><input type="radio" name="pack" value="team" data-was="$149" data-now="$119.20" data-per="$0.40" data-sku="SS-ORG-300" data-label="Team box"><span><b>Team box</b><small>30 packs · 300 tabs</small></span></label>
+              <label><input type="radio" name="pack" value="single" data-was="$7.99" data-now="$6.39" data-per="$0.64" data-sku="SS-ORG-010" data-label="1 pack"><span><b>1 pack</b><small>10 tabs</small></span></label>
+              <label><input type="radio" name="pack" value="three" data-was="$21" data-now="$16.80" data-per="$0.56" data-sku="SS-ORG-030" data-label="3 packs" checked><span><b>3 packs</b><small>30 tabs</small><em class="pd-pop">Most popular</em></span></label>
+              <label><input type="radio" name="pack" value="six" data-was="$39" data-now="$31.20" data-per="$0.52" data-sku="SS-ORG-060" data-label="6 packs"><span><b>6 packs</b><small>60 tabs</small></span></label>
           </div>
         </fieldset>
 
         <div class="form-card pd-form" id="join">
           <form class="quick" id="join-form" data-signup data-source="product" novalidate>
             <p class="quick-title">Join the waitlist, get <b>20% off</b></p>
-            <p class="pd-picked">Your pick: <b data-picked>Single</b></p>
-            <input type="hidden" name="tier" value="single">
+            <p class="pd-picked">Your pick: <b data-picked>3 packs</b></p>
+            <input type="hidden" name="tier" value="three">
             <div class="quick-row">
               <input type="email" name="email" aria-label="Email address" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="160">
               <button class="btn" type="submit">Join</button>
@@ -146,7 +146,7 @@
           <details>
             <summary>Product details</summary>
             <table class="data-table"><tbody>
-              <tr><th scope="row">Part number</th><td data-sku>SS-ORG-010</td></tr>
+              <tr><th scope="row">Part number</th><td data-sku>SS-ORG-030</td></tr>
               <tr><th scope="row">Flavour</th><td>None. Just minerals</td></tr>
               <tr><th scope="row">Format</th><td>Tablets in a blister pack</td></tr>
               <tr><th scope="row">Tabs per pack</th><td>10</td></tr>
@@ -156,7 +156,7 @@
           </details>
           <details>
             <summary>Shipping</summary>
-            <p>Shipping starts at launch in 2027. Planned: free on Monthly and Team box, and on orders over $30.</p>
+            <p>Shipping starts at launch in 2027. Planned: free on 6 packs, and on any order over $30.</p>
           </details>
           <details id="guarantee">
             <summary>Money-back guarantee</summary>
@@ -188,7 +188,7 @@
         </div>
         <div class="ask" data-ask="tier" hidden>
           <p class="ask-q" tabindex="-1">Which pack would you buy first?</p>
-          <div class="pills"><button type="button" data-v="single">Single · 10 tabs</button><button type="button" data-v="monthly">Monthly · 60 tabs</button><button type="button" data-v="team">Team box · 300 tabs</button><button type="button" data-v="unsure">Not sure yet</button></div>
+          <div class="pills"><button type="button" data-v="single">1 pack · 10 tabs</button><button type="button" data-v="three">3 packs · 30 tabs</button><button type="button" data-v="six">6 packs · 60 tabs</button><button type="button" data-v="unsure">Not sure yet</button></div>
         </div>
         <div class="ask" data-ask="current_product" hidden>
           <p class="ask-q" tabindex="-1">What do you use now?</p>
@@ -233,6 +233,6 @@
   </footer>
 
   <script src="/app.js?v=6656b79f8a" defer></script>
-  <script src="/product.js?v=5e6d57f69b" defer></script>
+  <script src="/product.js?v=7e18f8d432" defer></script>
 </body>
 </html>
