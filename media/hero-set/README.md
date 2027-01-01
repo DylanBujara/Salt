@@ -1,11 +1,11 @@
 # Homepage carousel shots
 
-Dense product groups on a tan block against burnt orange, for the first image on the homepage: `set` (everyone), then one per lifestyle: `runner`, `lifter`, `business`, `trades`, `delivery`. The pack and tab come from `../dose-film/scene.py`.
-
-`spares.py` makes the earlier lighter versions, including `drop` and `carry`, which are kept in `marketing/social/extra/`.
+The homepage carousel uses photo-style shots, one per lifestyle. Runner and weightlifter are `pack-in-hand` and `pack-gym-bag`. The rest come from `photo.py`:
 
 ```bash
-python3 scene.py set set.png 64 1080
+python3 photo.py business|trades|delivery|carry OUT.png 48 1080
 ```
 
-Save each as `public/img/product/hero-<name>.webp` (1080px) and `hero-<name>-720.webp`, then run `npm run build`. The slides and captions are in `public/index.html` (`data-carousel`).
+`carry` is the phone, wallet and keys picture in section 01. Backgrounds are real 360 photos that ship with Blender (CC0). Surfaces in `tex/` are from Poly Haven (CC0). Save renders as `r-<name>.png`, run `python3 finish.py FOLDER` for the photo finish and web sizes, then `npm run build`.
+
+`photo.py` takes its object builders from `scene.py`, which also makes the earlier orange studio sets. `spares.py` makes the first lighter versions. Those pictures are kept in `marketing/social/extra/` for posts.
