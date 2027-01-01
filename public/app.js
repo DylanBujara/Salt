@@ -268,8 +268,10 @@
   };
   // The bottom bar would sit on top of the box being typed in, so it steps aside while typing
   const typing = (e) => e.target.matches("input[type=email], input[type=text], textarea");
-  document.addEventListener("focusin", (e) => { if (typing(e)) document.body.classList.add("typing"); });
-  document.addEventListener("focusout", (e) => { if (typing(e)) document.body.classList.remove("typing"); });
+  let back;
+  document.addEventListener("focusin", (e) => { if (typing(e)) { clearTimeout(back); document.body.classList.add("typing"); } });
+  // Wait before bringing it back: tapping Join ends typing, and the bar must not land under that tap
+  document.addEventListener("focusout", (e) => { if (typing(e)) { clearTimeout(back); back = setTimeout(() => document.body.classList.remove("typing"), 600); } });
   const bar = $("[data-bar]");
   if (bar && forms.length && "IntersectionObserver" in window) {
     const seen = new Set();
