@@ -59,7 +59,7 @@ npm run dev            # http://localhost:8787  (ADMIN_TOKEN=dev-token)
 The loop in "The dose" (and in the product gallery) is a Blender render: a tab drops into a 500ml bottle, sinks and
 dissolves with **no bubbles**, because the formula has nothing in it that fizzes. The dissolve is sped up and says so.
 
-- Scene: `media/dose-film/scene.py` (`pip install bpy`), pack artwork: `media/dose-film/label.png`.
+- Film: `media/dose-film/pop.py`, built on `media/dose-film/scene.py` (`pip install bpy`), pack artwork: `media/dose-film/label.png`.
 - Site files: `public/img/product/dose-film.mp4` and `dose-film.webp`. Render and encode commands: `media/dose-film/README.md`.
 - It loads and plays only while on screen. Visitors with "reduce motion" or data saver on get the still with a play button.
 - **After editing `public/styles.css`, `public/app.js` or product media, run `npm run build` and commit the results.** It

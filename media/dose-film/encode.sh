@@ -12,5 +12,5 @@ for n in range(1, have[-1]+1):
     (im(n) if a == b else Image.blend(im(a), im(b), (n-a)/(b-a))).save(f"{t}/{n:04d}.png")
 P
 ffmpeg -loglevel error -y -framerate 24 -i "$T/%04d.png" -vf "scale=720:720:flags=lanczos,format=yuv420p" -an -c:v libx264 -preset slow -crf 21 -movflags +faststart "$O/dose-film.mp4"
-ffmpeg -loglevel error -y -i "$D/f0026.png" -vf scale=720:720:flags=lanczos -quality 84 "$O/dose-film.webp"
+ffmpeg -loglevel error -y -i "$D/f0044.png" -vf scale=720:720:flags=lanczos -quality 84 "$O/dose-film.webp"
 rm -r "$T"
