@@ -38,7 +38,7 @@
   if (Object.keys(utm).length) sessionStorage.setItem("salt_utm", JSON.stringify(utm));
 
   // ---- Reveal on scroll ----
-  const revealEls = $$(".carry-art, .carry-compare, .steps, .when, .dash, .label-grid, .charts, .flavours, .prices, .form-card");
+  const revealEls = $$(".carry-art, .steps, .when, .dash, .label-grid, .charts, .flavours, .prices, .form-card");
   revealEls.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -342,4 +342,16 @@
     s.focus({ preventScroll: true });
     s.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+
+  // links to a folded answer open it on arrival
+  const openHash = () => {
+    const d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === "DETAILS") d.open = true;
+  };
+  window.addEventListener("hashchange", openHash);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#guarantee"]');
+    if (a) document.getElementById("guarantee").open = true;
+  });
+  openHash();
 })();
